@@ -1,27 +1,24 @@
 import type { Venture } from "@/types";
+import { ezHomeo } from "./ezhomeo";
 
 export const ventures: Venture[] = [
   {
-    about:
-      "Built a B2B MedTech SaaS for homeopathic institutions in India. AI-powered audio transcription and case analysis platform with 5 paying customers",
-    name: "EzHomeo",
+    about: `${ezHomeo.doctorMetric} and ${ezHomeo.consultationMetric}.`,
+    name: ezHomeo.name,
     links: {
-      primary: "https://www.ezhomeo.com",
+      primary: ezHomeo.link,
     },
     roles: [
       {
-        description:
-          "Built an AI-powered platform for homeopathic practitioners: audio transcription, 4-stage AI analysis pipeline, interactive rubric editing, and structured PDF reports. Shipped to 5 paying customers.",
+        ...ezHomeo.role,
+        description: ezHomeo.description,
         details: [
-          "4-stage AI pipeline: transcription, symptom extraction, rubric matching, report generation",
-          "Direct PostgreSQL integration with OOREP (Open Online Repertory) via VPC",
-          "775+ unit tests, full infrastructure-as-code with Pulumi on Google Cloud Run",
-          "5 paying customers from top-tier homeopathic institutions",
+          `${ezHomeo.patientMetric} recorded and ${ezHomeo.customersMetric}`,
+          "EzHomeo Learn offers a searchable materia medica library.",
+          "EzHomeo is developing its own repertory model to match symptoms to repertory entries.",
+          `${ezHomeo.testsMetric} across the backend and frontend. Production runs on Google Compute Engine, managed with Pulumi.`,
         ],
-        endDate: "Mar 2026",
         location: "India",
-        startDate: "Nov 2025",
-        title: "Co-Founder",
       },
     ],
   },

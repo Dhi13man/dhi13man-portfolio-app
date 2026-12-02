@@ -3,6 +3,7 @@
 import { useRef, type MutableRefObject } from "react";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { formatDateRange } from "@/lib/date";
 import { ScrollReveal } from "./ScrollReveal";
 import {
   chapters,
@@ -69,7 +70,7 @@ export function CurrentChapter({ activeChapterRef }: CurrentChapterProps) {
             </p>
 
             <div className="rounded border border-border bg-background p-6">
-              <h3 className="mb-2 text-20 font-semibold text-text-primary">
+              <h3 className="text-20 font-semibold text-text-primary">
                 <a
                   href={ezhomeo.link}
                   target="_blank"
@@ -79,6 +80,10 @@ export function CurrentChapter({ activeChapterRef }: CurrentChapterProps) {
                   {ezhomeo.name}
                 </a>
               </h3>
+              <p className="mb-2 text-12 text-text-tertiary">
+                {ezhomeo.role.title} ·{" "}
+                {formatDateRange(ezhomeo.role.startDate, ezhomeo.role.endDate)}
+              </p>
               <p className="mb-4 text-14 text-text-secondary">
                 {ezhomeo.description}
               </p>

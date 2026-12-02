@@ -54,7 +54,7 @@ export function AboutSection({ data }: AboutSectionProps) {
 
       {/* Highlights/Stats Grid */}
       {highlights.length > 0 ? (
-        <ul className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <ul className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {highlights.map((highlight, index) => {
             const cardContent = (
               <div className="flex flex-col-reverse">

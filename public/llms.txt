@@ -1,6 +1,6 @@
 # Dhiman Seal - Software Engineer, Open-Source Creator, and Entrepreneur
 
-> Last updated: August 17, 2026
+> Last updated: December 2, 2026
 
 Dhiman Seal is a Software Engineer 2 at Rippling. He previously worked at
 Groww, where his portfolio documents payment infrastructure handling 300K+
@@ -26,6 +26,8 @@ daily transactions and real-time data systems serving 13M+ users.
 - Open-source packages used by 1.5K+ development teams
 - 6 ventures documented in the portfolio, including AgriJod, OnlyForms,
   Banalo, Eminence Robotics, TechEngio, and EzHomeo
+- EzHomeo co-founder since November 2025. The platform has 1,850+ doctors,
+  7,000+ consultations, 4,900+ patients recorded, and ~20 paying customers.
 - National Winner, Tata Imagination Challenge 2024
 - National Runner-up, ONDC Build for Bharat 2024
 
