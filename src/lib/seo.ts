@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ezHomeo } from "@/data/ezhomeo";
+import { experienceYears, payingUsersText, startupTraction } from "@/data/metrics";
 import { SITE_ROUTES, type CanonicalPath, type PageKey } from "@/lib/routes";
 
 export const SITE_URL = "https://www.dhimanseal.com";
@@ -64,17 +64,16 @@ function definePageSeo({
 export const PAGE_SEO = {
   home: definePageSeo({
     title: "Dhiman Seal - Software Engineer & Entrepreneur",
-    description:
-      "Software engineer with 6+ years scaling production systems: payment infrastructure handling 300K+ daily transactions, real-time data serving 13M+ users. Open-source creator with packages used by 1.5K+ teams. National runner-up at ONDC Build for Bharat 2024. Multiple hackathon winner.",
+    description: `Software engineer with ${experienceYears} years scaling production systems: payment infrastructure handling 300K+ daily transactions, real-time data serving 13M+ users. Open-source creator with packages used by 1.5K+ teams. National runner-up at ONDC Build for Bharat 2024. Multiple hackathon winner.`,
     path: SITE_ROUTES.home.path,
     socialDescription:
       "Software engineer scaling production systems: 300K+ daily transactions, 13M+ users served. Open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Multiple hackathon winner.",
   }),
   journey: definePageSeo({
     title: "The Journey - Dhiman Seal",
-    description: `Dhiman Seal's career from Groww payments (300K+ daily transactions) to Rippling and co-founding EzHomeo (${ezHomeo.consultationMetric}).`,
+    description: `Dhiman Seal's journey from Groww payments (300K+ daily transactions) to Rippling and co-founding EzHomeo. Startup founder (1 acquisition) with ${payingUsersText}.`,
     path: SITE_ROUTES.journey.path,
-    socialDescription: `From college robotics to 300K+ daily UPI transactions at Groww and ${ezHomeo.consultationMetric} at EzHomeo.`,
+    socialDescription: `From college robotics to 300K+ daily UPI transactions at Groww and ${payingUsersText} across his startups.`,
   }),
   experience: definePageSeo({
     title: "Experience - Dhiman Seal",
@@ -90,7 +89,7 @@ export const PAGE_SEO = {
   }),
   ventures: definePageSeo({
     title: "Ventures - Dhiman Seal",
-    description: `Dhiman Seal's ventures include EzHomeo (${ezHomeo.doctorMetric}, ${ezHomeo.consultationMetric}) and AgriJod (acquired in 2025).`,
+    description: `Dhiman Seal reached ${startupTraction}. His ventures include EzHomeo and AgriJod (acquired in 2025).`,
     path: SITE_ROUTES.ventures.path,
   }),
   achievements: definePageSeo({

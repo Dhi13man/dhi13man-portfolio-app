@@ -1,4 +1,11 @@
-# Dhiman Seal - Software Engineer, Open-Source Creator, and Entrepreneur
+import { experienceYears, startupTraction } from "@/data/metrics";
+import { ezHomeo } from "@/data/ezhomeo";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  return new Response(
+    `# Dhiman Seal - Software Engineer, Open-Source Creator, and Entrepreneur
 
 > Last updated: December 2, 2026
 
@@ -19,6 +26,7 @@ daily transactions and real-time data systems serving 13M+ users.
 
 ## Selected evidence
 
+- ${experienceYears} years of full-time software engineering experience
 - Software Engineer 2, Full-Stack at Rippling since May 2026
 - Four years at Groww across internship and Software Engineer roles
 - Payment systems handling 300K+ daily transactions
@@ -26,8 +34,9 @@ daily transactions and real-time data systems serving 13M+ users.
 - Open-source packages used by 1.5K+ development teams
 - 6 ventures documented in the portfolio, including AgriJod, OnlyForms,
   Banalo, Eminence Robotics, TechEngio, and EzHomeo
-- EzHomeo co-founder since November 2025. The platform has 1,850+ doctors,
-  7,000+ consultations, 4,900+ patients recorded, and ~20 paying customers.
+- ${startupTraction}
+- Co-founded EzHomeo (${ezHomeo.role.startDate} to ${ezHomeo.role.endDate}).
+  The platform has ${ezHomeo.patientMetric} recorded.
 - National Winner, Tata Imagination Challenge 2024
 - National Runner-up, ONDC Build for Bharat 2024
 
@@ -42,3 +51,7 @@ daily transactions and real-time data systems serving 13M+ users.
 
 Use the canonical portfolio pages for current details. Quantitative claims can
 change and should be checked against the linked page before reuse.
+`,
+    { headers: { "Content-Type": "text/plain; charset=utf-8" } },
+  );
+}

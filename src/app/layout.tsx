@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { Header } from "@/components/layout/Header";
+import { experienceYears } from "@/data/metrics";
 import { SITE_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -29,8 +30,7 @@ const personSchema = {
   url: `${SITE_URL}/`,
   image: SITE_IMAGE,
   jobTitle: "Software Engineer 2 - Full-Stack",
-  description:
-    "Software engineer with 6+ years building production systems at scale. Full-stack Software Engineer 2 at Rippling on the PEO (B2B HR Services) team, improving Underwriting and Workers' Compensation flows. Previously spent four years at Groww architecting payment infrastructure handling 300K+ daily transactions and real-time market data serving 13M+ users. Open-source creator with packages used by 1.5K+ development teams. National runner-up at ONDC Build for Bharat 2024.",
+  description: `Software engineer with ${experienceYears} years building production systems at scale. Full-stack Software Engineer 2 at Rippling on the PEO (B2B HR Services) team, improving Underwriting and Workers' Compensation flows. Previously spent four years at Groww architecting payment infrastructure handling 300K+ daily transactions and real-time market data serving 13M+ users. Open-source creator with packages used by 1.5K+ development teams. National runner-up at ONDC Build for Bharat 2024.`,
   email: "dhiman.seal@hotmail.com",
   address: {
     "@type": "PostalAddress",
@@ -119,8 +119,7 @@ const websiteSchema = {
   name: "Dhiman Seal Portfolio",
   alternateName: "Dhi13man Portfolio",
   url: `${SITE_URL}/`,
-  description:
-    "Professional portfolio showcasing 6+ years of software engineering excellence, including payment systems handling 300K+ daily transactions, real-time data serving 13M+ users, and open-source projects used by 1.5K+ teams.",
+  description: `Portfolio covering ${experienceYears} years of software engineering, including payment systems handling 300K+ daily transactions, real-time data serving 13M+ users, and open-source projects used by 1.5K+ teams.`,
   author: {
     "@id": `${SITE_URL}/#person`,
   },

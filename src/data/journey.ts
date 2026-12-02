@@ -1,12 +1,5 @@
 import { ezHomeo } from "./ezhomeo";
 
-export interface JourneyMetric {
-  value: number;
-  suffix: string;
-  prefix?: string;
-  label: string;
-}
-
 export interface JourneyChapter {
   id: string;
   label: string;
@@ -50,17 +43,6 @@ export interface OSSProject {
   link?: string;
 }
 
-// --- Hero Metrics ---
-
-export const heroMetrics: JourneyMetric[] = [
-  { value: 300, suffix: "K+", label: "transactions/day" },
-  { value: 13, suffix: "M+", label: "users served" },
-  { value: 4, suffix: "+", label: "years experience" },
-  { value: 1, suffix: "", label: "startup acquired" },
-  { value: 6, suffix: "x", label: "1st place wins" },
-  ezHomeo.consultations,
-];
-
 // --- Chapters ---
 
 export const chapters: JourneyChapter[] = [
@@ -90,8 +72,8 @@ export const chapters: JourneyChapter[] = [
   },
   {
     id: "current",
-    label: "05 - RECENT WORK",
-    title: "Building EzHomeo",
+    label: "05 - BUILDING EZHOMEO",
+    title: "From idea to paying users",
     navLabel: "Recent",
   },
   {
@@ -322,7 +304,7 @@ export const currentNarrative = {
       ezHomeo.doctorMetric,
       ezHomeo.consultationMetric,
       ezHomeo.patientMetric,
-      ezHomeo.customersMetric,
+      ezHomeo.payingUsersMetric,
       ezHomeo.testsMetric,
     ],
   },

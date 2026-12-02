@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { metadata as rootMetadata } from "@/app/layout";
+import { GET as getLlmsTxt } from "@/app/llms.txt/route";
+import { ezHomeo } from "@/data/ezhomeo";
+import { experienceYears, payingUsersText, startupTraction } from "@/data/metrics";
 import sitemap from "@/app/sitemap";
 import { ventures } from "@/data/ventures";
 import { PAGE_SEO, SITE_URL } from "@/lib/seo";
@@ -15,6 +18,16 @@ function readPublicFile(fileName: string): string {
 
 describe("search indexing signals", () => {
   describe("metadata", () => {
+    it("uses shared experience and startup figures without EzHomeo-specific counts", () => {
+      expect(PAGE_SEO.home.metadata.description).toContain(`${experienceYears} years`);
+      expect(PAGE_SEO.journey.metadata.description).toContain(payingUsersText);
+      expect(PAGE_SEO.ventures.metadata.description).toContain(startupTraction);
+
+      const metadata = JSON.stringify(PAGE_SEO);
+      expect(metadata).not.toContain(ezHomeo.doctorMetric);
+      expect(metadata).not.toContain(ezHomeo.consultationMetric);
+    });
+
     it("metadataBase_whenRootMetadataIsBuilt_thenUsesFinalWwwOrigin", () => {
       // Arrange
       const expectedMetadataBase = `${SITE_URL}/`;
@@ -204,10 +217,21 @@ describe("search indexing signals", () => {
   });
 
   describe("AI supply artifacts", () => {
-    it("llmsTxt_whenTransactionScaleIsRead_thenUsesDailyTransactions", () => {
+    it("publishes the shared experience and startup figures in llms.txt", async () => {
+      const response = getLlmsTxt();
+      const aiSource = await response.text();
+
+      expect(response.headers.get("content-type")).toMatch(/^text\/plain/);
+      expect(aiSource).toContain(`${experienceYears} years`);
+      expect(aiSource).toContain(startupTraction);
+      expect(aiSource).not.toContain(ezHomeo.doctorMetric);
+      expect(aiSource).not.toContain(ezHomeo.consultationMetric);
+    });
+
+    it("llmsTxt_whenTransactionScaleIsRead_thenUsesDailyTransactions", async () => {
       // Arrange
       const expectedTransactionScale = /300K\+\s+daily transactions/i;
-      const aiSource = readPublicFile("llms.txt");
+      const aiSource = await getLlmsTxt().text();
 
       // Act
       const usesTransactionsPerSecond = /300K\+ TPS/i.test(aiSource);
@@ -218,10 +242,10 @@ describe("search indexing signals", () => {
       expect(usesDailyTransactions).toBe(true);
     });
 
-    it("llmsTxt_whenVentureCountIsRead_thenMatchesPortfolioData", () => {
+    it("llmsTxt_whenVentureCountIsRead_thenMatchesPortfolioData", async () => {
       // Arrange
       const expectedVentureCount = ventures.length;
-      const aiSource = readPublicFile("llms.txt");
+      const aiSource = await getLlmsTxt().text();
 
       // Act
       const hasExpectedCount = aiSource.includes(
@@ -234,10 +258,10 @@ describe("search indexing signals", () => {
       expect(hasStaleCount).toBe(false);
     });
 
-    it("llmsTxt_whenContactMethodIsRead_thenUsesPublishedEmail", () => {
+    it("llmsTxt_whenContactMethodIsRead_thenUsesPublishedEmail", async () => {
       // Arrange
       const expectedEmail = "dhiman.seal@hotmail.com";
-      const aiSource = readPublicFile("llms.txt");
+      const aiSource = await getLlmsTxt().text();
 
       // Act
       const hasEmail = aiSource.includes(expectedEmail);
@@ -248,11 +272,11 @@ describe("search indexing signals", () => {
       expect(hasNonexistentForm).toBe(false);
     });
 
-    it("llmsTxt_whenPackagePublisherIsRead_thenUsesVerifiedPublisher", () => {
+    it("llmsTxt_whenPackagePublisherIsRead_thenUsesVerifiedPublisher", async () => {
       // Arrange
       const expectedPublisher =
         "https://pub.dev/publishers/dhi13man.com/packages";
-      const aiSource = readPublicFile("llms.txt");
+      const aiSource = await getLlmsTxt().text();
 
       // Act
       const hasVerifiedPublisher = aiSource.includes(expectedPublisher);

@@ -12,7 +12,7 @@ index, cite, or display an eligible page.
 - `src/lib/seo.ts` owns route metadata and canonical signals.
 - `src/app/sitemap.ts` generates the sitemap from the route manifest.
 - `src/data/` owns portfolio facts used by rendered pages.
-- `public/llms.txt` is a concise index to canonical public evidence. Do not
+- `src/app/llms.txt/route.ts` exports a concise index to canonical public evidence. Do not
   duplicate rendered page content in a manually maintained companion file.
 - `public/robots.txt` owns the global crawl policy and sitemap declaration.
 - `public/_headers` applies immutable caching only to fingerprinted assets.
@@ -26,7 +26,7 @@ protocol contract.
 
 1. Update the primary portfolio data or page content.
 2. Update metadata only when the page purpose or visible content changed.
-3. Update `public/llms.txt` when a material indexed fact changes.
+3. Check the generated `llms.txt` when a material indexed fact changes.
 4. Add a route once in `src/lib/routes.ts`; metadata, navigation, and sitemap
    consumers must use that manifest.
 5. Run focused tests for changed behavior.

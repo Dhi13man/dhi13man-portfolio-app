@@ -1,6 +1,12 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import JourneyPage from "../page";
+import { fetchPortfolioGitHubStats, formatStarCount } from "@/lib/github";
+import JourneyPage, { generateMetadata } from "../page";
+
+vi.mock("@/lib/github", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/github")>()),
+  fetchPortfolioGitHubStats: vi.fn(),
+}));
 
 // Mock JourneyShell since it needs GSAP/Lenis
 vi.mock("@/components/journey/JourneyShell", () => ({
@@ -13,5 +19,34 @@ describe("JourneyPage", () => {
       render(<JourneyPage />);
       expect(screen.getByTestId("journey-shell")).toBeInTheDocument();
     });
+  });
+
+  it("uses the shared GitHub stat formatting in the journey description", async () => {
+    const totalStars = 181;
+    vi.mocked(fetchPortfolioGitHubStats).mockResolvedValue({
+      totalStars,
+      publicRepos: 52,
+      isError: false,
+    });
+
+    const { description } = await generateMetadata();
+
+    expect(description).toContain("Startup founder (1 acquisition)");
+    expect(description).toContain(
+      `Open-source creator (${formatStarCount(totalStars)} GitHub stars)`,
+    );
+  });
+
+  it("omits the star count when GitHub stats are unavailable", async () => {
+    vi.mocked(fetchPortfolioGitHubStats).mockResolvedValue({
+      totalStars: null,
+      publicRepos: null,
+      isError: true,
+    });
+
+    const { description } = await generateMetadata();
+
+    expect(description).toContain("Open-source creator.");
+    expect(description).not.toContain("GitHub stars");
   });
 });
