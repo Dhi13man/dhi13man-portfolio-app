@@ -227,6 +227,10 @@ export async function fetchGitHubStats(
   }
 }
 
+export function fetchPortfolioGitHubStats(): Promise<GitHubUserStats> {
+  return fetchGitHubStats("Dhi13man");
+}
+
 /** Minimum valid start year for experience calculation */
 const MIN_START_YEAR = 1950;
 

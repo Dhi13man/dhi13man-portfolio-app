@@ -4,20 +4,18 @@ import { useRef, type MutableRefObject } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { MetricCounter } from "./MetricCounter";
-import {
-  heroMetrics,
-  heroNarrative,
-  chapters,
-} from "@/data/journey";
+import { heroNarrative, chapters } from "@/data/journey";
+import type { JourneyMetric } from "@/data/metrics";
 import { ChevronDown } from "lucide-react";
 
 const TEXT_WRAP_BALANCE: React.CSSProperties = { textWrap: "balance" } as React.CSSProperties;
 
 interface HeroChapterProps {
   activeChapterRef: MutableRefObject<number>;
+  metrics: JourneyMetric[];
 }
 
-export function HeroChapter({ activeChapterRef }: HeroChapterProps) {
+export function HeroChapter({ activeChapterRef, metrics }: HeroChapterProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -145,7 +143,7 @@ export function HeroChapter({ activeChapterRef }: HeroChapterProps) {
         </p>
 
         <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
-          {heroMetrics.map((metric) => (
+          {metrics.map((metric) => (
             <MetricCounter
               key={metric.label}
               value={metric.value}

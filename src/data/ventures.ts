@@ -13,7 +13,7 @@ export const ventures: Venture[] = [
         ...ezHomeo.role,
         description: ezHomeo.description,
         details: [
-          `${ezHomeo.patientMetric} recorded and ${ezHomeo.customersMetric}`,
+          `${ezHomeo.patientMetric} recorded. ${ezHomeo.payingUsersMetric} from top-tier homeopathic institutions.`,
           "EzHomeo Learn offers a searchable materia medica library.",
           "EzHomeo is developing its own repertory model to match symptoms to repertory entries.",
           `${ezHomeo.testsMetric} across the backend and frontend. Production runs on Google Compute Engine, managed with Pulumi.`,

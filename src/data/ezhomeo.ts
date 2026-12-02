@@ -1,20 +1,15 @@
-const consultations = { value: 7000, suffix: "+", label: "consultations" };
-const consultationCount = `${consultations.value.toLocaleString("en-IN")}${consultations.suffix}`;
-const doctorCount = "1,850+";
+import { payingUsersText } from "./metrics";
 
 export const ezHomeo = {
   name: "EzHomeo",
   link: "https://www.ezhomeo.com",
-  role: { title: "Co-Founder", startDate: "Nov 2025", endDate: "Present" },
+  role: { title: "Co-Founder", startDate: "Nov 2025", endDate: "Mar 2026" },
   description:
-    "An AI-assisted workspace for homeopathic practitioners to transcribe consultations, match symptoms to repertory entries, compare remedies, and generate case reports.",
-  consultations,
-  consultationCount,
-  consultationMetric: `${consultationCount} ${consultations.label}`,
-  doctorCount,
-  doctorMetric: `${doctorCount} doctors`,
+    "An AI-assisted workspace for homeopathic practitioners to transcribe consultations, match symptoms to repertory entries, edit rubrics interactively, compare remedies, and generate structured PDF case reports.",
+  consultationMetric: "7,000+ consultations",
+  doctorMetric: "1,850+ doctors",
   patientMetric: "4,900+ patients",
-  customersMetric: "~20 paying customers",
+  payingUsersMetric: payingUsersText,
   testsMetric: "14,000+ tests",
   techStack: [
     "React",

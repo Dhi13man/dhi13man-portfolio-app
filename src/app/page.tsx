@@ -5,18 +5,20 @@ import { AboutSection } from "@/components/domain/AboutSection";
 import ExportedImage from "next-image-export-optimizer";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { aboutData } from "@/data/about";
-import { ezHomeo } from "@/data/ezhomeo";
+import {
+  experienceYears,
+  formatMetricValue,
+  portfolioMetrics,
+  startupTraction,
+} from "@/data/metrics";
 import { projects } from "@/data/projects";
 import { ventures } from "@/data/ventures";
-import { experiences } from "@/data/experiences";
 import { isDatePresent, parseStartDate } from "@/lib/date";
 import {
-  fetchGitHubStats,
-  calculateYearsExperience,
+  fetchPortfolioGitHubStats,
   formatStarCount,
   formatRepoCount,
 } from "@/lib/github";
-import { findEarliestWorkExperience } from "@/lib/experience";
 import { PAGE_SEO, SITE_URL } from "@/lib/seo";
 import type { AboutHighlight } from "@/types/about";
 
@@ -33,7 +35,7 @@ const profilePageSchema = {
   },
   url: `${SITE_URL}/`,
   name: "Dhiman Seal - Software Engineer & Entrepreneur",
-  description: `Software engineer with 6+ years at scale: payment systems handling 300K+ daily transactions, real-time infrastructure serving 13M+ users, and open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Co-founded EzHomeo (${ezHomeo.consultationMetric}).`,
+  description: `Software engineer with ${experienceYears} years at scale: payment systems handling 300K+ daily transactions, real-time infrastructure serving 13M+ users, and open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Co-founded EzHomeo and reached ${startupTraction}.`,
 };
 
 export default async function Home() {
@@ -68,7 +70,7 @@ export default async function Home() {
     .slice(0, MAX_INITIATIVES_PER_CATEGORY);
 
   // Fetch GitHub stats at build time
-  const githubStats = await fetchGitHubStats("Dhi13man");
+  const githubStats = await fetchPortfolioGitHubStats();
 
   // Log error if GitHub fetch failed (visible in build logs)
   if (githubStats.isError && process.env.NODE_ENV === "development") {
@@ -77,18 +79,12 @@ export default async function Home() {
     );
   }
 
-  // Calculate dynamic highlights
-  // Find the earliest work experience start date to calculate years of experience
-  const earliestWorkExperience = findEarliestWorkExperience(experiences);
-  const yearsExperience = calculateYearsExperience(
-    earliestWorkExperience.getFullYear(),
-  );
   const activeInitiatives = currentProjects.length + currentVentures.length;
 
   const highlights: AboutHighlight[] = [
     {
-      value: `${yearsExperience}+`,
-      label: "Years Experience",
+      value: experienceYears,
+      label: portfolioMetrics.experience.label,
       link: "/experience",
     },
     {
@@ -107,14 +103,14 @@ export default async function Home() {
       link: "#current-initiatives",
     },
     {
-      value: ezHomeo.doctorCount,
-      label: "EzHomeo doctors",
-      link: "/journey/#chapter-current",
+      value: formatMetricValue(portfolioMetrics.startupUsers),
+      label: portfolioMetrics.startupUsers.label,
+      link: "/ventures/",
     },
     {
-      value: ezHomeo.consultationCount,
-      label: "EzHomeo consultations",
-      link: "/journey/#chapter-current",
+      value: formatMetricValue(portfolioMetrics.payingUsers),
+      label: portfolioMetrics.payingUsers.label,
+      link: "/ventures/",
     },
   ];
 

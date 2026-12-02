@@ -5,6 +5,7 @@ import Link from "next/link";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { chapters } from "@/data/journey";
+import type { JourneyMetric } from "@/data/metrics";
 import { ChapterNav } from "./ChapterNav";
 import { HeroChapter } from "./HeroChapter";
 import { FoundationChapter } from "./FoundationChapter";
@@ -14,7 +15,7 @@ import { CurrentChapter } from "./CurrentChapter";
 import { RipplingChapter } from "./RipplingChapter";
 import { CTAChapter } from "./CTAChapter";
 
-export function JourneyShell() {
+export function JourneyShell({ heroMetrics }: { heroMetrics: JourneyMetric[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const activeChapterRef = useRef(0);
@@ -100,7 +101,7 @@ export function JourneyShell() {
         activeChapterRef={activeChapterRef}
         onNavigate={scrollToChapter}
       />
-      <HeroChapter activeChapterRef={activeChapterRef} />
+      <HeroChapter activeChapterRef={activeChapterRef} metrics={heroMetrics} />
       <FoundationChapter activeChapterRef={activeChapterRef} />
       <GrowwChapter activeChapterRef={activeChapterRef} />
       <VenturesChapter activeChapterRef={activeChapterRef} />

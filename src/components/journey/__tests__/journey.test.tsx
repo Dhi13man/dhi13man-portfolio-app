@@ -79,7 +79,8 @@ Object.defineProperty(window, "matchMedia", {
 });
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { currentNarrative, heroMetrics } from "@/data/journey";
+import { currentNarrative } from "@/data/journey";
+import { formatMetricValue, heroMetrics, payingUsersText, portfolioMetrics } from "@/data/metrics";
 import { MetricCounter } from "../MetricCounter";
 import { ScrollReveal } from "../ScrollReveal";
 import { HeroChapter } from "../HeroChapter";
@@ -262,13 +263,15 @@ describe("ChapterNav", () => {
   });
 });
 
+const heroProps = { activeChapterRef: mockActiveChapterRef, metrics: heroMetrics };
+
 // --- HeroChapter ---
 
 describe("HeroChapter", () => {
   describe("HeroChapter_whenRendered_thenDisplaysName", () => {
     it("should render Dhiman Seal heading", () => {
       // Arrange & Act
-      render(<HeroChapter activeChapterRef={mockActiveChapterRef} />);
+      render(<HeroChapter {...heroProps} />);
 
       // Assert
       expect(
@@ -281,7 +284,7 @@ describe("HeroChapter", () => {
     it("should have data-chapter attribute for scroll targeting", () => {
       // Arrange & Act
       const { container } = render(
-        <HeroChapter activeChapterRef={mockActiveChapterRef} />,
+        <HeroChapter {...heroProps} />,
       );
 
       // Assert
@@ -294,10 +297,16 @@ describe("HeroChapter", () => {
   describe("HeroChapter_whenRendered_thenDisplaysAllMetrics", () => {
     it("should render all 6 hero metrics", () => {
       // Arrange & Act
-      render(<HeroChapter activeChapterRef={mockActiveChapterRef} />);
+      render(<HeroChapter {...heroProps} />);
 
       // Assert
       expect(heroMetrics).toHaveLength(6);
+      for (const metric of [portfolioMetrics.experience, portfolioMetrics.payingUsers]) {
+        expect(
+          screen.getByText(`${formatMetricValue(metric)} ${metric.label}`),
+        ).toBeInTheDocument();
+      }
+      expect(screen.queryByText(/consultations/i)).not.toBeInTheDocument();
       for (const { value, prefix = "", suffix, label } of heroMetrics) {
         expect(screen.getByText(label)).toBeInTheDocument();
         expect(
@@ -312,7 +321,7 @@ describe("HeroChapter", () => {
   describe("HeroChapter_whenRendered_thenHasScrollPrompt", () => {
     it("should display scroll prompt", () => {
       // Arrange & Act
-      render(<HeroChapter activeChapterRef={mockActiveChapterRef} />);
+      render(<HeroChapter {...heroProps} />);
 
       // Assert
       expect(screen.getByText("Scroll to begin")).toBeInTheDocument();
@@ -323,7 +332,7 @@ describe("HeroChapter", () => {
     it("should have no axe accessibility violations", async () => {
       // Arrange & Act
       const { container } = render(
-        <HeroChapter activeChapterRef={mockActiveChapterRef} />,
+        <HeroChapter {...heroProps} />,
       );
 
       // Assert
@@ -575,6 +584,7 @@ describe("CurrentChapter", () => {
         screen.getByRole("heading", { name: ezhomeo.name }),
       ).toBeInTheDocument();
       expect(screen.getByText(ezhomeo.description)).toBeInTheDocument();
+      expect(screen.getByText(payingUsersText)).toBeInTheDocument();
       for (const metric of ezhomeo.metrics) {
         expect(screen.getByText(metric)).toBeInTheDocument();
       }
@@ -825,7 +835,7 @@ describe("JourneyShell", () => {
   describe("JourneyShell_whenRendered_thenMountsAllChapters", () => {
     it("should render all 7 chapter sections", () => {
       // Arrange & Act
-      const { container } = render(<JourneyShell />);
+      const { container } = render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       const sections = container.querySelectorAll("[data-chapter]");
@@ -836,7 +846,7 @@ describe("JourneyShell", () => {
   describe("JourneyShell_whenRendered_thenHasChapterNav", () => {
     it("should render chapter navigation", () => {
       // Arrange & Act
-      render(<JourneyShell />);
+      render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       expect(
@@ -848,7 +858,7 @@ describe("JourneyShell", () => {
   describe("JourneyShell_whenMounted_thenAddsImmersiveClass", () => {
     it("should add journey-immersive class to body", () => {
       // Arrange & Act
-      render(<JourneyShell />);
+      render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       expect(document.body.classList.contains("journey-immersive")).toBe(true);
@@ -858,7 +868,7 @@ describe("JourneyShell", () => {
   describe("JourneyShell_whenUnmounted_thenRemovesImmersiveClass", () => {
     it("should remove journey-immersive class on unmount", () => {
       // Arrange
-      const { unmount } = render(<JourneyShell />);
+      const { unmount } = render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Act
       unmount();
@@ -897,7 +907,7 @@ describe("ReducedMotion", () => {
   describe("HeroChapter_whenReducedMotion_thenStillRendersContent", () => {
     it("should render all content without animation", () => {
       // Arrange & Act
-      render(<HeroChapter activeChapterRef={mockActiveChapterRef} />);
+      render(<HeroChapter {...heroProps} />);
 
       // Assert
       expect(screen.getByText("Dhiman Seal")).toBeInTheDocument();
@@ -1442,7 +1452,7 @@ describe("JourneyShell details", () => {
   describe("JourneyShell_whenRendered_thenHasSkipLink", () => {
     it("should render a skip link for keyboard navigation", () => {
       // Arrange & Act
-      render(<JourneyShell />);
+      render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       const skipLink = screen.getByRole("link", { name: "Skip to content" });
@@ -1453,7 +1463,7 @@ describe("JourneyShell details", () => {
   describe("JourneyShell_whenRendered_thenHasHomeLink", () => {
     it("should render DS home link with correct aria-label", () => {
       // Arrange & Act
-      render(<JourneyShell />);
+      render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       const homeLink = screen.getByRole("link", {
@@ -1467,7 +1477,7 @@ describe("JourneyShell details", () => {
   describe("JourneyShell_whenMounted_thenAddsLenisActiveClass", () => {
     it("should add lenis-active class to html element", () => {
       // Arrange & Act
-      render(<JourneyShell />);
+      render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       expect(document.documentElement.classList.contains("lenis-active")).toBe(
@@ -1479,7 +1489,7 @@ describe("JourneyShell details", () => {
   describe("JourneyShell_whenUnmounted_thenRemovesLenisActiveClass", () => {
     it("should remove lenis-active class on unmount", () => {
       // Arrange
-      const { unmount } = render(<JourneyShell />);
+      const { unmount } = render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Act
       unmount();
@@ -1494,7 +1504,7 @@ describe("JourneyShell details", () => {
   describe("JourneyShell_whenRendered_thenAllChaptersHaveIds", () => {
     it("should render all chapter sections with correct IDs for anchor links", () => {
       // Arrange & Act
-      const { container } = render(<JourneyShell />);
+      const { container } = render(<JourneyShell heroMetrics={heroMetrics} />);
 
       // Assert
       const expectedIds = [

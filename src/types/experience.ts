@@ -2,6 +2,7 @@ import type { Links, Images, DateRange } from "./common";
 
 interface Role extends DateRange {
   title: string;
+  fullTime?: boolean;
   location?: string;
   description: string;
   details?: string[];

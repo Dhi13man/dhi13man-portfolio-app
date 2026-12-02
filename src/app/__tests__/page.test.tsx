@@ -1,8 +1,9 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import Home from '../page'
-import { fetchGitHubStats } from '@/lib/github'
+import { formatMetricValue, portfolioMetrics } from '@/data/metrics'
+import { fetchPortfolioGitHubStats } from '@/lib/github'
 import { isDatePresent, parseStartDate } from '@/lib/date'
 import { findEarliestWorkExperience } from '@/lib/experience'
 import type { Project } from '@/types/project'
@@ -244,12 +245,11 @@ describe('Home Page - Unit Tests', () => {
 
 // Mock the GitHub stats fetching
 vi.mock('@/lib/github', () => ({
-  fetchGitHubStats: vi.fn().mockResolvedValue({
+  fetchPortfolioGitHubStats: vi.fn().mockResolvedValue({
     publicRepos: 25,
     totalStars: 1500,
     isError: false,
   }),
-  calculateYearsExperience: vi.fn().mockReturnValue(6),
   formatStarCount: vi.fn().mockImplementation((stars: number | null) => {
     if (stars === null) return '—'
     return stars >= 1000 ? `${(stars / 1000).toFixed(1)}K+` : `${stars}+`
@@ -323,26 +323,6 @@ vi.mock('@/data/ventures', () => ({
       name: 'Past Venture',
       about: 'A past venture',
       roles: [{ startDate: '2022-01-01', endDate: '2022-12-31', title: 'Former', description: 'Test' }],
-    },
-  ],
-}))
-
-vi.mock('@/data/experiences', () => ({
-  experiences: [
-    {
-      name: 'Company A',
-      about: 'Test company A',
-      roles: [
-        { startDate: 'Jul 2023', endDate: 'Present', title: 'Senior Engineer', description: 'Test', location: 'Remote' },
-        { startDate: 'Jul 2022', endDate: 'Jun 2023', title: 'Engineer', description: 'Test', location: 'Remote' },
-      ],
-    },
-    {
-      name: 'Company B',
-      about: 'Test company B',
-      roles: [
-        { startDate: 'Jan 2021', endDate: 'Jun 2022', title: 'Freelancer', description: 'Test', location: 'Remote' },
-      ],
     },
   ],
 }))
@@ -444,14 +424,25 @@ describe('Home Page - Component Tests', () => {
       await renderHome()
 
       // Assert
-      expect(screen.getByText('6+')).toBeInTheDocument()
-      expect(screen.getByText('Years Experience')).toBeInTheDocument()
       expect(screen.getByText('25+')).toBeInTheDocument()
       expect(screen.getByText('Open Source Packages')).toBeInTheDocument()
       expect(screen.getByText('1.5K+')).toBeInTheDocument()
       expect(screen.getByText('GitHub Stars')).toBeInTheDocument()
       expect(screen.getByText('4')).toBeInTheDocument() // 2 current projects + 2 current ventures
       expect(screen.getByText('Active Initiatives')).toBeInTheDocument()
+    })
+
+    it("should render six highlights with shared experience and startup metrics", async () => {
+      await renderHome()
+
+      const projectsCard = screen.getByRole("link", { name: /Open Source Packages/ })
+      const highlights = projectsCard.closest("ul")!
+      expect(within(highlights).getAllByRole("listitem")).toHaveLength(6)
+      for (const metric of Object.values(portfolioMetrics)) {
+        const label = within(highlights).getByText(metric.label)
+        expect(label.parentElement).toHaveTextContent(formatMetricValue(metric))
+      }
+      expect(highlights).not.toHaveTextContent(/EzHomeo/i)
     })
 
     it('should render expertise areas and skills', async () => {
@@ -531,7 +522,7 @@ describe('Home Page - Component Tests', () => {
   describe('GitHub API Fallback', () => {
     it('should show fallback values when GitHub API fails', async () => {
       // Arrange
-      vi.mocked(fetchGitHubStats).mockResolvedValueOnce({
+      vi.mocked(fetchPortfolioGitHubStats).mockResolvedValueOnce({
         publicRepos: null,
         totalStars: null,
         isError: true,
@@ -549,7 +540,7 @@ describe('Home Page - Component Tests', () => {
       // Arrange
       vi.stubEnv('NODE_ENV', 'development')
       const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      vi.mocked(fetchGitHubStats).mockResolvedValueOnce({
+      vi.mocked(fetchPortfolioGitHubStats).mockResolvedValueOnce({
         publicRepos: null,
         totalStars: null,
         isError: true,
@@ -573,7 +564,7 @@ describe('Home Page - Component Tests', () => {
       // Arrange
       vi.stubEnv('NODE_ENV', 'production')
       const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      vi.mocked(fetchGitHubStats).mockResolvedValueOnce({
+      vi.mocked(fetchPortfolioGitHubStats).mockResolvedValueOnce({
         publicRepos: null,
         totalStars: null,
         isError: true,
