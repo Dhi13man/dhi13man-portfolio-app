@@ -79,6 +79,7 @@ Object.defineProperty(window, "matchMedia", {
 });
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { currentNarrative, heroMetrics } from "@/data/journey";
 import { MetricCounter } from "../MetricCounter";
 import { ScrollReveal } from "../ScrollReveal";
 import { HeroChapter } from "../HeroChapter";
@@ -296,12 +297,15 @@ describe("HeroChapter", () => {
       render(<HeroChapter activeChapterRef={mockActiveChapterRef} />);
 
       // Assert
-      expect(screen.getByText("transactions/day")).toBeInTheDocument();
-      expect(screen.getByText("users served")).toBeInTheDocument();
-      expect(screen.getByText("years experience")).toBeInTheDocument();
-      expect(screen.getByText("startup acquired")).toBeInTheDocument();
-      expect(screen.getByText("1st place wins")).toBeInTheDocument();
-      expect(screen.getByText("paying customers")).toBeInTheDocument();
+      expect(heroMetrics).toHaveLength(6);
+      for (const { value, prefix = "", suffix, label } of heroMetrics) {
+        expect(screen.getByText(label)).toBeInTheDocument();
+        expect(
+          screen.getByText(
+            `${prefix}${value.toLocaleString("en-IN")}${suffix} ${label}`,
+          ),
+        ).toBeInTheDocument();
+      }
     });
   });
 
@@ -566,8 +570,14 @@ describe("CurrentChapter", () => {
       render(<CurrentChapter activeChapterRef={mockActiveChapterRef} />);
 
       // Assert
-      expect(screen.getByText("EzHomeo")).toBeInTheDocument();
-      expect(screen.getByText("5 paying customers")).toBeInTheDocument();
+      const { ezhomeo } = currentNarrative;
+      expect(
+        screen.getByRole("heading", { name: ezhomeo.name }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(ezhomeo.description)).toBeInTheDocument();
+      for (const metric of ezhomeo.metrics) {
+        expect(screen.getByText(metric)).toBeInTheDocument();
+      }
     });
   });
 
@@ -1292,8 +1302,9 @@ describe("CurrentChapter details", () => {
       render(<CurrentChapter activeChapterRef={mockActiveChapterRef} />);
 
       // Assert
-      const ezHomeoLink = screen.getByRole("link", { name: "EzHomeo" });
-      expect(ezHomeoLink).toHaveAttribute("href", "https://www.ezhomeo.com");
+      const { ezhomeo } = currentNarrative;
+      const ezHomeoLink = screen.getByRole("link", { name: ezhomeo.name });
+      expect(ezHomeoLink).toHaveAttribute("href", ezhomeo.link);
       expect(ezHomeoLink).toHaveAttribute("target", "_blank");
     });
   });
@@ -1337,7 +1348,11 @@ describe("CurrentChapter details", () => {
       render(<CurrentChapter activeChapterRef={mockActiveChapterRef} />);
 
       // Assert
-      expect(screen.getByText(/EzHomeo stack:/)).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          `EzHomeo stack: ${currentNarrative.ezhomeo.techStack.join(", ")}`,
+        ),
+      ).toBeInTheDocument();
     });
   });
 

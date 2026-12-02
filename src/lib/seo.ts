@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ezHomeo } from "@/data/ezhomeo";
 import { SITE_ROUTES, type CanonicalPath, type PageKey } from "@/lib/routes";
 
 export const SITE_URL = "https://www.dhimanseal.com";
@@ -71,11 +72,9 @@ export const PAGE_SEO = {
   }),
   journey: definePageSeo({
     title: "The Journey - Dhiman Seal",
-    description:
-      "4+ years building payment systems at Groww (300K+ daily transactions, 13M+ users). Startup founder (1 acquisition). Open-source creator (150+ GitHub stars). The full story.",
+    description: `Dhiman Seal's career from Groww payments (300K+ daily transactions) to Rippling and co-founding EzHomeo (${ezHomeo.consultationMetric}).`,
     path: SITE_ROUTES.journey.path,
-    socialDescription:
-      "From college robotics to 300K+ daily UPI transactions. The career story of a builder.",
+    socialDescription: `From college robotics to 300K+ daily UPI transactions at Groww and ${ezHomeo.consultationMetric} at EzHomeo.`,
   }),
   experience: definePageSeo({
     title: "Experience - Dhiman Seal",
@@ -91,8 +90,7 @@ export const PAGE_SEO = {
   }),
   ventures: definePageSeo({
     title: "Ventures - Dhiman Seal",
-    description:
-      "Explore my entrepreneurial journey through various startups and ventures I have founded and contributed to.",
+    description: `Dhiman Seal's ventures include EzHomeo (${ezHomeo.doctorMetric}, ${ezHomeo.consultationMetric}) and AgriJod (acquired in 2025).`,
     path: SITE_ROUTES.ventures.path,
   }),
   achievements: definePageSeo({

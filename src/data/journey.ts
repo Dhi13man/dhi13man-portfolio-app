@@ -1,3 +1,5 @@
+import { ezHomeo } from "./ezhomeo";
+
 export interface JourneyMetric {
   value: number;
   suffix: string;
@@ -56,7 +58,7 @@ export const heroMetrics: JourneyMetric[] = [
   { value: 4, suffix: "+", label: "years experience" },
   { value: 1, suffix: "", label: "startup acquired" },
   { value: 6, suffix: "x", label: "1st place wins" },
-  { value: 5, suffix: "", label: "paying customers" },
+  ezHomeo.consultations,
 ];
 
 // --- Chapters ---
@@ -88,8 +90,8 @@ export const chapters: JourneyChapter[] = [
   },
   {
     id: "current",
-    label: "05 - SHIPPING SOLO",
-    title: "From idea to paying customers",
+    label: "05 - RECENT WORK",
+    title: "Building EzHomeo",
     navLabel: "Recent",
   },
   {
@@ -313,24 +315,16 @@ export const coreTechStack = {
 // --- Current Chapter ---
 
 export const currentNarrative = {
-  lead: "I built AI-powered tools for homeopathic practitioners: audio transcription, a 4-stage AI analysis pipeline, and interactive case editing. Real doctors, real patients, real impact. I shipped it to 5 paying customers and proved the concept works.",
+  lead: "I co-founded EzHomeo to give homeopathic practitioners one place to document and review their cases.",
   ezhomeo: {
-    name: "EzHomeo",
-    link: "https://www.ezhomeo.com",
-    metrics: ["5 paying customers", "775+ unit tests", "4-stage AI pipeline"],
-    techStack: [
-      "Node.js",
-      "Express",
-      "TypeScript",
-      "PostgreSQL",
-      "Google Gemini",
-      "Supabase",
-      "Google Cloud Run",
-      "Pulumi",
-      "OpenTelemetry",
+    ...ezHomeo,
+    metrics: [
+      ezHomeo.doctorMetric,
+      ezHomeo.consultationMetric,
+      ezHomeo.patientMetric,
+      ezHomeo.customersMetric,
+      ezHomeo.testsMetric,
     ],
-    description:
-      "B2B SaaS for homeopathic institutions. Transcribed patient consultations, extracted symptoms, matched rubrics from OOREP (Open Online Repertory), and generated comprehensive case reports with remedy recommendations.",
   },
 };
 

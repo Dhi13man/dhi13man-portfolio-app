@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/domain/AboutSection";
 import ExportedImage from "next-image-export-optimizer";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { aboutData } from "@/data/about";
+import { ezHomeo } from "@/data/ezhomeo";
 import { projects } from "@/data/projects";
 import { ventures } from "@/data/ventures";
 import { experiences } from "@/data/experiences";
@@ -32,8 +33,7 @@ const profilePageSchema = {
   },
   url: `${SITE_URL}/`,
   name: "Dhiman Seal - Software Engineer & Entrepreneur",
-  description:
-    "Software engineer with 6+ years at scale: payment systems handling 300K+ daily transactions, real-time infrastructure serving 13M+ users, open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up.",
+  description: `Software engineer with 6+ years at scale: payment systems handling 300K+ daily transactions, real-time infrastructure serving 13M+ users, and open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Co-founded EzHomeo (${ezHomeo.consultationMetric}).`,
 };
 
 export default async function Home() {
@@ -105,6 +105,16 @@ export default async function Home() {
       value: `${activeInitiatives}`,
       label: "Active Initiatives",
       link: "#current-initiatives",
+    },
+    {
+      value: ezHomeo.doctorCount,
+      label: "EzHomeo doctors",
+      link: "/journey/#chapter-current",
+    },
+    {
+      value: ezHomeo.consultationCount,
+      label: "EzHomeo consultations",
+      link: "/journey/#chapter-current",
     },
   ];
 
