@@ -1,5 +1,5 @@
 import type { Recommendation } from "@/types/recommendation";
-import { recordId } from "./Records";
+import { recordId } from "@/lib/routes";
 
 export function RecommendationCard({
   recommendation,

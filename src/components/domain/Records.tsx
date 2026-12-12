@@ -1,15 +1,8 @@
+import { recordId } from "@/lib/routes";
 import { ImageGallery } from "@/components/ui/image-gallery";
 import { formatDateRange } from "@/lib/date";
 import { getLinkType, getLinkLabel } from "@/lib/link-utils";
 import type { Experience, Education, Images, Links, Venture } from "@/types";
-
-export function recordId(name: string) {
-  return name
-    .split(":")[0]
-    .toLowerCase()
-    .replace(/[^a-z0-9_]+/g, "-")
-    .replace(/-$/, "");
-}
 
 export function Sources({
   item,

@@ -1,5 +1,6 @@
 import type { Venture } from "@/types/venture";
-import { recordId, Sources } from "./Records";
+import { recordId } from "@/lib/routes";
+import { Sources } from "./Records";
 
 export function VentureCard({ venture }: { venture: Venture }) {
   return (

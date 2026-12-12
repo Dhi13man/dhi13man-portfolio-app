@@ -1,6 +1,7 @@
 import { formatDateRange } from "@/lib/date";
 import type { Project } from "@/types/project";
-import { recordId, Sources } from "./Records";
+import { recordId } from "@/lib/routes";
+import { Sources } from "./Records";
 
 export interface ProjectCardProps {
   project: Project;

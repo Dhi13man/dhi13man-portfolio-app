@@ -13,7 +13,10 @@ const routes = [
 
 for (const javaScriptEnabled of [false, true]) {
   test.describe(`JavaScript ${javaScriptEnabled ? "on" : "off"}`, () => {
-    test.use({ javaScriptEnabled, contextOptions: { reducedMotion: "reduce" } });
+    test.use({
+      javaScriptEnabled,
+      contextOptions: { reducedMotion: "reduce" },
+    });
     test("all pages fit a narrow viewport and retain navigation and contact", async ({
       page,
     }) => {
@@ -57,12 +60,26 @@ for (const javaScriptEnabled of [false, true]) {
         ).toBe(true);
         await expect(page.locator("#chapter-groww article")).toHaveCount(3);
       }
-      await page
-        .getByRole("navigation", { name: "Chapter navigation" })
-        .getByText("Groww")
-        .click();
+      const nav = page.getByRole("navigation", { name: "Chapter navigation" });
+      if (javaScriptEnabled)
+        await expect(nav.getByText("The Numbers")).toHaveAttribute(
+          "aria-current",
+          "step",
+        );
+      await nav.getByText("Groww").click();
       await expect(page).toHaveURL(/#chapter-groww$/);
       await expect(page.locator("#groww-heading")).toBeInViewport();
+      if (javaScriptEnabled) {
+        await expect(nav.getByText("Groww")).toHaveAttribute(
+          "aria-current",
+          "step",
+        );
+        await nav.getByText("Next").click();
+        await expect(nav.getByText("Next")).toHaveAttribute(
+          "aria-current",
+          "step",
+        );
+      }
       await expect(
         page.locator("#chapter-foundation a[href$='.jpeg']").first(),
       ).toHaveAttribute("href", /techengio/);

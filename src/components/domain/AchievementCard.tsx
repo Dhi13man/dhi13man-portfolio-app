@@ -1,6 +1,6 @@
 import type { Award, Certification, TestScore } from "@/types";
 import { formatDateRange } from "@/lib/date";
-import { recordId } from "./Records";
+import { recordId } from "@/lib/routes";
 
 export function AchievementCard({
   item,

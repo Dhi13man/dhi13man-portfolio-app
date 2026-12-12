@@ -25,3 +25,11 @@ export const SITE_ROUTES = {
 export type PageKey = keyof typeof SITE_ROUTES;
 
 export const INDEXABLE_ROUTES = Object.freeze(Object.values(SITE_ROUTES));
+
+export function recordId(name: string) {
+  return name
+    .split(":")[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, "-")
+    .replace(/-$/, "");
+}
