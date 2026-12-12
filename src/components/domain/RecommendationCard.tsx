@@ -7,6 +7,7 @@ export function RecommendationCard({
   recommendation: Recommendation;
 }) {
   const url = recommendation.links?.primary;
+  const hostname = url && new URL(url).hostname;
   return (
     <figure id={recordId(recommendation.from)}>
       <blockquote cite={url}>{recommendation.text}</blockquote>
@@ -17,7 +18,7 @@ export function RecommendationCard({
             {" "}
             ·{" "}
             <a href={url} target="_blank" rel="noopener noreferrer">
-              {url.includes("fiverr.com")
+              {hostname === "fiverr.com" || hostname === "www.fiverr.com"
                 ? "My Fiverr reviews"
                 : "My LinkedIn profile"}{" "}
               ↗

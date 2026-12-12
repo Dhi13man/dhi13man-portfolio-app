@@ -98,19 +98,17 @@ describe('RecommendationCard', () => {
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     })
 
-    it('should have correct aria-label for link', () => {
-      // Arrange
-      const recommendation = createMockRecommendation({
-        from: 'Jane Smith',
-        links: { primary: 'https://linkedin.com/in/janesmith' },
-      })
+    it.each([
+      ['https://linkedin.com/in/janesmith', 'My LinkedIn profile'],
+      ['https://linkedin.com/in/fiverr.com', 'My LinkedIn profile'],
+      ['https://fiverr.com/janesmith/reviews', 'My Fiverr reviews'],
+      ['https://www.fiverr.com/janesmith/reviews', 'My Fiverr reviews'],
+    ])('labels %s by its host', (primary, label) => {
+      const recommendation = createMockRecommendation({ links: { primary } })
 
-      // Act
       render(<RecommendationCard recommendation={recommendation} />)
 
-      // Assert
-      const link = screen.getByRole('link')
-      expect(link).toHaveAccessibleName(/My LinkedIn profile/)
+      expect(screen.getByRole('link')).toHaveAccessibleName(label + ' ↗')
     })
 
     it('should not render link when no links provided', () => {
