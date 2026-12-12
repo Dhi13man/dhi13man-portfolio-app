@@ -21,13 +21,13 @@ export function ChapterNav({ chapters }: { chapters: JourneyChapter[] }) {
       if (current) setActive(current.id.slice("chapter-".length));
     };
     const measure = () => {
-      const padding = getComputedStyle(
-        document.documentElement,
-      ).scrollPaddingTop;
+      const root = getComputedStyle(document.documentElement);
       const margin = getComputedStyle(sections[0]).scrollMarginTop;
       const anchorOffset =
-        (parseFloat(padding) || 0) + (parseFloat(margin) || 0);
-      readingLine = Math.max(window.innerHeight / 3, anchorOffset + 1);
+        (parseFloat(root.scrollPaddingTop) || 0) + (parseFloat(margin) || 0);
+      // Focusing a sticky link can shift the position saved for Back by a few pixels.
+      const inset = Math.max(1, parseFloat(root.fontSize) || 0);
+      readingLine = Math.max(window.innerHeight / 3, anchorOffset + inset);
       update();
     };
     measure();
