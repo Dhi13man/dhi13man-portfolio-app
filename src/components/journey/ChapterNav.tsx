@@ -7,6 +7,7 @@ export function ChapterNav({ chapters }: { chapters: JourneyChapter[] }) {
   const [active, setActive] = useState<string>();
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll(".chapter"));
+    let readingLine: number;
     const update = () => {
       const atEnd =
         window.scrollY > 0 &&
@@ -15,17 +16,26 @@ export function ChapterNav({ chapters }: { chapters: JourneyChapter[] }) {
       const current = atEnd
         ? sections[sections.length - 1]
         : sections.find(
-            (section) =>
-              section.getBoundingClientRect().bottom > window.innerHeight / 3,
+            (section) => section.getBoundingClientRect().bottom > readingLine,
           );
       if (current) setActive(current.id.slice("chapter-".length));
     };
-    update();
+    const measure = () => {
+      const padding = getComputedStyle(
+        document.documentElement,
+      ).scrollPaddingTop;
+      const margin = getComputedStyle(sections[0]).scrollMarginTop;
+      const anchorOffset =
+        (parseFloat(padding) || 0) + (parseFloat(margin) || 0);
+      readingLine = Math.max(window.innerHeight / 3, anchorOffset + 1);
+      update();
+    };
+    measure();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", measure);
     return () => {
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

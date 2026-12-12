@@ -13,7 +13,6 @@ interface PageMetadataOptions {
   readonly title: string;
   readonly description: string;
   readonly path: CanonicalPath;
-  readonly socialDescription?: string;
 }
 
 interface PageSeo {
@@ -25,7 +24,6 @@ function definePageSeo({
   title,
   description,
   path,
-  socialDescription = description,
 }: PageMetadataOptions): PageSeo {
   const metadata = {
     title,
@@ -38,7 +36,7 @@ function definePageSeo({
       locale: "en_US",
       url: path,
       title,
-      description: socialDescription,
+      description,
       siteName: "Dhiman Seal Portfolio",
       images: [
         {
@@ -52,7 +50,7 @@ function definePageSeo({
     twitter: {
       card: "summary_large_image",
       title,
-      description: socialDescription,
+      description,
       creator: "@Dhi13man",
       images: [SITE_IMAGE],
     },

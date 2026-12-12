@@ -341,7 +341,6 @@ export const ctaNarrative =
   "If you’ve used one of my libraries, I’d like to know where the documentation made you stop and read twice.";
 
 export const ctaLinks = {
-  email: "mailto:dhiman.seal@hotmail.com",
   github: "https://github.com/Dhi13man",
   linkedin: "https://www.linkedin.com/in/dhi13man/",
   medium: "https://medium.com/@dhi13man",

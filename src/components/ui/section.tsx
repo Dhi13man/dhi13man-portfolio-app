@@ -37,9 +37,7 @@ interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
 }
 
 const SectionTitle = React.forwardRef<HTMLHeadingElement, SectionTitleProps>(
-  ({ as: Heading = "h2", className, ...props }, ref) => (
-    <Heading ref={ref} className={cn("page-title", className)} {...props} />
-  ),
+  ({ as: Heading = "h2", ...props }, ref) => <Heading ref={ref} {...props} />,
 );
 SectionTitle.displayName = "SectionTitle";
 

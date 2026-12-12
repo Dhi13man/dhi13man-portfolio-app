@@ -60,28 +60,39 @@ for (const javaScriptEnabled of [false, true]) {
         ).toBe(true);
         await expect(page.locator("#chapter-groww article")).toHaveCount(3);
       }
-      const nav = page.getByRole("navigation", { name: "Chapter navigation" });
-      const current = nav.locator('[aria-current="step"]');
-      if (javaScriptEnabled) await expect(current).toHaveText("The Numbers");
-      else await expect(nav.locator("[aria-current]")).toHaveCount(0);
-      await nav.getByText("Groww").click();
-      await expect(page).toHaveURL(/#chapter-groww$/);
-      await expect(page.locator("#groww-heading")).toBeInViewport();
-      if (javaScriptEnabled) {
-        await expect(current).toHaveText("Groww");
-        await nav.getByText("Next").click();
-        await expect(current).toHaveText("Next");
-        await page.goBack();
-        await expect(current).toHaveText("Groww");
-        await page.goForward();
-        await expect(current).toHaveText("Next");
-      } else {
-        await expect(nav.locator("[aria-current]")).toHaveCount(0);
-      }
       await expect(
         page.locator("#chapter-foundation a[href$='.jpeg']").first(),
       ).toHaveAttribute("href", /techengio/);
     });
+
+    for (const height of [900, 420]) {
+      test(`chapter links and history at 1440 × ${height}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: 1440, height });
+        await page.goto("/journey/");
+        const nav = page.getByRole("navigation", {
+          name: "Chapter navigation",
+        });
+        const current = nav.locator('[aria-current="step"]');
+        if (javaScriptEnabled) await expect(current).toHaveText("The Numbers");
+        else await expect(nav.locator("[aria-current]")).toHaveCount(0);
+        await nav.getByText("Groww").click();
+        await expect(page).toHaveURL(/#chapter-groww$/);
+        await expect(page.locator("#groww-heading")).toBeInViewport();
+        if (javaScriptEnabled) {
+          await expect(current).toHaveText("Groww");
+          await nav.getByText("Next").click();
+          await expect(current).toHaveText("Next");
+          await page.goBack();
+          await expect(current).toHaveText("Groww");
+          await page.goForward();
+          await expect(current).toHaveText("Next");
+        } else {
+          await expect(nav.locator("[aria-current]")).toHaveCount(0);
+        }
+      });
+    }
   });
 }
 

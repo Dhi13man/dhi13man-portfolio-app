@@ -210,30 +210,26 @@ export default async function Home() {
           </SectionHeader>
 
           {currentProjects.length > 0 && (
-            <div className="space-y-4 mb-8">
-              <h3 className="caption">Active Projects</h3>
-              <div className="projects">
-                {currentProjects.map((project) => (
-                  <ProjectCard
-                    key={project.name}
-                    project={project}
-                    headingLevel={4}
-                    compact
-                  />
-                ))}
-              </div>
+            <div className="mb-8">
+              <h3 className="caption mb-4">Active Projects</h3>
+              {currentProjects.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  project={project}
+                  headingLevel={4}
+                  compact
+                />
+              ))}
             </div>
           )}
 
           {currentVentures.length > 0 && (
-            <div className="space-y-4">
-              <h3 className="caption">Active Ventures</h3>
-              <div className="projects">
-                {currentVentures.map((venture) => (
-                  <VentureCard key={venture.name} venture={venture} />
-                ))}
-              </div>
-            </div>
+            <>
+              <h3 className="caption mb-4">Active Ventures</h3>
+              {currentVentures.map((venture) => (
+                <VentureCard key={venture.name} venture={venture} />
+              ))}
+            </>
           )}
         </Section>
       )}

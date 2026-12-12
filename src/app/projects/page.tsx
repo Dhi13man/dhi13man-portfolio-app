@@ -25,11 +25,9 @@ export default function ProjectsPage() {
         </SectionDescription>
       </SectionHeader>
 
-      <div className="projects">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} headingLevel={2} />
-        ))}
-      </div>
+      {projects.map((project) => (
+        <ProjectCard key={project.name} project={project} headingLevel={2} />
+      ))}
     </Section>
   );
 }

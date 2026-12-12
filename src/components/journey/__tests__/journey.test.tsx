@@ -67,6 +67,11 @@ it("keeps every chapter, proof and contact in a single copy with native fragment
     ).toBeInTheDocument();
   for (const url of Object.values(ctaLinks))
     expect(container.querySelector(`a[href="${url}"]`)).toBeInTheDocument();
+  expect(
+    container.querySelector(
+      '#chapter-cta a[href="mailto:dhiman.seal@hotmail.com"]',
+    ),
+  ).toBeInTheDocument();
   expect(container.querySelector("a button,button a")).toBeNull();
 });
 

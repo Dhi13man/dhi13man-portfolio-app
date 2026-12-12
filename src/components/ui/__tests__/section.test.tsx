@@ -172,22 +172,8 @@ describe('SectionTitle', () => {
     })
   })
 
-  describe('SectionTitle_whenRendered_thenHasTypographyStyles', () => {
-    it('should have correct typography styles', () => {
-      // Arrange
-      const title = 'Title'
-
-      // Act
-      render(<SectionTitle>{title}</SectionTitle>)
-
-      // Assert
-      const heading = screen.getByRole('heading', { level: 2 })
-      expect(heading).toHaveClass('page-title')
-    })
-  })
-
-  describe('SectionTitle_whenCustomClassName_thenMergesClasses', () => {
-    it('should merge custom className', () => {
+  describe('SectionTitle_whenCustomClassName_thenForwardsClass', () => {
+    it('should forward custom className', () => {
       // Arrange
       const customClass = 'custom-title'
 

@@ -140,7 +140,7 @@ export const projects: Project[] = [
     description:
       "I wrapped the openrouteservice API in a Dart and Flutter package.",
     details: [
-      "My November 2025 notes listed 85+ likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 90 likes and 150/160 points. GitHub showed 31 stars. The earlier figures of 100+ GitHub stars and 1.5K+ development teams are unverified.",
+      "My November 2025 notes listed 85+ likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 90 likes and 150/160 points. GitHub showed 31 stars. The earlier figures of 100+ GitHub stars and 1.5K+ development teams worldwide are unverified.",
       "My original implementation included typed data models and reported 100% test coverage",
       "Received commendation from the openrouteservice team, becoming a 'Flutter Gem'",
       "Supports routing, directions, isochrones, time-distance matrices, Pelias geocoding, POIs, elevation, and route optimizations",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     description:
       "A null-safe Dart/Flutter package for Nordigen EU PSD2 AISP Banking API Integration.",
     details: [
-      "Nordigen recognized the library as a Dart/Flutter community package. The original documentation link may no longer work.",
+      "My earlier notes describe Nordigen recognizing this as its premier Dart/Flutter community package. The original documentation link may no longer work.",
       "The account information API has been completely encapsulated",
       "My earlier notes recorded 50+ downloads, 10 likes and 160/160 pub.dev points. I didn’t record the download window.",
     ],
