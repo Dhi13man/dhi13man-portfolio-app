@@ -11,6 +11,7 @@ export const education: Education[] = [
           "My coursework was in electronics. I spent much of my time outside class on robotics and teaching.",
         details: [
           "Specialized in Electronics and Communications Engineering",
+          "Won national-level accolades in Robotics, IoT, and business plan competitions",
           "Won first place with Eminence Robotics at NIT Patna’s Techno Cultural Fest",
           "Co-founded and led Eminence Robotics and TechEngio",
         ],
