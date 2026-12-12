@@ -59,6 +59,8 @@ const profilePageSchema = {
           "@id": ezHomeo.link,
           name: ezHomeo.name,
           url: ezHomeo.link,
+          description: `${ezHomeo.description} ${ezHomeo.adoption}`,
+          image: `${SITE_URL}${ezHomeo.images.primary}`,
         },
       ],
       homeLocation: { "@type": "City", name: "Bengaluru" },

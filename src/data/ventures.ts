@@ -3,7 +3,8 @@ import { ezHomeo } from "./ezhomeo";
 
 export const ventures: Venture[] = [
   {
-    about: `${ezHomeo.doctorMetric} and ${ezHomeo.consultationMetric}.`,
+    about: ezHomeo.adoption,
+    images: ezHomeo.images,
     name: ezHomeo.name,
     links: {
       primary: ezHomeo.link,
@@ -14,10 +15,10 @@ export const ventures: Venture[] = [
         ...ezHomeo.role,
         description: ezHomeo.description,
         details: [
-          `${ezHomeo.patientMetric} recorded. ${ezHomeo.payingUsersMetric} from top-tier homeopathic institutions.`,
+          ezHomeo.traction,
           `${ezHomeo.learn.name}: ${ezHomeo.learn.description}`,
-          "EzHomeo is developing its own repertory model to match symptoms to repertory entries.",
-          `${ezHomeo.testsMetric} across the backend and frontend. Production runs on Google Compute Engine, managed with Pulumi.`,
+          ezHomeo.review,
+          ezHomeo.demos,
         ],
         location: "India",
       },

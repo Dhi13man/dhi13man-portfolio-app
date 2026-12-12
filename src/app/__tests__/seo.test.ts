@@ -234,8 +234,7 @@ describe("search indexing signals", () => {
       expect(response.headers.get("content-type")).toMatch(/^text\/plain/);
       expect(aiSource).toContain(`${experienceYears} years`);
       expect(aiSource).toContain(startupTraction);
-      expect(aiSource).not.toContain(ezHomeo.doctorMetric);
-      expect(aiSource).not.toContain(ezHomeo.consultationMetric);
+      expect(aiSource).toContain("2,000+ registered homeopaths and 5,000+ consultations.");
     });
 
     it("llmsTxt_whenTransactionScaleIsRead_thenUsesDailyTransactions", async () => {
