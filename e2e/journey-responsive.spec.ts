@@ -157,3 +157,99 @@ test("the two figures link to different evidence, without requiring animation", 
     );
   }
 });
+
+test("home illustration follows the hero grid without cropping either strand", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [320, 640],
+    [390, 844],
+    [600, 900],
+    [717, 512],
+    [832, 900],
+    [833, 900],
+    [884, 1104],
+    [896, 900],
+    [897, 900],
+    [1024, 768],
+    [1280, 800],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await test.step(`${width} × ${height}`, async () => {
+      const rect = (selector: string) =>
+        page
+          .locator(selector)
+          .evaluate((el) => el.getBoundingClientRect().toJSON());
+      const hero = await rect(".hero");
+      const copy = await rect(".hero > div");
+      const art = await rect(".plate svg");
+      expect((await rect(".byline img")).top).toBeGreaterThanOrEqual(
+        (await rect(".masthead")).bottom,
+      );
+      expect(art.right).toBeCloseTo(hero.right, 0);
+      if (width <= 832) {
+        expect(art.left).toBeCloseTo(copy.left, 0);
+        expect(art.top).toBeGreaterThan(copy.bottom);
+      } else {
+        expect(art.left).toBeGreaterThan(copy.right);
+        expect(art.top).toBeLessThan(copy.bottom);
+      }
+      const caption = await rect(".latency");
+      const cropped = await page.locator(".plate g path").evaluateAll(
+        (paths, { art, caption }) =>
+          paths
+            .filter((element) => {
+              const path = element as SVGPathElement;
+              const box = path.getBoundingClientRect();
+              const end = path.getPointAtLength(path.getTotalLength());
+              return (
+                box.left <= art.left ||
+                box.right >= art.right ||
+                box.top <= art.top ||
+                box.bottom >= art.bottom ||
+                end.matrixTransform(path.getScreenCTM()!).y >= caption.top
+              );
+            })
+            .map((path) => path.getAttribute("d")),
+        { art, caption },
+      );
+      expect(cropped).toEqual([]);
+    });
+  }
+  expect(
+    await page
+      .locator(".plate")
+      .evaluate((el) => el.getAnimations({ subtree: true }).length),
+  ).toBe(0);
+});
+
+test("the strands draw and the numbers settle only on first view", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 717, height: 400 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const plate = page.locator(".plate");
+  const animations = () =>
+    plate.evaluate((el) =>
+      Array.from(
+        new Set(
+          el
+            .getAnimations({ subtree: true })
+            .map((animation) => (animation as CSSAnimation).animationName),
+        ),
+      ).sort(),
+    );
+  await expect(plate).not.toBeInViewport();
+  expect(await animations()).toEqual(["draw-strands", "settle"]);
+  await plate.scrollIntoViewIfNeeded();
+  await expect.poll(animations).toEqual([]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(plate).not.toBeInViewport();
+  await plate.scrollIntoViewIfNeeded();
+  expect(await animations()).toEqual([]);
+});

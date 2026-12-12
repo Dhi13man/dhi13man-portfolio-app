@@ -227,7 +227,7 @@ time {
   width: 45%;
   text-wrap: pretty;
   z-index: 1;
-  font: 2.42cqw/1.32 var(--font-mono);
+  font: max(0.69rem, 2.42cqw)/1.32 var(--font-mono);
   letter-spacing: -0.04em;
   background: var(--color-background);
   color: inherit;
@@ -248,6 +248,7 @@ time {
   left: 4%;
 }
 .plate .latency {
+  min-width: min(12rem, 92%);
   bottom: 3%;
   right: 4%;
   text-align: right;
@@ -272,6 +273,28 @@ time {
     }
     to {
       offset-distance: 100%;
+    }
+  }
+  .plate {
+    timeline-trigger: --signal view();
+  }
+  .plate g:has(> path) {
+    stroke-dasharray: 1;
+    animation: draw-strands 850ms 120ms ease-out backwards;
+    animation-trigger: --signal play-once;
+  }
+  .plate strong {
+    animation: settle 550ms 120ms ease-out backwards;
+    animation-trigger: --signal play-once;
+  }
+  @keyframes draw-strands {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(0.15em);
     }
   }
 }
@@ -470,8 +493,19 @@ li:target {
     }
   }
 }
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 15.9vw, 6.5rem);
+  }
+  .hero .intro {
+    max-width: none;
+  }
+}
 @media (max-width: 56rem) {
-  .hero,
   .spread,
   .record,
   .chapter {
@@ -481,18 +515,10 @@ li:target {
   .hero {
     padding-block: 2rem;
   }
-  .hero h1 {
-    font-size: clamp(3.2rem, 15.9vw, 6.5rem);
-  }
-  .plate {
-    width: min(100%, 34rem);
-    justify-self: center;
-  }
   .plate a {
     width: 51%;
     font-size: max(0.69rem, 2.95cqw);
   }
-  .hero .intro,
   .page-intro p {
     max-width: 55ch;
   }

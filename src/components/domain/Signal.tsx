@@ -32,6 +32,7 @@ export function Signal() {
           {Array.from({ length: 31 }, (_, i) => (
             <path
               key={i}
+              pathLength="1"
               d={`M10 ${202 + 3 * i} C180 ${42 + 5 * i} 223 ${447 - 7 * i} 338 ${135 + 2 * i} C398 ${-46 + i * 6} 462 ${91 + i * 6} 530 ${125 + i * 3}`}
             />
           ))}
@@ -40,6 +41,7 @@ export function Signal() {
           {Array.from({ length: 13 }, (_, i) => (
             <path
               key={i}
+              pathLength="1"
               d={`M10 ${322 + i * 3} C180 ${380 - 6 * i} 185 ${50 + i * 8} 319 ${207 - i * 3} S450 ${185 - i * 5} 530 ${265 - i * 3}`}
             />
           ))}
