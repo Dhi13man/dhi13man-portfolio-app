@@ -276,11 +276,9 @@ export const currentNarrative = {
   ezhomeo: {
     ...ezHomeo,
     metrics: [
-      ezHomeo.doctorMetric,
-      ezHomeo.consultationMetric,
-      ezHomeo.patientMetric,
-      ezHomeo.payingUsersMetric,
-      ezHomeo.testsMetric,
+      ezHomeo.adoption,
+      ezHomeo.traction,
+      ezHomeo.demos,
     ],
   },
 };

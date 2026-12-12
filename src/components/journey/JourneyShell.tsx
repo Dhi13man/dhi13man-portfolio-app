@@ -55,6 +55,7 @@ function Entry({
   description,
   details,
   image,
+  imageAlt,
   link,
 }: {
   title: string;
@@ -62,6 +63,7 @@ function Entry({
   description: string;
   details?: string[];
   image?: string;
+  imageAlt?: string;
   link?: string;
 }) {
   return (
@@ -85,7 +87,11 @@ function Entry({
         </ul>
       )}
       {image && (
-        <ImageGallery images={[image]} alt={title} thumbnailSize="lg" />
+        <ImageGallery
+          images={[image]}
+          alt={imageAlt ?? title}
+          thumbnailSize="lg"
+        />
       )}
     </article>
   );
@@ -149,6 +155,8 @@ export function JourneyShell({
           subtitle={`${ezhomeo.role.title} · ${ezhomeo.role.startDate} - ${ezhomeo.role.endDate}`}
           description={ezhomeo.description}
           details={ezhomeo.metrics}
+          image={ezhomeo.images.primary}
+          imageAlt={ezhomeo.images.alt}
         />
         <div className="entry">
           <h3>Tools I use</h3>

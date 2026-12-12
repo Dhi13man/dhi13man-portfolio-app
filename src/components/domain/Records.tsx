@@ -38,7 +38,11 @@ export function Sources({
         })}
       </div>
       {images.length > 0 && (
-        <ImageGallery images={images} alt={item.name} thumbnailSize="lg" />
+        <ImageGallery
+          images={images}
+          alt={item.images?.alt ?? item.name}
+          thumbnailSize="lg"
+        />
       )}
     </>
   );

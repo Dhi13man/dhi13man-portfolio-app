@@ -4,6 +4,7 @@ export interface Links {
 }
 
 export interface Images {
+  alt?: string;
   primary?: string;
   others?: string[];
 }
