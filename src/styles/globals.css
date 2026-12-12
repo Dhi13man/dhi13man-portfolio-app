@@ -572,7 +572,7 @@ li:target {
   margin-top: 0.55rem;
 }
 .journey-index [aria-current] {
-  font-weight: 700;
+  text-decoration: underline 3px;
   color: var(--color-text-primary);
 }
 @media (min-width: 68.01rem) {
