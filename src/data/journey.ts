@@ -138,7 +138,6 @@ export const foundationCards: FoundationCard[] = [
       "1st Position, AgriHacks e-Ideathon, Jorhat Engineering College",
     ],
     image: "/assets/ventures/eminence_robotics-accolades.jpeg",
-    link: "https://eminencerobotics.org",
   },
   {
     title: "Freelancing: Cashtic",
@@ -220,7 +219,6 @@ export const ventures: VentureEntry[] = [
       "Ran the tech transfer to the acquirer",
     ],
     image: "/assets/work_experiences/agrijod-cover.webp",
-    link: "https://agrijod.in",
   },
   {
     name: "Banalo",
@@ -228,7 +226,6 @@ export const ventures: VentureEntry[] = [
     description:
       "I tried to build Blue Apron for India. Got VC mentorship, pitched in competitions, built the mockups. Then I did the math: unit economics didn't work for daily fresh ingredient delivery in Indian metros at our target price point. I closed it. That decision taught me more about business viability than any success.",
     image: "/assets/ventures/banalo-value_proposition.webp",
-    link: "https://www.eminencerobotics.org/banalo",
   },
   {
     name: "OnlyForms",
@@ -300,8 +297,7 @@ export const ossHighlights: OSSProject[] = [
     name: "open_route_service",
     description:
       "Dart/Flutter client for openrouteservice API. Flutter Gem commendation.",
-    metric:
-      "November 2025 notes: 85+ likes, 160/160 points. On 12 Dec 2026: 90 likes, 150/160 points.",
+    metric: "90 likes and 150/160 points on pub.dev.",
     link: "https://pub.dev/packages/open_route_service",
   },
   {

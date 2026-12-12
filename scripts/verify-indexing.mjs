@@ -284,9 +284,13 @@ function verifyProfileLinks() {
   const profile = graph.find((node) => node["@type"] === "ProfilePage");
   assert.equal(profile.mainEntity["@id"], person["@id"]);
   assert.equal(person.name, document.querySelector("h1").textContent);
-  assert.ok(
-    document.querySelector("main").textContent.includes(person.worksFor.name),
+  assert.deepEqual(
+    person.worksFor.map(({ name }) => name).sort(),
+    ["EzHomeo", "Rippling"],
   );
+  for (const { name } of person.worksFor) {
+    assert.ok(document.querySelector("main").textContent.includes(name));
+  }
   assert.doesNotMatch(structuredData, /dhimanseal\.dev/i);
   assert.match(
     structuredData,

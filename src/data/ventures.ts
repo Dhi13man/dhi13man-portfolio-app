@@ -7,6 +7,7 @@ export const ventures: Venture[] = [
     name: ezHomeo.name,
     links: {
       primary: ezHomeo.link,
+      others: [ezHomeo.learn.link],
     },
     roles: [
       {
@@ -14,7 +15,7 @@ export const ventures: Venture[] = [
         description: ezHomeo.description,
         details: [
           `${ezHomeo.patientMetric} recorded. ${ezHomeo.payingUsersMetric} from top-tier homeopathic institutions.`,
-          "EzHomeo Learn offers a searchable materia medica library.",
+          `${ezHomeo.learn.name}: ${ezHomeo.learn.description}`,
           "EzHomeo is developing its own repertory model to match symptoms to repertory entries.",
           `${ezHomeo.testsMetric} across the backend and frontend. Production runs on Google Compute Engine, managed with Pulumi.`,
         ],
@@ -28,9 +29,6 @@ export const ventures: Venture[] = [
     images: {
       others: [],
       primary: "/assets/work_experiences/agrijod-cover.webp",
-    },
-    links: {
-      primary: "https://agrijod.in",
     },
     name: "AgriJod",
     roles: [
@@ -82,9 +80,6 @@ export const ventures: Venture[] = [
       others: ["/assets/ventures/banalo-ui_mockup.webp"],
       primary: "/assets/ventures/banalo-value_proposition.webp",
     },
-    links: {
-      primary: "https://www.eminencerobotics.org/banalo",
-    },
     name: "Banalo",
     roles: [
       {
@@ -109,9 +104,6 @@ export const ventures: Venture[] = [
     images: {
       others: ["/assets/ventures/eminence_robotics-products.jpeg"],
       primary: "/assets/ventures/eminence_robotics-accolades.jpeg",
-    },
-    links: {
-      primary: "https://eminencerobotics.org",
     },
     name: "Eminence Robotics",
     roles: [

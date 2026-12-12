@@ -34,8 +34,9 @@ Previously he built UPI payments and real-time market data systems at Groww.
 - 6 ventures documented in the portfolio, including AgriJod, OnlyForms,
   Banalo, Eminence Robotics, TechEngio, and EzHomeo. He advised AgriJod from May 2023 to April 2024 before its acquisition in September 2025.
 - ${startupTraction}
-- Co-founded EzHomeo (${ezHomeo.role.startDate} to ${ezHomeo.role.endDate}).
+- Co-founder of EzHomeo (${ezHomeo.role.startDate} to ${ezHomeo.role.endDate}).
   The platform has ${ezHomeo.patientMetric} recorded.
+- [${ezHomeo.learn.name}](${ezHomeo.learn.link}): ${ezHomeo.learn.description}
 - National Winner, Tata Imagination Challenge 2024
 - National Runner-up, ONDC Build for Bharat 2024
 

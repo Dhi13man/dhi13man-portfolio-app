@@ -40,7 +40,7 @@ export const projects: Project[] = [
     details: [
       "Published on npm with TypeScript SDK and comprehensive documentation",
       "Integrates 12+ classical and contemporary homeopathic repertories with 600+ remedies",
-      "My earlier Vitest figures were 779+ tests and 94.6% coverage. On 12 Dec 2026 the README reported 1,100+ tests and 95%+ coverage.",
+      "1,100+ tests with 95%+ coverage",
       "Provides structured responses with remedy weights, statistics, and guided symptom analysis workflows",
       "Includes request caching and deduplication for optimal performance and API efficiency",
       "Compatible with Claude, OpenAI, Vercel AI SDK, and LangChain through MCP protocol",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     description:
       "I wrapped the openrouteservice API in a Dart and Flutter package.",
     details: [
-      "My November 2025 notes listed 85+ likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 90 likes and 150/160 points. GitHub showed 31 stars. The earlier figures of 100+ GitHub stars and 1.5K+ development teams worldwide are unverified.",
+      "90 likes and 150/160 points on pub.dev · 31 GitHub stars",
       "My original implementation included typed data models and reported 100% test coverage",
       "Received commendation from the openrouteservice team, becoming a 'Flutter Gem'",
       "Supports routing, directions, isochrones, time-distance matrices, Pelias geocoding, POIs, elevation, and route optimizations",
@@ -162,9 +162,9 @@ export const projects: Project[] = [
     description:
       "A null-safe Dart/Flutter package for Nordigen EU PSD2 AISP Banking API Integration.",
     details: [
-      "My earlier notes describe Nordigen recognizing this as its premier Dart/Flutter community package. The original documentation link may no longer work.",
+      "Nordigen (now GoCardless Bank Account Data) listed this package as its community Flutter library.",
       "The account information API has been completely encapsulated",
-      "My earlier notes recorded 50+ downloads, 10 likes and 160/160 pub.dev points. I didn’t record the download window.",
+      "10 likes and 160/160 points on pub.dev",
     ],
     endDate: "Present",
     images: {
@@ -174,7 +174,7 @@ export const projects: Project[] = [
     links: {
       others: [
         "https://github.com/Dhi13man/nordigen_integration",
-        "https://nordigen.com/en/account_information_documenation/integration/libraries/",
+        "https://web.archive.org/web/20210731055935/https://nordigen.com/en/account_information_documenation/integration/libraries/",
       ],
       primary: "https://pub.dev/packages/nordigen_integration",
     },
@@ -207,7 +207,7 @@ export const projects: Project[] = [
   {
     description: "Open-source package for moor database to CSV conversion.",
     details: [
-      "My earlier notes recorded over 100 downloads (period unspecified), 13 likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 14 likes and 150/160 points.",
+      "14 likes and 150/160 points on pub.dev",
       "Allows easy exporting of Moor databases to CSV",
     ],
     endDate: "Present",

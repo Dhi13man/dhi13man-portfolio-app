@@ -160,12 +160,10 @@ export function JourneyShell({
         <div className="entry">
           <h3>Open source</h3>
           <p>
-            My earlier count was {ossSummary.projects} open-source projects with{" "}
-            {ossSummary.stars} combined GitHub stars. See{" "}
-            <Link prefetch={false} href="/">
-              the latest repository count
-            </Link>
-            .
+            <a href={ctaLinks.github}>
+              {ossSummary.projects} open-source projects · {ossSummary.stars}{" "}
+              GitHub stars
+            </a>
           </p>
           {ossHighlights.map((project) => (
             <div className="mt-6" key={project.name}>
