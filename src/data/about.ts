@@ -29,7 +29,7 @@ export const aboutData: About = {
       skills: [
         "System Design",
         "Open Source",
-        "When should we stop?",
+        "Technical Leadership",
         "Microservices",
       ],
     },

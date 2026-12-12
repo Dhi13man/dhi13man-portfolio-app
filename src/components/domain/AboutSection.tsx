@@ -28,7 +28,7 @@ export function AboutSection({ data }: { data: About }) {
           {data.values.map(({ number, title, description, link }) => (
             <li key={number}>
               <h3>
-                <a href={link}>{title} ↗</a>
+                <a href={link}>{title}</a>
               </h3>
               <p>{description}</p>
             </li>

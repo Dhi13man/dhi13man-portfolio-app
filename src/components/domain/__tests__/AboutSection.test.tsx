@@ -15,7 +15,7 @@ it("links the three decisions and keeps each skill under its original area", () 
   for (const value of aboutData.values) {
     expect(
       within(section).getByRole("link", {
-        name: new RegExp(value.title.slice(0, 10)),
+        name: value.title,
       }),
     ).toHaveAttribute("href", value.link);
     expect(section).toHaveTextContent(value.description);
@@ -27,4 +27,11 @@ it("links the three decisions and keeps each skill under its original area", () 
   expect(
     screen.getByRole("link", { name: "Read the full career story" }),
   ).toHaveAttribute("href", "/journey/");
+});
+
+it("keeps technical leadership in the skills list, separate from the Banalo decision", () => {
+  render(<AboutSection data={aboutData} />);
+  const skills = screen.getByText("Specializations").nextElementSibling;
+  expect(skills).toHaveTextContent("Technical Leadership");
+  expect(skills).not.toHaveTextContent("When should we stop?");
 });
