@@ -1,17 +1,30 @@
-import { formatMetricValue, growwMetrics } from "@/data/metrics";
+import {
+  formatMetricValue,
+  payingUsersText,
+  portfolioMetrics,
+} from "@/data/metrics";
 
-/** Two independent illustrations, not time series or a shared pipeline. */
-export function Signal() {
+export function Signal({ totalStars }: { totalStars: number | null }) {
   return (
-    <figure className="plate" aria-label="Two different measurements at Groww">
-      <a href="/experience/#groww-upi" className="volume">
-        <strong>{formatMetricValue(growwMetrics.payments)}</strong>{" "}
-        {growwMetrics.payments.label} ↗
+    <figure className="plate" aria-label="My startups and open-source work">
+      <a href="/ventures/" className="startups">
+        <strong>{formatMetricValue(portfolioMetrics.startupUsers)}</strong>{" "}
+        {portfolioMetrics.startupUsers.label}, including {payingUsersText} ↗
       </a>
-      <a href="/experience/#groww-market-data" className="latency">
-        <strong>{formatMetricValue(growwMetrics.marketData)}</strong>{" "}
-        {growwMetrics.marketData.label} ↗
-      </a>
+      {totalStars === null ? (
+        <a href="/projects/#spring-multi-data-source" className="open-source">
+          <strong>Spring Boot</strong> library on Maven Central ↗
+        </a>
+      ) : (
+        <a
+          href="https://github.com/Dhi13man?tab=repositories&sort=stargazers"
+          className="open-source"
+        >
+          <strong>{totalStars.toLocaleString("en-IN")}</strong> GitHub stars on
+          my <br />
+          open-source projects ↗
+        </a>
+      )}
       <svg viewBox="0 0 540 400" aria-hidden="true" fill="none">
         <defs>
           <pattern

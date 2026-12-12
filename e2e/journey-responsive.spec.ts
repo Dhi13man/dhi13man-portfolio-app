@@ -158,17 +158,40 @@ test("keyboard users can leave the mobile menu and return to the gallery opener"
   await expect(first).toBeFocused();
 });
 
-test("the two figures link to different evidence, without requiring animation", async ({
+test("the hero leads with personal work and keeps both Groww results in Experience", async ({
   page,
 }) => {
-  for (const fragment of ["groww-upi", "groww-market-data"]) {
-    await page.goto("/");
-    await page.locator(`figure a[href$="#${fragment}"]`).click();
-    await expect(page.locator("#" + fragment)).toBeInViewport();
-    await expect(page.locator("#" + fragment)).toContainText(
-      fragment === "groww-upi" ? "UPI" : "Option Greeks",
-    );
-  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  await expect(hero).not.toContainText(/Groww|EzHomeo|CTO/i);
+  await expect(hero.getByRole("link", { name: "Rippling" })).toHaveAttribute(
+    "href",
+    "/experience/#rippling",
+  );
+  await hero
+    .getByRole("link", { name: /2,000\+ users across my startups/ })
+    .click();
+  await expect(page.locator("main")).toContainText(
+    "2,000+ users, including 20+ paying users",
+  );
+  await page.goBack();
+  await hero
+    .getByRole("link", { name: "Spring Boot library", exact: true })
+    .click();
+  await expect(page.locator("#spring-multi-data-source")).toBeInViewport();
+  await expect(page.locator("#spring-multi-data-source")).toContainText(
+    "Maven Central",
+  );
+  await page.goBack();
+  await page.getByRole("link", { name: /300K\+ successful UPI/ }).click();
+  await expect(page.locator("#groww-upi")).toBeInViewport();
+  await expect(page.locator("#groww-upi")).toContainText(
+    "300,000+ successful UPI transactions per day",
+  );
+  await expect(page.locator("#groww-market-data")).toContainText(
+    "under 10 ms of latency",
+  );
 });
 
 test("home illustration follows the hero grid without cropping either strand", async ({
@@ -211,24 +234,28 @@ test("home illustration follows the hero grid without cropping either strand", a
         expect(art.left).toBeGreaterThan(copy.right);
         expect(art.top).toBeLessThan(copy.bottom);
       }
-      const caption = await rect(".latency");
+      const startup = await rect(".startups");
+      const caption = await rect(".open-source");
       const cropped = await page.locator(".plate g path").evaluateAll(
-        (paths, { art, caption }) =>
+        (paths, { art, startup, caption }) =>
           paths
             .filter((element) => {
               const path = element as SVGPathElement;
               const box = path.getBoundingClientRect();
+              const start = path.getPointAtLength(0);
               const end = path.getPointAtLength(path.getTotalLength());
               return (
                 box.left <= art.left ||
                 box.right >= art.right ||
                 box.top <= art.top ||
                 box.bottom >= art.bottom ||
+                start.matrixTransform(path.getScreenCTM()!).y <=
+                  startup.bottom ||
                 end.matrixTransform(path.getScreenCTM()!).y >= caption.top
               );
             })
             .map((path) => path.getAttribute("d")),
-        { art, caption },
+        { art, startup, caption },
       );
       expect(cropped).toEqual([]);
     });

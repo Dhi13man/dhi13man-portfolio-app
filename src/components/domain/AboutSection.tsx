@@ -3,7 +3,7 @@ import type { About } from "@/types/about";
 export function AboutSection({ data }: { data: About }) {
   return (
     <section className="measure about" aria-label="About">
-      <ul className="ledger">
+      <ul className="ledger" aria-label="Career highlights">
         {data.highlights.map(({ label, value, link }) => (
           <li key={label}>
             <a href={link}>
