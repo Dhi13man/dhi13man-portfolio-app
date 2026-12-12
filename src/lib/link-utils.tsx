@@ -6,7 +6,7 @@ function matchesDomain(hostname: string, domain: string): boolean {
 // Detect link type from URL
 export function getLinkType(
   url: string,
-): "github" | "linkedin" | "youtube" | "npm" | "pubdev" | "generic" {
+): "github" | "linkedin" | "youtube" | "npm" | "pubdev" | "archive" | "generic" {
   try {
     const parsedUrl = new URL(url);
     const hostname = parsedUrl.hostname.toLowerCase();
@@ -18,6 +18,7 @@ export function getLinkType(
     if (matchesDomain(hostname, "npmjs.com") || matchesDomain(hostname, "npm.im"))
       return "npm";
     if (matchesDomain(hostname, "pub.dev")) return "pubdev";
+    if (hostname === "web.archive.org") return "archive";
     return "generic";
   } catch {
     // If URL parsing fails, return generic
@@ -27,7 +28,7 @@ export function getLinkType(
 
 // Get display name for link type
 export function getLinkLabel(
-  type: "github" | "linkedin" | "youtube" | "npm" | "pubdev" | "generic",
+  type: "github" | "linkedin" | "youtube" | "npm" | "pubdev" | "archive" | "generic",
 ): string {
   const labels = {
     github: "GitHub",
@@ -35,6 +36,7 @@ export function getLinkLabel(
     youtube: "YouTube",
     npm: "npm",
     pubdev: "pub.dev",
+    archive: "Archived source",
     generic: "Link",
   };
   return labels[type];

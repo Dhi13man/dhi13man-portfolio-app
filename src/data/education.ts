@@ -11,7 +11,7 @@ export const education: Education[] = [
           "My coursework was in electronics. I spent much of my time outside class on robotics and teaching.",
         details: [
           "Specialized in Electronics and Communications Engineering",
-          "Won national-level accolades in Robotics, IoT, and business plan competitions",
+          "Won first place with Eminence Robotics at NIT Patna’s Techno Cultural Fest",
           "Co-founded and led Eminence Robotics and TechEngio",
         ],
         endDate: "2022",
@@ -28,7 +28,8 @@ export const education: Education[] = [
       others: [
         "https://linkedin.com/school/national-institute-of-technology-silchar/",
       ],
-      primary: "http://www.nits.ac.in/achievements/cultural.php",
+      primary:
+        "https://web.archive.org/web/20241102171507/http://www.nits.ac.in/achievements/cultural.php",
     },
     name: "National Institute of Technology (NIT), Silchar",
   },

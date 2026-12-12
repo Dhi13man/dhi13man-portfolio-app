@@ -1,6 +1,10 @@
 import { getLinkType, getLinkLabel } from '../link-utils'
 
 describe('getLinkType', () => {
+  it('identifies an archived page by its host, not the original URL', () => {
+    expect(getLinkType('https://web.archive.org/web/20210731055935/https://github.com/')).toBe('archive')
+  })
+
   describe('getLinkType_whenGitHubUrl_thenReturnsGithub', () => {
     it.each([
       ['https://github.com/user/repo'],
@@ -152,6 +156,7 @@ describe('getLinkLabel', () => {
       ['youtube', 'YouTube'],
       ['npm', 'npm'],
       ['pubdev', 'pub.dev'],
+      ['archive', 'Archived source'],
       ['generic', 'Link'],
     ] as const)('should return %s for type %s', (type, expected) => {
       // Arrange

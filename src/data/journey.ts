@@ -297,8 +297,7 @@ export const ossHighlights: OSSProject[] = [
     name: "open_route_service",
     description:
       "Dart/Flutter client for openrouteservice API. Flutter Gem commendation.",
-    metric:
-      "November 2025 notes: 85+ likes, 160/160 points. On 12 Dec 2026: 90 likes, 150/160 points.",
+    metric: "90 likes and 150/160 points on pub.dev.",
     link: "https://pub.dev/packages/open_route_service",
   },
   {
