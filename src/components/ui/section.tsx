@@ -17,7 +17,7 @@ const Section = React.forwardRef<HTMLElement, SectionProps>(
         )}
         {...props}
       >
-        <div className="max-w-[1200px] mx-auto px-8">{children}</div>
+        <div className="measure">{children}</div>
       </section>
     );
   },
@@ -28,7 +28,7 @@ const SectionHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("space-y-2 mb-8", className)} {...props} />
+  <div ref={ref} className={cn("page-intro", className)} {...props} />
 ));
 SectionHeader.displayName = "SectionHeader";
 
@@ -38,14 +38,7 @@ interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
 
 const SectionTitle = React.forwardRef<HTMLHeadingElement, SectionTitleProps>(
   ({ as: Heading = "h2", className, ...props }, ref) => (
-    <Heading
-      ref={ref}
-      className={cn(
-        "text-32 font-display font-bold text-text-primary",
-        className,
-      )}
-      {...props}
-    />
+    <Heading ref={ref} className={cn("page-title", className)} {...props} />
   ),
 );
 SectionTitle.displayName = "SectionTitle";

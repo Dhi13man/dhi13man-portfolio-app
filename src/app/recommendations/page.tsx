@@ -12,16 +12,16 @@ export const metadata = PAGE_SEO.recommendations.metadata;
 
 export default function RecommendationsPage() {
   return (
-    <Section noDivider className="py-16">
+    <Section noDivider>
       <SectionHeader>
         <SectionTitle as="h1">Recommendations</SectionTitle>
         <SectionDescription>
-          Testimonials and endorsements from clients, colleagues, and partners
-          who have worked with me.
+          György worked with me at <a href="/experience/#cashtic">Cashtic</a>.
+          Rajkram and stuffynose hired me through Fiverr. These are their words.
         </SectionDescription>
       </SectionHeader>
 
-      <div className="space-y-4 mt-8">
+      <div className="quotes">
         {recommendations.map((recommendation) => (
           <RecommendationCard
             key={recommendation.from}

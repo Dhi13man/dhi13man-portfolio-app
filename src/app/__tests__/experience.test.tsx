@@ -105,7 +105,7 @@ describe('Experience Page', () => {
         screen.getByRole('heading', { level: 1, name: expectedTitle }),
       ).toBeInTheDocument()
       expect(
-        screen.getByText(/A journey through my professional career/),
+        screen.getByText(/I work on underwriting/),
       ).toBeInTheDocument()
     })
   })
@@ -209,7 +209,7 @@ describe('Experience Page', () => {
 
       // Assert
       const primaryLink = screen.getByRole('link', {
-        name: 'View Tech Company',
+        name: 'techcompany.com for Tech Company',
       })
       expect(primaryLink).toHaveAttribute('href', 'https://techcompany.com')
     })

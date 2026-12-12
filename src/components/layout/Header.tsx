@@ -1,107 +1,69 @@
 "use client";
 
 import Link from "next/link";
+import { EmailLink } from "@/components/layout/EmailLink";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { INDEXABLE_ROUTES } from "@/lib/routes";
 
 export function Header() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xs border-b border-border">
-      <div className="max-w-[1200px] mx-auto px-8">
-        <nav
-          className="flex items-center justify-between py-4"
-          aria-label="Main navigation"
+    <header className="masthead sticky top-0 z-50">
+      <nav
+        className="measure"
+        aria-label="Main navigation"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setOpen(false);
+        }}
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            trigger.current?.focus();
+          }
+        }}
+      >
+        <Link
+          prefetch={false}
+          href="/"
+          className="monogram"
+          aria-label="Dhiman Seal - Home"
         >
-          {/* Logo */}
-          <Link
-            href="/"
-            className="font-display text-20 font-bold text-text-primary hover:text-accent transition-colors duration-fast"
-            aria-label="Dhiman Seal - Home"
-          >
-            DS
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {INDEXABLE_ROUTES.map(({ navigationLabel, path }) => {
-              const isActive = pathname === path;
-              return (
-                <Link
-                  key={path}
-                  href={path}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "px-3 py-2 rounded text-14 font-medium transition-all duration-fast relative",
-                    isActive
-                      ? "text-accent"
-                      : "text-text-tertiary hover:text-text-primary hover:bg-hover-bg",
-                  )}
-                >
-                  {navigationLabel}
-                  {isActive && (
-                    <span
-                      className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-accent"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className="md:hidden p-2 text-text-tertiary hover:text-text-primary transition-colors duration-fast"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
-        </nav>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-menu"
-            className="md:hidden pb-4 border-t border-border mt-4 pt-4"
-          >
-            <div className="flex flex-col gap-1">
-              {INDEXABLE_ROUTES.map(({ navigationLabel, path }) => {
-                const isActive = pathname === path;
-                return (
-                  <Link
-                    key={path}
-                    href={path}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "px-3 py-2 rounded text-14 font-medium transition-all duration-fast",
-                      isActive
-                        ? "text-accent bg-hover-bg"
-                        : "text-text-tertiary hover:text-text-primary hover:bg-hover-bg",
-                    )}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {navigationLabel}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
+          DS
+        </Link>
+        <button
+          type="button"
+          ref={trigger}
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          {open ? <X /> : <Menu />} Menu
+        </button>
+        <div
+          id="mobile-menu"
+          className={open ? "contents-list shown" : "contents-list"}
+        >
+          {INDEXABLE_ROUTES.map(({ navigationLabel, path }) => (
+            <Link
+              prefetch={false}
+              key={path}
+              href={path}
+              aria-current={pathname === path ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {navigationLabel}
+            </Link>
+          ))}
+        </div>
+        <EmailLink variant="nav" />
+      </nav>
     </header>
   );
 }

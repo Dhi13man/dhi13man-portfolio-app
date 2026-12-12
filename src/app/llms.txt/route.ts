@@ -7,11 +7,10 @@ export function GET() {
   return new Response(
     `# Dhiman Seal - Software Engineer, Open-Source Creator, and Entrepreneur
 
-> Last updated: December 2, 2026
+> Last updated: December 12, 2026
 
-Dhiman Seal is a Software Engineer 2 at Rippling. He previously worked at
-Groww, where his portfolio documents payment infrastructure handling 300K+
-daily transactions and real-time data systems serving 13M+ users.
+Dhiman Seal is a full-stack Software Engineer 2 at Rippling in Bengaluru.
+Previously he built UPI payments and real-time market data systems at Groww.
 
 ## Canonical portfolio pages
 
@@ -19,7 +18,7 @@ daily transactions and real-time data systems serving 13M+ users.
 - [Journey](https://www.dhimanseal.com/journey/): Career and venture timeline
 - [Experience](https://www.dhimanseal.com/experience/): Roles at Rippling, Groww, and earlier organizations
 - [Projects](https://www.dhimanseal.com/projects/): Open-source and product engineering work
-- [Ventures](https://www.dhimanseal.com/ventures/): 6 founded or co-founded ventures
+- [Ventures](https://www.dhimanseal.com/ventures/): Six ventures, with founding and advisory roles distinguished
 - [Achievements](https://www.dhimanseal.com/achievements/): Awards, certifications, and test scores
 - [Recommendations](https://www.dhimanseal.com/recommendations/): Published client and colleague testimonials
 - [Education](https://www.dhimanseal.com/education/): Academic history and qualifications
@@ -29,11 +28,11 @@ daily transactions and real-time data systems serving 13M+ users.
 - ${experienceYears} years of full-time software engineering experience
 - Software Engineer 2, Full-Stack at Rippling since May 2026
 - Four years at Groww across internship and Software Engineer roles
-- Payment systems handling 300K+ daily transactions
-- Real-time data infrastructure serving 13M+ users
-- Open-source packages used by 1.5K+ development teams
+- [Groww UPI](https://www.dhimanseal.com/experience/#groww-upi): 300K+ successful UPI transactions per day
+- [Groww market data](https://www.dhimanseal.com/experience/#groww-market-data): under 10 ms for price triggers and Option Greeks. The 13M+ user base was company-wide.
+- [Spring Boot annotations](https://www.dhimanseal.com/projects/#spring-multi-data-source) for multiple JPA data sources. Adopted across 95% of his team’s microservices.
 - 6 ventures documented in the portfolio, including AgriJod, OnlyForms,
-  Banalo, Eminence Robotics, TechEngio, and EzHomeo
+  Banalo, Eminence Robotics, TechEngio, and EzHomeo. He advised AgriJod from May 2023 to April 2024 before its acquisition in September 2025.
 - ${startupTraction}
 - Co-founded EzHomeo (${ezHomeo.role.startDate} to ${ezHomeo.role.endDate}).
   The platform has ${ezHomeo.patientMetric} recorded.
@@ -43,7 +42,7 @@ daily transactions and real-time data systems serving 13M+ users.
 ## Public profiles and contact
 
 - [GitHub](https://github.com/Dhi13man)
-- [LinkedIn](https://linkedin.com/in/dhi13man)
+- [LinkedIn](https://www.linkedin.com/in/dhi13man/)
 - [Medium](https://medium.com/@dhi13man)
 - [npm](https://www.npmjs.com/~dhi13man)
 - [pub.dev](https://pub.dev/publishers/dhi13man.com/packages)

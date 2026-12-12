@@ -4,170 +4,24 @@ import {
   SectionTitle,
   SectionDescription,
 } from "@/components/ui/section";
-import {
-  Timeline,
-  TimelineItem,
-  TimelineHeader,
-  TimelineTitle,
-  TimelineMeta,
-  TimelineDate,
-  TimelineLocation,
-  TimelineContent,
-  TimelineDescription,
-} from "@/components/ui/timeline";
-import { Button } from "@/components/ui/button";
-import { ImageGallery } from "@/components/ui/image-gallery";
-import Link from "next/link";
+import { Records } from "@/components/domain/Records";
 import { education } from "@/data/education";
-import { formatDateRange } from "@/lib/date";
-import { getLinkType, getLinkLabel, LinkIcon } from "@/lib/link-utils";
-import { ExternalLink } from "lucide-react";
 import { PAGE_SEO } from "@/lib/seo";
 
 export const metadata = PAGE_SEO.education.metadata;
 
 export default function EducationPage() {
   return (
-    <Section noDivider className="py-16">
+    <Section noDivider>
       <SectionHeader>
         <SectionTitle as="h1">Education</SectionTitle>
         <SectionDescription>
-          My academic journey through premier institutions, from early education
-          to advanced technical training.
+          I studied electronics at NIT Silchar. Outside class, I taught robotics
+          and built devices with{" "}
+          <a href="/ventures/#eminence-robotics">Eminence Robotics</a>.
         </SectionDescription>
       </SectionHeader>
-
-      <Timeline className="mt-8">
-        {education.map((edu, eduIndex) => {
-          const isLastEducation = eduIndex === education.length - 1;
-
-          // Gather all images (primary + others)
-          const allImages = edu.images
-            ? ([edu.images.primary, ...(edu.images.others || [])].filter(
-                Boolean,
-              ) as string[])
-            : [];
-
-          // Calculate total time at institution
-          const firstCourse = edu.courses[0];
-          const lastCourse = edu.courses[edu.courses.length - 1];
-          const totalTime = formatDateRange(
-            lastCourse.startDate,
-            firstCourse.endDate,
-          );
-
-          return (
-            <TimelineItem
-              key={`${edu.name}-${eduIndex}`}
-              isLast={isLastEducation}
-            >
-              {/* Institution Header */}
-              <div className="mb-4">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-20 font-semibold text-text-primary">
-                      {edu.name}
-                    </h2>
-                    <p className="text-12 font-mono text-text-quaternary mt-1">
-                      {totalTime}
-                    </p>
-                    <p className="text-14 text-text-tertiary mt-1">
-                      {edu.about}
-                    </p>
-                  </div>
-                  {(edu.links?.primary ||
-                    (edu.links?.others && edu.links.others.length > 0)) && (
-                    <div className="flex items-center gap-1 shrink-0">
-                      {edu.links?.primary && (
-                        <Button asChild variant="ghost" size="sm">
-                          <Link
-                            href={edu.links.primary}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${edu.name}`}
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </Link>
-                        </Button>
-                      )}
-                      {edu.links?.others?.map((link, linkIndex) => {
-                        const linkType = getLinkType(link);
-                        return (
-                          <Link
-                            key={linkIndex}
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 text-text-tertiary hover:text-accent transition-colors duration-fast"
-                            aria-label={getLinkLabel(linkType)}
-                          >
-                            <LinkIcon type={linkType} />
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-                {allImages.length > 0 && (
-                  <ImageGallery
-                    images={allImages}
-                    alt={edu.name}
-                    thumbnailSize="lg"
-                  />
-                )}
-              </div>
-
-              {/* Courses under this institution */}
-              <div className="space-y-6 border-l-2 border-border pl-4 ml-1">
-                {edu.courses.map((course, courseIndex) => (
-                  <div key={`${edu.name}-${course.degree}-${courseIndex}`}>
-                    {/* Course Header */}
-                    <TimelineHeader>
-                      <TimelineTitle>
-                        {course.degree} {course.field && `in ${course.field}`}
-                      </TimelineTitle>
-                      <TimelineMeta>
-                        <TimelineDate>
-                          {formatDateRange(course.startDate, course.endDate)}
-                        </TimelineDate>
-                        {(course.gpa || course.percentage) && (
-                          <TimelineLocation>
-                            {course.gpa && `GPA: ${course.gpa}`}
-                            {course.percentage && `${course.percentage}%`}
-                          </TimelineLocation>
-                        )}
-                      </TimelineMeta>
-                    </TimelineHeader>
-
-                    {/* Course Content */}
-                    <TimelineContent>
-                      <TimelineDescription>
-                        {course.description}
-                      </TimelineDescription>
-
-                      {course.details && course.details.length > 0 && (
-                        <ul className="space-y-2 mt-2">
-                          {course.details.map((detail, detailIndex) => (
-                            <li
-                              key={detailIndex}
-                              className="flex items-start gap-2 text-14 text-text-secondary"
-                            >
-                              <span className="text-accent font-bold shrink-0 mt-0.5">
-                                →
-                              </span>
-                              <span>{detail}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </TimelineContent>
-                  </div>
-                ))}
-              </div>
-            </TimelineItem>
-          );
-        })}
-      </Timeline>
+      <Records items={education} />
     </Section>
   );
 }

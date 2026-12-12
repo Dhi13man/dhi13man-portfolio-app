@@ -5,7 +5,7 @@ export const projects: Project[] = [
     description:
       "Open-source CLI and web tool for high-volume bulk API data migrations. Streams, transforms, and dispatches millions of API requests from local files.",
     details: [
-      "Processes 54,000 requests/second with zero failures across 1M-request benchmarks",
+      "Benchmark: about 54,000 requests/second with zero failures in a 1M-row run. CSV input, JSONata transforms, one mock REST target and an Apple M3 Pro.",
       "Parses CSV, JSON, Excel, and Parquet sources via streaming parsers that avoid loading full files into memory",
       "Reshapes records into REST, gRPC, and GraphQL requests using JSONata and GoTemplate expressions",
       "Concurrent batch processing with goroutines, client-side round-robin/random load balancing, retries, and real-time job progress tracking",
@@ -16,7 +16,10 @@ export const projects: Project[] = [
       primary: "/assets/projects/bombardment.webp",
     },
     links: {
-      others: ["https://github.com/Dhi13man/bombardment-runner"],
+      others: [
+        "https://github.com/Dhi13man/bombardment-runner",
+        "https://github.com/Dhi13man/bombardment-runner/tree/HEAD/bench#readme",
+      ],
       primary: "https://bombardment.dhimanseal.com",
     },
     name: "Bombardment: Bulk API Migration Tool",
@@ -33,24 +36,22 @@ export const projects: Project[] = [
   },
   {
     description:
-      "Model Context Protocol server and client SDK providing AI assistants with seamless access to OOREP - a comprehensive homeopathic repertory and materia medica database.",
+      "I built a Model Context Protocol server and client SDK so AI assistants could query OOREP, a homeopathic repertory and materia medica database.",
     details: [
       "Published on npm with TypeScript SDK and comprehensive documentation",
       "Integrates 12+ classical and contemporary homeopathic repertories with 600+ remedies",
-      "Built with 94.6% test coverage (779+ tests) using Vitest, ensuring production-grade reliability",
+      "My earlier Vitest figures were 779+ tests and 94.6% coverage. On 12 Dec 2026 the README reported 1,100+ tests and 95%+ coverage.",
       "Provides structured responses with remedy weights, statistics, and guided symptom analysis workflows",
       "Includes request caching and deduplication for optimal performance and API efficiency",
       "Compatible with Claude, OpenAI, Vercel AI SDK, and LangChain through MCP protocol",
     ],
     endDate: "Present",
     images: {
-      primary: "/assets/projects/oorep_mcp.webp"
+      primary: "/assets/projects/oorep_mcp.webp",
     },
     links: {
       primary: "https://www.npmjs.com/package/oorep-mcp",
-      others: [
-        "https://github.com/Dhi13man/oorep-mcp",
-      ],
+      others: ["https://github.com/Dhi13man/oorep-mcp"],
     },
     name: "oorep-mcp: AI-Powered Homeopathic Knowledge Integration",
     skills: [
@@ -65,7 +66,7 @@ export const projects: Project[] = [
   },
   {
     description:
-      "AI-powered WhatsApp bot revolutionizing operations for Kirana stores and MSMEs through vernacular language support.",
+      "A WhatsApp bot for kirana stores and small businesses. Shopkeepers could manage inventory in their own language.",
     details: [
       "National Winner of Tata Imagination Challenge, 2024",
       "National Runner-up of Build for Bharat, Next-gen Ventures Category by ONDC, 2024",
@@ -137,10 +138,10 @@ export const projects: Project[] = [
   },
   {
     description:
-      "Dart/Flutter package for openrouteservice API integration. Recognized as 'Flutter Gem' with 100+ GitHub stars.",
+      "I wrapped the openrouteservice API in a Dart and Flutter package.",
     details: [
-      "Used by 1.5K+ development teams worldwide, with 85+ likes and perfect 160/160 pub.dev points",
-      "Built with 100% test coverage - encapsulates openrouteservice API with relevant data models",
+      "My November 2025 notes listed 85+ likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 90 likes and 150/160 points. GitHub showed 31 stars. The earlier figures of 100+ GitHub stars and 1.5K+ development teams are unverified.",
+      "My original implementation included typed data models and reported 100% test coverage",
       "Received commendation from the openrouteservice team, becoming a 'Flutter Gem'",
       "Supports routing, directions, isochrones, time-distance matrices, Pelias geocoding, POIs, elevation, and route optimizations",
     ],
@@ -150,7 +151,7 @@ export const projects: Project[] = [
       primary: "/assets/projects/open_route_service.jpeg",
     },
     links: {
-      others: ["http://github.com/Dhi13man/open_route_service"],
+      others: ["https://github.com/Dhi13man/open_route_service"],
       primary: "https://pub.dev/packages/open_route_service",
     },
     name: "open_route_service: OpenRouteService API Library",
@@ -161,9 +162,9 @@ export const projects: Project[] = [
     description:
       "A null-safe Dart/Flutter package for Nordigen EU PSD2 AISP Banking API Integration.",
     details: [
-      "Officially recognized by Nordigen as their premier Dart/Flutter community package",
+      "Nordigen recognized the library as a Dart/Flutter community package. The original documentation link may no longer work.",
       "The account information API has been completely encapsulated",
-      "50+ downloads and 10 likes with 160/160 pub.dev points",
+      "My earlier notes recorded 50+ downloads, 10 likes and 160/160 pub.dev points. I didn’t record the download window.",
     ],
     endDate: "Present",
     images: {
@@ -206,7 +207,7 @@ export const projects: Project[] = [
   {
     description: "Open-source package for moor database to CSV conversion.",
     details: [
-      "Over 100 downloads and 13 likes, with 160/160 pub.dev points",
+      "My earlier notes recorded over 100 downloads (period unspecified), 13 likes and 160/160 pub.dev points. On 12 Dec 2026 pub.dev showed 14 likes and 150/160 points.",
       "Allows easy exporting of Moor databases to CSV",
     ],
     endDate: "Present",
@@ -223,7 +224,7 @@ export const projects: Project[] = [
   },
   {
     description:
-      "Built a full-fledged Employee Management and IoT-driven Contact-Tracing solution.",
+      "I used Bluetooth signal strength to detect proximity for workplace contact tracing.",
     details: [
       "Cross-platform IoT Flutter application for Employee Management and Contact-Tracing",
       "BLE-RSSI based proximity detection",

@@ -24,7 +24,7 @@ export const ventures: Venture[] = [
   },
   {
     about:
-      "Agritech startup revolutionizing Northeast India's agricultural practices. Architected comprehensive technical infrastructure and deep business logic that led to acquisition by another Assam-based agritech with complete tech transfer in September 2025.",
+      "AgriJod worked with farmers in Northeast India. Another Assam-based agritech company acquired it in September 2025. I handled the technology transfer.",
     images: {
       others: [],
       primary: "/assets/work_experiences/agrijod-cover.webp",
@@ -36,12 +36,12 @@ export const ventures: Venture[] = [
     roles: [
       {
         description:
-          "Architected and delivered entire technical infrastructure as principal technical advisor, creating the core value proposition that led to an acquisition by another agritech from Assam.",
+          "As technical advisor, I designed and built the infrastructure across AgriJod’s product lines.",
         details: [
           "Built comprehensive technical architecture and deep business logic across multiple product verticals",
           "Established scalable AWS infrastructure with multi-profile CI/CD pipelines",
           "Integrated critical third-party services including payment gateways and observability systems",
-          "Enabled strategic partnerships with Startup India, IIT Guwahati Technology Innovation Hub, Indigram Labs, NEEDP"
+          "Enabled strategic partnerships with Startup India, IIT Guwahati Technology Innovation Hub, Indigram Labs, NEEDP",
         ],
         endDate: "Apr 2024",
         location: "Guwahati, Assam, India | Remote",
@@ -52,20 +52,20 @@ export const ventures: Venture[] = [
   },
   {
     about:
-      "Revolutionizing MBA research with instant survey rewards. Seamlessly connecting MBA students with their peers' research needs through paid survey participation.",
+      "MBA students earned instant rewards for participating in their peers’ research surveys.",
     images: {
       others: ["/assets/ventures/onlyforms-value_proposition.webp"],
       primary: "/assets/ventures/onlyforms-delight.webp",
     },
-    name: "Onlyforms - Redefining MBA Surveys",
+    name: "OnlyForms",
     roles: [
       {
         description:
           "Founded and developed a platform connecting MBA students with research opportunities.",
         details: [
           "MBA Students surveyed via OnlyForms: 121",
-          "Average Response Time per 50 responses: 8-mins",
-          "End-to-end survey management system built on a in-house server",
+          "Collecting 50 responses took 8 minutes on average",
+          "End-to-end survey management system built on an in-house server",
           "Ran as a low-effort passive income experiment before winding down",
         ],
         endDate: "Aug 2025",
@@ -77,7 +77,7 @@ export const ventures: Venture[] = [
   },
   {
     about:
-      "Food subscription company delivering chef-designed recipes with pre-portioned fresh ingredients daily to customers' doorstep.",
+      "A proposed subscription for chef-designed recipes and daily deliveries of pre-portioned fresh ingredients.",
     images: {
       others: ["/assets/ventures/banalo-ui_mockup.webp"],
       primary: "/assets/ventures/banalo-value_proposition.webp",
@@ -85,7 +85,7 @@ export const ventures: Venture[] = [
     links: {
       primary: "https://www.eminencerobotics.org/banalo",
     },
-    name: "Banalo - Cook Better, Eat Better, Live Better",
+    name: "Banalo",
     roles: [
       {
         description:
@@ -94,7 +94,7 @@ export const ventures: Venture[] = [
           "Developed business plan and design mockups",
           "Pitched in multiple startup competitions",
           "Gained interest and regular mentorship from a Venture Capitalist",
-          "Closed due to inability to make unit economics work",
+          "I stopped at mockups because daily delivery in Indian metros cost too much at our target price",
         ],
         endDate: "Mar 2023",
         location: "India",
@@ -113,7 +113,7 @@ export const ventures: Venture[] = [
     links: {
       primary: "https://eminencerobotics.org",
     },
-    name: "Eminence Robotics - The Ideal Answer To Your Technical Desire",
+    name: "Eminence Robotics",
     roles: [
       {
         description:
@@ -141,7 +141,7 @@ export const ventures: Venture[] = [
     links: {
       primary: "https://facebook.com/TechEngio/",
     },
-    name: "TechEngio - Empowering Northeast India Through Technology",
+    name: "TechEngio",
     roles: [
       {
         description: "Co-founded and led technical education programs.",

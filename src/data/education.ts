@@ -3,16 +3,16 @@ import type { Education } from "@/types";
 export const education: Education[] = [
   {
     about:
-      "One of India's premier engineering institutions, established in 1967 as a Regional Engineering College and elevated to NIT status in 2002. Renowned for rigorous academic standards and research contributions, consistently ranked among India's top technical institutions.",
+      "Founded in 1967 as a Regional Engineering College, the institute became an NIT in 2002.",
     courses: [
       {
         degree: "Bachelor of Technology - BTech",
         description:
-          "Pursued an unconventional academic path filled with accolades, solving real-world problems through technology while leading multiple startups and organizations.",
+          "My coursework was in electronics. I spent much of my time outside class on robotics and teaching.",
         details: [
           "Specialized in Electronics and Communications Engineering",
           "Won national-level accolades in Robotics, IoT, and business plan competitions",
-          "Founded and led multiple early-stage ventures including Eminence Robotics and TechEngio",
+          "Co-founded and led Eminence Robotics and TechEngio",
         ],
         endDate: "2022",
         field: "Electrical, Electronics and Communications Engineering",
@@ -33,8 +33,7 @@ export const education: Education[] = [
     name: "National Institute of Technology (NIT), Silchar",
   },
   {
-    about:
-      "Prestigious CBSE-affiliated institution known for academic excellence and holistic development. Consistently produces top performers in board examinations and competitive tests.",
+    about: "I studied here through my CBSE board exams.",
     courses: [
       {
         degree: "High School",

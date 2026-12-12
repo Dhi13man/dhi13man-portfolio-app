@@ -104,7 +104,7 @@ describe('Ventures Page', () => {
         screen.getByRole('heading', { level: 1, name: expectedTitle }),
       ).toBeInTheDocument()
       expect(
-        screen.getByText(/My entrepreneurial journey through founding/),
+        screen.getByText(/I co-founded/),
       ).toBeInTheDocument()
     })
   })
@@ -202,7 +202,7 @@ describe('Ventures Page', () => {
   describe('VenturesPage_whenLinksProvided_thenRendersLinks', () => {
     it('VenturesPage_whenPrimaryLinkExists_thenNamesLinkForVenture', () => {
       // Arrange
-      const expectedAccessibleName = 'View Tech Startup'
+      const expectedAccessibleName = 'techstartup.com for Tech Startup'
 
       // Act
       render(<VenturesPage />)

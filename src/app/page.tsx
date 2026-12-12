@@ -1,15 +1,15 @@
+import { EmailLink } from "@/components/layout/EmailLink";
 import { Section, SectionHeader, SectionTitle } from "@/components/ui/section";
 import { ProjectCard } from "@/components/domain/ProjectCard";
 import { VentureCard } from "@/components/domain/VentureCard";
 import { AboutSection } from "@/components/domain/AboutSection";
 import ExportedImage from "next-image-export-optimizer";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Signal } from "@/components/domain/Signal";
 import { aboutData } from "@/data/about";
 import {
   experienceYears,
   formatMetricValue,
   portfolioMetrics,
-  startupTraction,
 } from "@/data/metrics";
 import { projects } from "@/data/projects";
 import { ventures } from "@/data/ventures";
@@ -27,15 +27,48 @@ const MAX_INITIATIVES_PER_CATEGORY = 4;
 
 export const metadata = PAGE_SEO.home.metadata;
 
+const profiles = {
+  GitHub: "https://github.com/Dhi13man",
+  LinkedIn: "https://www.linkedin.com/in/dhi13man/",
+  Medium: "https://medium.com/@dhi13man",
+};
+
 const profilePageSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  mainEntity: {
-    "@id": `${SITE_URL}/#person`,
-  },
-  url: `${SITE_URL}/`,
-  name: "Dhiman Seal - Software Engineer & Entrepreneur",
-  description: `Software engineer with ${experienceYears} years at scale: payment systems handling 300K+ daily transactions, real-time infrastructure serving 13M+ users, and open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Co-founded EzHomeo and reached ${startupTraction}.`,
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+      url: `${SITE_URL}/`,
+      name: PAGE_SEO.home.metadata.title,
+      description: PAGE_SEO.home.metadata.description,
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Dhiman Seal",
+      alternateName: "Dhi13man",
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/assets/me.webp`,
+      jobTitle: "Software Engineer 2",
+      worksFor: { "@type": "Organization", name: "Rippling" },
+      homeLocation: { "@type": "City", name: "Bengaluru" },
+      email: "dhiman.seal@hotmail.com",
+      sameAs: [
+        ...Object.values(profiles),
+        "https://twitter.com/Dhi13man",
+        "https://www.npmjs.com/~dhi13man",
+        "https://pub.dev/publishers/dhi13man.com/packages",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      url: `${SITE_URL}/`,
+      name: "Dhiman Seal",
+      author: { "@id": `${SITE_URL}/#person` },
+      inLanguage: "en-US",
+    },
+  ],
 };
 
 export default async function Home() {
@@ -85,21 +118,21 @@ export default async function Home() {
     {
       value: experienceYears,
       label: portfolioMetrics.experience.label,
-      link: "/experience",
+      link: "/experience/",
     },
     {
       value: formatRepoCount(githubStats.publicRepos),
-      label: "Open Source Packages",
-      link: "/projects",
+      label: "Public repositories",
+      link: "/projects/",
     },
     {
       value: formatStarCount(githubStats.totalStars),
-      label: "GitHub Stars",
+      label: "GitHub stars",
       link: "https://github.com/Dhi13man",
     },
     {
       value: `${activeInitiatives}`,
-      label: "Active Initiatives",
+      label: "Featured initiatives",
       link: "#current-initiatives",
     },
     {
@@ -125,117 +158,61 @@ export default async function Home() {
       <script type="application/ld+json">
         {JSON.stringify(profilePageSchema)}
       </script>
-      {/* Hero Section - Linear style: Large display, minimal */}
-      <Section noDivider className="py-16">
-        <div className="max-w-3xl mx-auto text-center space-y-6">
-          {/* Profile Photo */}
-          <div className="flex justify-center">
-            <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-border">
-              <ExportedImage
-                src="/assets/me.webp"
-                alt="Dhiman Seal"
-                fill
-                className="object-cover"
-                sizes="128px"
-                priority
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h1
-              className="text-64 font-display font-bold text-text-primary"
-              style={{ textWrap: "balance" } as React.CSSProperties}
-            >
-              Dhiman Seal
-            </h1>
-            <p
-              className="text-20 text-text-secondary font-medium"
-              style={{ textWrap: "pretty" } as React.CSSProperties}
-            >
+      <div className="measure hero">
+        <div>
+          <div className="byline">
+            <ExportedImage
+              src="/assets/me.webp"
+              alt="Dhiman Seal"
+              width={64}
+              height={64}
+              priority
+            />
+            <p>
+              Bengaluru, India <br />
               {aboutData.tagline}
             </p>
-            {/* Social Links */}
-            <div className="flex items-center justify-center gap-4 pt-2">
+          </div>
+          <h1>
+            Dhiman <em>Seal</em>
+          </h1>
+          <p className="intro">
+            I’m a full-stack Software Engineer 2 at{" "}
+            <a href="/experience/#rippling">Rippling</a>. I work on underwriting
+            and workers’ compensation. At <a href="/experience/#groww">Groww</a>
+            , I built UPI payments and real-time market data systems.
+          </p>
+          <div className="actions">
+            <EmailLink variant="action" />
+            {Object.entries(profiles).map(([name, href]) => (
               <a
-                href="https://github.com/Dhi13man"
+                key={name}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
-                aria-label="GitHub Profile"
+                aria-label={name + " Profile"}
               >
-                <Github className="w-6 h-6" />
+                {name} ↗
               </a>
-              <a
-                href="https://www.linkedin.com/in/dhi13man/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-secondary hover:text-accent transition-colors duration-fast"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-6 h-6" />
-              </a>
-              <a
-                href="https://medium.com/@dhi13man"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
-                aria-label="Medium Profile"
-              >
-                {/* Medium icon not available in lucide-react */}
-                <svg
-                  className="w-6 h-6"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-                </svg>
-              </a>
-              <a
-                href="mailto:dhiman.seal@hotmail.com"
-                className="text-text-secondary hover:text-text-primary transition-colors duration-fast"
-                aria-label="Email"
-              >
-                <Mail className="w-6 h-6" />
-              </a>
-            </div>
+            ))}
           </div>
         </div>
-      </Section>
-
-      {/* About Section */}
-      <Section>
-        <SectionHeader>
-          {/* Wrapper keeps the eyebrow on its own line box so space-y applies (Tailwind v4 space-y targets the preceding sibling). */}
-          <div>
-            <span className="text-12 uppercase tracking-widest text-text-quaternary">
-              WHO I AM
-            </span>
-          </div>
-          <SectionTitle>About</SectionTitle>
-        </SectionHeader>
-        <AboutSection data={aboutDataWithHighlights} />
-      </Section>
-
-      {/* Current Initiatives Section */}
+        <Signal />
+      </div>
+      <AboutSection data={aboutDataWithHighlights} />
       {(currentProjects.length > 0 || currentVentures.length > 0) && (
         <Section id="current-initiatives">
           <SectionHeader>
-            <div>
-              <span className="text-12 uppercase tracking-widest text-text-quaternary">
-                WHAT I AM WORKING ON
-              </span>
-            </div>
-            <SectionTitle>Current Initiatives</SectionTitle>
+            <SectionTitle>Current initiatives</SectionTitle>
+            <a href="/projects/" className="ink-link">
+              All projects →
+            </a>
           </SectionHeader>
 
           {currentProjects.length > 0 && (
             <div className="space-y-4 mb-8">
-              <h3 className="text-20 font-semibold text-text-primary">
-                Active Projects
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <h3 className="caption">Active Projects</h3>
+              <div className="projects">
                 {currentProjects.map((project) => (
                   <ProjectCard
                     key={project.name}
@@ -250,10 +227,8 @@ export default async function Home() {
 
           {currentVentures.length > 0 && (
             <div className="space-y-4">
-              <h3 className="text-20 font-semibold text-text-primary">
-                Active Ventures
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <h3 className="caption">Active Ventures</h3>
+              <div className="projects">
                 {currentVentures.map((venture) => (
                   <VentureCard key={venture.name} venture={venture} />
                 ))}

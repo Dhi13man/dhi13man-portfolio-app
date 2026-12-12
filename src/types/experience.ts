@@ -5,7 +5,7 @@ interface Role extends DateRange {
   fullTime?: boolean;
   location?: string;
   description: string;
-  details?: string[];
+  details?: (string | { id: string; text: string })[];
 }
 
 export interface Experience {

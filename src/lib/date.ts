@@ -2,7 +2,12 @@ import { format, parseISO, parse } from "date-fns";
 
 export function formatDate(date: string): string {
   if (!date) return "";
-  if (date === "Present") return "Present";
+  if (
+    date === "Present" ||
+    /^\d{4}$/.test(date) ||
+    /^[A-Z][a-z]{2},? \d{4}$/.test(date)
+  )
+    return date;
 
   try {
     return format(parseISO(date), "MMM yyyy");
@@ -56,7 +61,7 @@ export function formatDateRange(
   const end = formatDate(endDate);
 
   if (!start) return end || "";
-  if (!end) return start;
+  if (!end || start === end) return start;
 
   return `${start} - ${end}`;
 }

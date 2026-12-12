@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { experienceYears, payingUsersText, startupTraction } from "@/data/metrics";
+import {
+  experienceYears,
+  payingUsersText,
+  startupTraction,
+} from "@/data/metrics";
 import { SITE_ROUTES, type CanonicalPath, type PageKey } from "@/lib/routes";
 
 export const SITE_URL = "https://www.dhimanseal.com";
@@ -39,8 +43,8 @@ function definePageSeo({
       images: [
         {
           url: SITE_IMAGE,
-          width: 800,
-          height: 800,
+          width: 768,
+          height: 768,
           alt: "Dhiman Seal - Software Engineer & Entrepreneur",
         },
       ],
@@ -64,50 +68,47 @@ function definePageSeo({
 export const PAGE_SEO = {
   home: definePageSeo({
     title: "Dhiman Seal - Software Engineer & Entrepreneur",
-    description: `Software engineer with ${experienceYears} years scaling production systems: payment infrastructure handling 300K+ daily transactions, real-time data serving 13M+ users. Open-source creator with packages used by 1.5K+ teams. National runner-up at ONDC Build for Bharat 2024. Multiple hackathon winner.`,
+    description: `Dhiman Seal is a full-stack Software Engineer 2 at Rippling in Bengaluru. His ${experienceYears} years in software include building UPI payments and market data systems at Groww.`,
     path: SITE_ROUTES.home.path,
-    socialDescription:
-      "Software engineer scaling production systems: 300K+ daily transactions, 13M+ users served. Open-source packages used by 1.5K+ teams. ONDC Build for Bharat runner-up. Multiple hackathon winner.",
   }),
   journey: definePageSeo({
     title: "The Journey - Dhiman Seal",
-    description: `Dhiman Seal's journey from Groww payments (300K+ daily transactions) to Rippling and co-founding EzHomeo. Startup founder (1 acquisition) with ${payingUsersText}.`,
+    description: `Dhiman Seal on teaching robotics, building UPI at Groww and reaching ${payingUsersText} across his startups.`,
     path: SITE_ROUTES.journey.path,
-    socialDescription: `From college robotics to 300K+ daily UPI transactions at Groww and ${payingUsersText} across his startups.`,
   }),
   experience: definePageSeo({
     title: "Experience - Dhiman Seal",
     description:
-      "Explore my professional journey and work experience across various companies and roles.",
+      "Dhiman Seal’s work at Rippling and Groww, including a UPI system processing 300K+ successful transactions per day and Kafka Streams for market data.",
     path: SITE_ROUTES.experience.path,
   }),
   projects: definePageSeo({
     title: "Projects - Dhiman Seal",
     description:
-      "Explore my portfolio of open-source projects and technical work.",
+      "Dhiman Seal’s open-source projects: Spring Boot annotations for multiple JPA data sources, a Dart routing client and the Bombardment API migration benchmark.",
     path: SITE_ROUTES.projects.path,
   }),
   ventures: definePageSeo({
     title: "Ventures - Dhiman Seal",
-    description: `Dhiman Seal reached ${startupTraction}. His ventures include EzHomeo and AgriJod (acquired in 2025).`,
+    description: `Dhiman Seal reached ${startupTraction}. He co-founded EzHomeo and advised AgriJod before its 2025 acquisition.`,
     path: SITE_ROUTES.ventures.path,
   }),
   achievements: definePageSeo({
     title: "Achievements - Dhiman Seal",
     description:
-      "Explore my achievements, awards, certifications, and test scores from various competitions and programs.",
+      "Dhiman Seal’s work on Dostana.AI won the Tata Imagination Challenge in 2024 and placed second in ONDC’s Next-gen Ventures category.",
     path: SITE_ROUTES.achievements.path,
   }),
   recommendations: definePageSeo({
     title: "Recommendations - Dhiman Seal",
     description:
-      "Read testimonials and recommendations from clients, colleagues, and partners I have worked with.",
+      "Read György Chityil’s recommendation of Dhiman Seal at Cashtic and feedback from Fiverr clients Rajkram and stuffynose.",
     path: SITE_ROUTES.recommendations.path,
   }),
   education: definePageSeo({
     title: "Education - Dhiman Seal",
     description:
-      "Explore my educational background, academic achievements, and the institutions that shaped my learning journey.",
+      "Dhiman Seal studied electronics and communications at NIT Silchar from 2018 to 2022, graduating with a CGPA of 8.32/10.",
     path: SITE_ROUTES.education.path,
   }),
 } satisfies Readonly<Record<PageKey, PageSeo>>;

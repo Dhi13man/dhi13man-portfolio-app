@@ -278,7 +278,6 @@ vi.mock('@/data/about', () => ({
         number: 1,
         title: 'Test Value',
         description: 'Test value description',
-        iconName: 'layers',
       },
     ],
   },
@@ -352,7 +351,7 @@ describe('Home Page - Component Tests', () => {
 
       // Assert
       expect(screen.getByRole('heading', { level: 1, name: 'Dhiman Seal' })).toBeInTheDocument()
-      expect(screen.getByText('Test Tagline')).toBeInTheDocument()
+      expect(screen.getByText(/Test Tagline/)).toBeInTheDocument()
     })
 
     it('should render profile image', async () => {
@@ -402,12 +401,12 @@ describe('Home Page - Component Tests', () => {
   })
 
   describe('About Section', () => {
-    it('should render about section title', async () => {
+    it('should name the about region', async () => {
       // Arrange & Act
       await renderHome()
 
       // Assert
-      expect(screen.getByRole('heading', { level: 2, name: 'About' })).toBeInTheDocument()
+      expect(screen.getByRole('region', { name: 'About' })).toBeInTheDocument()
     })
 
     it('should render about headline and introduction', async () => {
@@ -425,17 +424,17 @@ describe('Home Page - Component Tests', () => {
 
       // Assert
       expect(screen.getByText('25+')).toBeInTheDocument()
-      expect(screen.getByText('Open Source Packages')).toBeInTheDocument()
+      expect(screen.getByText('Public repositories')).toBeInTheDocument()
       expect(screen.getByText('1.5K+')).toBeInTheDocument()
-      expect(screen.getByText('GitHub Stars')).toBeInTheDocument()
+      expect(screen.getByText('GitHub stars')).toBeInTheDocument()
       expect(screen.getByText('4')).toBeInTheDocument() // 2 current projects + 2 current ventures
-      expect(screen.getByText('Active Initiatives')).toBeInTheDocument()
+      expect(screen.getByText('Featured initiatives')).toBeInTheDocument()
     })
 
     it("should render six highlights with shared experience and startup metrics", async () => {
       await renderHome()
 
-      const projectsCard = screen.getByRole("link", { name: /Open Source Packages/ })
+      const projectsCard = screen.getByRole("link", { name: /Public repositories/ })
       const highlights = projectsCard.closest("ul")!
       expect(within(highlights).getAllByRole("listitem")).toHaveLength(6)
       for (const metric of Object.values(portfolioMetrics)) {
@@ -451,18 +450,18 @@ describe('Home Page - Component Tests', () => {
 
       // Assert
       expect(screen.getByText('Backend & Systems')).toBeInTheDocument()
-      expect(screen.getByText('Go')).toBeInTheDocument()
-      expect(screen.getByText('Python')).toBeInTheDocument()
+      expect(screen.getByText(/Go · Python/)).toBeInTheDocument()
+      expect(screen.getByText(/Python/)).toBeInTheDocument()
     })
   })
 
   describe('Core Principles', () => {
-    it('should render core principles section title', async () => {
+    it('should identify the principles heading', async () => {
       // Arrange & Act
       await renderHome()
 
       // Assert
-      expect(screen.getByRole('heading', { level: 4, name: 'Core Principles' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: 'Test Headline' })).toBeInTheDocument()
     })
 
     it('should render core values', async () => {
@@ -470,7 +469,7 @@ describe('Home Page - Component Tests', () => {
       await renderHome()
 
       // Assert
-      expect(screen.getByText('Test Value')).toBeInTheDocument()
+      expect(screen.getByText(/Test Value/)).toBeInTheDocument()
       expect(screen.getByText('Test value description')).toBeInTheDocument()
     })
   })
@@ -481,7 +480,7 @@ describe('Home Page - Component Tests', () => {
       await renderHome()
 
       // Assert
-      expect(screen.getByRole('heading', { level: 2, name: 'Current Initiatives' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: 'Current initiatives' })).toBeInTheDocument()
     })
 
     it('should render active projects heading', async () => {

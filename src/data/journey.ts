@@ -20,13 +20,11 @@ export interface GrowwRole {
   title: string;
   date: string;
   description: string;
-  pills: string[];
   details: string[];
 }
 
 export interface VentureEntry {
   name: string;
-  status: "acquired" | "closed" | "active" | "recognition";
   badge: string;
   badges?: string[];
   subtitle: string;
@@ -55,19 +53,19 @@ export const chapters: JourneyChapter[] = [
   {
     id: "foundation",
     label: "02 - THE FOUNDATION",
-    title: "Every builder has a beginning",
+    title: "Before production code",
     navLabel: "Foundation",
   },
   {
     id: "groww",
     label: "03 - THE GROWW YEARS",
-    title: "Building at scale",
+    title: "From payments to trading",
     navLabel: "Groww",
   },
   {
     id: "ventures",
     label: "04 - THE VENTURES",
-    title: "Building from zero, in parallel",
+    title: "The ideas I kept and the ones I closed",
     navLabel: "Ventures",
   },
   {
@@ -79,13 +77,13 @@ export const chapters: JourneyChapter[] = [
   {
     id: "rippling",
     label: "06 - THE NEXT CHAPTER",
-    title: "A new chapter at Rippling",
+    title: "Five days later",
     navLabel: "Rippling",
   },
   {
     id: "cta",
     label: "07 - WHAT'S NEXT",
-    title: "What's next?",
+    title: "Write to me",
     navLabel: "Next",
   },
 ];
@@ -93,7 +91,7 @@ export const chapters: JourneyChapter[] = [
 // --- Hero ---
 
 export const heroNarrative =
-  "I build systems that scale. Sometimes they succeed. Sometimes they teach. Here's the story.";
+  "I started with robots in Assam. By 2022 I was working on payments in Bengaluru. Along the way I tried to turn a few of my own ideas into companies.";
 
 // --- Foundation Chapter ---
 
@@ -117,7 +115,7 @@ export const foundationCards: FoundationCard[] = [
     link: "https://www.nits.ac.in/",
   },
   {
-    title: "Founded TechEngio: Volunteering Tech Education",
+    title: "Co-founded TechEngio: Volunteering Tech Education",
     date: "2018 - 2020",
     description:
       "Volunteered to teach robotics and coding workshops across Northeast India. Reached students who had never seen a microcontroller before.",
@@ -132,7 +130,7 @@ export const foundationCards: FoundationCard[] = [
     title: "Early Hackathon Wins",
     date: "2019 - 2021",
     description:
-      "Won 6 national-level hackathons and innovation challenges before graduating.",
+      "Here are six first prizes from hackathons and innovation challenges before graduation.",
     details: [
       "1st Prize, KIIT-Fest Innovation Challenge, KIIT University (Rs.1 Lakh)",
       "1st Prize, E-Hackathon by ASTEC & Startup Assam (Rs.25K)",
@@ -162,9 +160,7 @@ export const foundationCards: FoundationCard[] = [
 // --- Groww Chapter ---
 
 export const growwNarrative = {
-  lead: "I joined Groww as an intern in January 2022. Within six months I had a pre-placement offer. Within eighteen months I was building payment systems handling 300K+ daily transactions for 13M+ users. Four incredible years later, I wrapped up my last day on 20 May 2026.",
-  companyAbout:
-    "India's leading investment platform, democratizing financial services for millions.",
+  lead: "I joined Groww as an intern in January 2022. Within six months I had a pre-placement offer. Within eighteen months I was building UPI payments. Groww had 13M+ users across the company. My last day was 20 May 2026.",
   logo: "/assets/work_experiences/growwin-logo.png",
   link: "https://groww.in",
 };
@@ -175,7 +171,6 @@ export const growwRoles: GrowwRole[] = [
     date: "Jan 2022 - Jun 2022",
     description:
       "Optimized high-performance backend systems for the Payments team. Performance led to a pre-placement offer.",
-    pills: ["Pre-placement offer", "Documentation standards"],
     details: [
       "Worked across the full payment service lifecycle",
       "Started the team's documentation practice",
@@ -185,11 +180,10 @@ export const growwRoles: GrowwRole[] = [
     title: "Software Engineer 1",
     date: "Jul 2022 - Jun 2023",
     description:
-      "Identified a gap in how the team managed multiple datasources, pitched a solution, built it, got it adopted across 95% of microservices, and open-sourced it.",
-    pills: ["95% adoption", "Maven Central", "CQRS", "Internal SDKs"],
+      "I kept seeing the same database configuration in our payment services. I wanted to make the repeated parts disappear.",
     details: [
       "Spotted repeated boilerplate across services managing 2+ datasources, proposed custom Spring Boot annotations to eliminate it",
-      "Built and shipped multi-datasource annotations that the team adopted across 95% of microservices, enabling CQRS patterns",
+      "My team adopted the annotations in 95% of its microservices, enabling patterns such as CQRS",
       "Published spring-multi-data-source on Maven Central, turning internal tooling into open-source used by external teams",
       "Owned internal SDKs and payment service modules for consumer-facing features on the Payments team",
     ],
@@ -198,16 +192,10 @@ export const growwRoles: GrowwRole[] = [
     title: "Software Engineer 2",
     date: "Jul 2023 - May 2026",
     description:
-      "Architected UPI payments (300K+ daily txns), real-time market data (<10ms), and 3 greenfield trading platform projects.",
-    pills: [
-      "300K+ daily txns",
-      "< 10ms latency",
-      "~90% TAT reduction",
-      "3 greenfield projects",
-    ],
+      "I moved from shared payments tooling to building UPI and market data systems, then worked on three new trading products.",
     details: [
-      "UPI payment system from scratch: 300K+ successful transactions/day across 13M+ users",
-      "Real-time market data with Kafka Streams + Redis at <10ms for price triggers and Option Greeks",
+      "UPI payment system from scratch: 300K+ successful UPI transactions per day",
+      "Real-time market data with Kafka Streams and Redis at under 10 ms for price triggers and Option Greeks",
       "Stabilized credit collections end-to-end, reduced ticket TAT by ~90%, wrote 48-page KB",
       "3 greenfield trading projects: Strategy Marketplace, ~500GB Historical Data, Smart Orders GTT/OCO",
       "20K+ response code mappings, custom gRPC wrapper, backend-driven home page for millions",
@@ -218,17 +206,16 @@ export const growwRoles: GrowwRole[] = [
 // --- Ventures Chapter ---
 
 export const venturesNarrative = {
-  lead: "While building at scale during the day, I was building from zero at night. Some of these worked. Some didn't. All of them taught me something.",
+  lead: "I worked on these ideas at night. Banalo never got past mockups. OnlyForms ran long enough to tell me how quickly students could collect responses.",
 };
 
 export const ventures: VentureEntry[] = [
   {
     name: "AgriJod",
-    status: "acquired",
     badge: "ACQUIRED",
     subtitle: "Acquired by another Assam-based agritech, Sep 2025",
     description:
-      "Architected the entire technical infrastructure for an agritech startup transforming agriculture in Northeast India. The tech became the core value proposition that led to acquisition.",
+      "I was Technical Advisor and Chief Architect from May 2023 to April 2024. I designed the infrastructure for AgriJod’s work in Northeast India.",
     details: [
       "Built the full tech stack across all product lines",
       "Scalable AWS infrastructure with multi-profile CI/CD pipelines",
@@ -240,7 +227,6 @@ export const ventures: VentureEntry[] = [
   },
   {
     name: "Banalo",
-    status: "closed",
     badge: "Closed",
     subtitle: "Aug 2022 - Mar 2023",
     description:
@@ -250,16 +236,14 @@ export const ventures: VentureEntry[] = [
   },
   {
     name: "OnlyForms",
-    status: "closed",
     badge: "Closed",
     subtitle: "Dec 2023 - Aug 2025",
     description:
-      "MBA survey platform with instant rewards. Served 121 students with 8-minute average response time per 50 responses. Ran as a passive income experiment before winding down.",
+      "MBA survey platform with instant rewards. Surveyed 121 MBA students with 8-minute average response time per 50 responses. Ran as a passive income experiment before winding down.",
     image: "/assets/ventures/onlyforms-delight.webp",
   },
   {
     name: "Dostana.AI",
-    status: "recognition",
     badge: "National Runner-up",
     badges: [
       "National Runner-up, Build for Bharat (ONDC)",
@@ -267,7 +251,7 @@ export const ventures: VentureEntry[] = [
     ],
     subtitle: "May 2024",
     description:
-      "AI-powered kirana store management system. Top 2 finalists in the Next-gen Ventures category at ONDC Build for Bharat, presented to Google, Antler, and ONDC leadership. Also won the Tata Imagination Challenge 2024 nationally. Ranked Top 2% globally in Product Strategy (Upraised Embark Program).",
+      "AI-powered kirana store management system. Top 2 finalists in the Next-gen Ventures category at ONDC Build for Bharat, presented to Google, Antler, and ONDC leadership. Also won the Tata Imagination Challenge 2024 nationally.",
   },
 ];
 
@@ -315,14 +299,15 @@ export const ossHighlights: OSSProject[] = [
     name: "spring-multi-data-source",
     description:
       "Simplifies managing 2+ JPA datasources via custom annotations. Published on Maven Central.",
-    metric: "95% team adoption",
+    metric: "Adopted across 95% of my team’s microservices",
     link: "https://github.com/Dhi13man/spring-multi-data-source",
   },
   {
     name: "open_route_service",
     description:
       "Dart/Flutter client for openrouteservice API. Flutter Gem commendation.",
-    metric: "85+ likes, 160/160 score",
+    metric:
+      "November 2025 notes: 85+ likes, 160/160 points. On 12 Dec 2026: 90 likes, 150/160 points.",
     link: "https://pub.dev/packages/open_route_service",
   },
   {
@@ -336,34 +321,30 @@ export const ossHighlights: OSSProject[] = [
 export const ossSummary = {
   projects: "45+",
   stars: "150+",
-  label: "open-source projects with combined GitHub stars",
 };
 
 // --- Rippling Chapter ---
 
 export const ripplingNarrative = {
-  lead: "After four amazing years at Groww - from intern to Software Engineer 2 building payments at scale - I closed that chapter on 20 May 2026. Five days later, on 25 May 2026, the next one began: I joined Rippling as a Software Engineer 2.",
+  lead: "After four years at Groww, I moved from backend engineering to full-stack work. I joined Rippling as a Software Engineer 2 on 25 May 2026, five days after leaving Groww.",
   company: {
     name: "Rippling",
     about:
-      "The all-in-one workforce platform unifying HR, IT, and finance - payroll, benefits, device management, and app provisioning in a single system.",
+      "Rippling combines payroll, benefits, device management and app provisioning for HR, IT and finance.",
     link: "https://www.rippling.com",
     role: "Software Engineer 2 - Full-Stack",
     date: "May 2026 - Present",
   },
-  pills: ["Full-Stack", "PEO Team", "Underwriting", "Workers' Comp"],
   details: [
     "Full-stack engineer on the PEO (Professional Employer Organization) team within B2B HR Services",
     "Improving Underwriting and Workers' Compensation flows end-to-end",
   ],
-  closing:
-    "Same obsession with systems that scale. New canvas. The story continues.",
 };
 
 // --- CTA Chapter ---
 
 export const ctaNarrative =
-  "I've spent four years building payment infrastructure that millions depend on. In parallel, I've built companies, shipped open-source tools, and competed nationally. If you're building the next big thing, I want to hear about it.";
+  "If you’ve used one of my libraries, I’d like to know where the documentation made you stop and read twice.";
 
 export const ctaLinks = {
   email: "mailto:dhiman.seal@hotmail.com",

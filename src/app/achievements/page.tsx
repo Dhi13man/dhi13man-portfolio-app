@@ -4,11 +4,7 @@ import {
   SectionTitle,
   SectionDescription,
 } from "@/components/ui/section";
-import {
-  AwardCard,
-  CertificationCard,
-  TestScoreCard,
-} from "@/components/domain/AchievementCard";
+import { AchievementCard } from "@/components/domain/AchievementCard";
 import { achievements } from "@/data/achievements";
 import { PAGE_SEO } from "@/lib/seo";
 
@@ -16,72 +12,41 @@ export const metadata = PAGE_SEO.achievements.metadata;
 
 export default function AchievementsPage() {
   return (
-    <>
-      <Section noDivider className="py-16">
-        <SectionHeader>
-          <SectionTitle as="h1">Achievements</SectionTitle>
-          <SectionDescription>
-            A collection of awards, certifications, and test scores showcasing
-            my continuous learning and excellence.
-          </SectionDescription>
-        </SectionHeader>
-      </Section>
-
-      {/* Honors and Awards */}
-      <Section>
-        <div className="mb-6">
-          <h2 className="text-24 font-semibold text-text-primary mb-2">
-            Honors & Awards
-          </h2>
-          <p className="text-14 text-text-tertiary">
-            Recognition for excellence in competitions, hackathons, and
-            innovation challenges.
-          </p>
-        </div>
-        <div className="space-y-3">
-          {achievements.honorsAndAwards.map((award) => (
-            <AwardCard key={award.title} award={award} />
-          ))}
-        </div>
-      </Section>
-
-      {/* Licenses and Certifications */}
-      <Section>
-        <div className="mb-6">
-          <h2 className="text-24 font-semibold text-text-primary mb-2">
-            Licenses & Certifications
-          </h2>
-          <p className="text-14 text-text-tertiary">
-            Professional certifications and specialized training in various
-            technologies.
-          </p>
-        </div>
-        <div className="space-y-3">
-          {achievements.licensesAndCertifications.map((cert) => (
-            <CertificationCard
-              key={cert.credentialId ?? cert.title}
-              certification={cert}
+    <Section noDivider>
+      <SectionHeader>
+        <SectionTitle as="h1">Achievements</SectionTitle>
+        <SectionDescription>
+          I took <a href="/projects/#dostana-ai">Dostana.AI</a> to two national
+          competitions in 2024. We came second in ONDC’s Next-gen Ventures
+          category and won the Tata Imagination Challenge.
+        </SectionDescription>
+      </SectionHeader>
+      <nav className="sources" aria-label="Achievements">
+        <a href="#awards">Honors &amp; Awards</a>
+        <a href="#certifications">Licenses &amp; Certifications</a>
+        <a href="#scores">Test Scores</a>
+      </nav>
+      {(
+        [
+          ["awards", "Honors & Awards", achievements.honorsAndAwards],
+          [
+            "certifications",
+            "Licenses & Certifications",
+            achievements.licensesAndCertifications,
+          ],
+          ["scores", "Test Scores", achievements.testScores],
+        ] as const
+      ).map(([id, title, items]) => (
+        <section key={id} id={id} className="register">
+          <h2>{title}</h2>
+          {items.map((item) => (
+            <AchievementCard
+              key={"title" in item ? item.title : item.name}
+              item={item}
             />
           ))}
-        </div>
-      </Section>
-
-      {/* Test Scores */}
-      <Section>
-        <div className="mb-6">
-          <h2 className="text-24 font-semibold text-text-primary mb-2">
-            Test Scores
-          </h2>
-          <p className="text-14 text-text-tertiary">
-            Performance in standardized tests and technical assessments.
-          </p>
-        </div>
-        <div className="space-y-3">
-          {achievements.testScores.map((testScore) => (
-            <TestScoreCard key={testScore.name} testScore={testScore} />
-          ))}
-        </div>
-      </Section>
-    </>
+        </section>
+      ))}
+    </Section>
   );
 }

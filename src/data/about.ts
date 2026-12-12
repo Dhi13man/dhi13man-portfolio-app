@@ -1,12 +1,12 @@
 import type { About } from "@/types/about";
 
 export const aboutData: About = {
-  tagline: "Entrepreneur • Software Wizard • Open-Source Creator",
+  tagline: "Software engineer, founder and open-source maintainer",
 
-  headline: "Building the future, one elegant solution at a time",
+  headline: "What I keep coming back to",
 
   introduction:
-    "Tech-obsessed engineer dedicated to simplifying lives through technology. Standing at the intersection of technical excellence and visionary leadership, with proven expertise in scalable systems and innovative solutions.",
+    "I started out soldering circuits and teaching kids to build robots in Northeast India. I still like the moment when someone else can pick up a tool I built and use it without me.",
 
   // Highlights are computed at build time from GitHub API and initiative counts
   highlights: [],
@@ -29,7 +29,7 @@ export const aboutData: About = {
       skills: [
         "System Design",
         "Open Source",
-        "Technical Leadership",
+        "When should we stop?",
         "Microservices",
       ],
     },
@@ -38,27 +38,24 @@ export const aboutData: About = {
   values: [
     {
       number: 1,
-      title: "Scalable Solutions",
+      title: "What does fast mean here?",
       description:
-        "Architecting elegant solutions to complex societal challenges that grow with demand",
-      iconName: "layers",
-      link: "/experience",
+        "For market data at Groww, I cared about the delay before a price trigger. For UPI, I counted successful payments per day.",
+      link: "/experience/#groww",
     },
     {
       number: 2,
-      title: "Open Source Impact",
+      title: "Why configure it twice?",
       description:
-        "Advancing the technology landscape through strategic open-source contributions",
-      iconName: "git-branch",
-      link: "/projects",
+        "I kept seeing the same Spring Boot setup for multiple databases. I turned it into annotations and published the library on Maven Central.",
+      link: "/projects/#spring-multi-data-source",
     },
     {
       number: 3,
-      title: "Technical Leadership",
+      title: "When should we stop?",
       description:
-        "Leading high-performance teams in developing industry-transforming systems",
-      iconName: "users",
-      link: "/ventures",
+        "I drew up a meal kit service for Indian cities. The numbers ruled out daily delivery at our target price. I closed Banalo at the mockup stage.",
+      link: "/ventures/#banalo",
     },
   ],
 };

@@ -230,7 +230,7 @@ describe("search indexing signals", () => {
 
     it("llmsTxt_whenTransactionScaleIsRead_thenUsesDailyTransactions", async () => {
       // Arrange
-      const expectedTransactionScale = /300K\+\s+daily transactions/i;
+      const expectedTransactionScale = /300K\+\s+successful UPI transactions per day/i;
       const aiSource = await getLlmsTxt().text();
 
       // Act

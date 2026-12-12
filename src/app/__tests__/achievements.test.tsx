@@ -58,7 +58,7 @@ describe('Achievements Page', () => {
       render(<AchievementsPage />)
 
       // Assert
-      expect(screen.getByText('Honors & Awards')).toBeInTheDocument()
+      expect(screen.getByRole('heading', {level:2,name:'Honors & Awards'})).toBeInTheDocument()
       expect(screen.getByText('Best Award')).toBeInTheDocument()
     })
 
@@ -67,7 +67,7 @@ describe('Achievements Page', () => {
       render(<AchievementsPage />)
 
       // Assert
-      expect(screen.getByText('Licenses & Certifications')).toBeInTheDocument()
+      expect(screen.getByRole('heading', {level:2,name:'Licenses & Certifications'})).toBeInTheDocument()
       expect(screen.getByText('AWS Certified')).toBeInTheDocument()
     })
 
@@ -76,7 +76,7 @@ describe('Achievements Page', () => {
       render(<AchievementsPage />)
 
       // Assert
-      expect(screen.getByText('Test Scores')).toBeInTheDocument()
+      expect(screen.getByRole('heading', {level:2,name:'Test Scores'})).toBeInTheDocument()
       expect(screen.getByText('GRE')).toBeInTheDocument()
       expect(screen.getByText('330/340')).toBeInTheDocument()
     })
