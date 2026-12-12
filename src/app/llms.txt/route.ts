@@ -36,6 +36,7 @@ Previously he built UPI payments and real-time market data systems at Groww.
 - ${startupTraction}
 - Co-founder of EzHomeo (${ezHomeo.role.startDate} to ${ezHomeo.role.endDate}).
   The platform has ${ezHomeo.patientMetric} recorded.
+- [${ezHomeo.learn.name}](${ezHomeo.learn.link}): ${ezHomeo.learn.description}
 - National Winner, Tata Imagination Challenge 2024
 - National Runner-up, ONDC Build for Bharat 2024
 

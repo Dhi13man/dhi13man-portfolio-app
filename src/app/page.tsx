@@ -54,7 +54,12 @@ const profilePageSchema = {
       jobTitle: "Software Engineer 2",
       worksFor: [
         { "@type": "Organization", name: "Rippling" },
-        { "@type": "Organization", name: ezHomeo.name, url: ezHomeo.link },
+        {
+          "@type": "Organization",
+          "@id": ezHomeo.link,
+          name: ezHomeo.name,
+          url: ezHomeo.link,
+        },
       ],
       homeLocation: { "@type": "City", name: "Bengaluru" },
       email: "dhiman.seal@hotmail.com",
@@ -64,6 +69,13 @@ const profilePageSchema = {
         "https://www.npmjs.com/~dhi13man",
         "https://pub.dev/publishers/dhi13man.com/packages",
       ],
+    },
+    {
+      "@type": "WebSite",
+      name: ezHomeo.learn.name,
+      url: ezHomeo.learn.link,
+      description: ezHomeo.learn.description,
+      publisher: { "@id": ezHomeo.link },
     },
     {
       "@type": "WebSite",
