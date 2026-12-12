@@ -1,19 +1,22 @@
 @import "tailwindcss" source(none);
 @source "../app";
 @source "../components";
+@source not "../**/__tests__";
+@source not inline("filter resize");
 
 @theme {
-  --color-background: #faf9f3;
-  --color-surface: #f1efe6;
-  --color-border: #c9ccc9;
-  --color-border-hover: #586676;
-  --color-text-primary: #131e32;
-  --color-text-secondary: #303e50;
-  --color-text-tertiary: #4b596b;
-  --color-text-quaternary: #505f70;
-  --color-accent: #1846b4;
-  --color-accent-hover: #103285;
-  --color-hover-bg: #e9edea;
+  --color-background: light-dark(#faf9f3, #131e32);
+  --color-surface: light-dark(#f1efe6, #1b2940);
+  --color-border: light-dark(#c9ccc9, #42516a);
+  --color-border-hover: light-dark(#586676, #a2b1c6);
+  --color-text-primary: light-dark(#131e32, #faf9f3);
+  --color-text-secondary: light-dark(#303e50, #dbe1eb);
+  --color-text-tertiary: light-dark(#4b596b, #bbc7d9);
+  --color-text-quaternary: light-dark(#505f70, #b1bfd3);
+  --color-accent: light-dark(#1846b4, #95bbff);
+  --color-accent-hover: light-dark(#103285, #c4daff);
+  --color-hover-bg: light-dark(#e9edea, #253653);
+  --color-signal: light-dark(#cd411d, #ff885d);
   --font-sans: system-ui, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --text-12: 0.8125rem;
@@ -34,6 +37,7 @@
     border-color: var(--color-border);
   }
   html {
+    color-scheme: light dark;
     scroll-padding-top: 6rem;
   }
   body {
@@ -110,7 +114,7 @@
   left: 1rem;
   top: -8rem;
   padding: 0.8rem 1rem;
-  background: white;
+  background: var(--color-background);
   z-index: 60;
 }
 .skip:focus {
@@ -128,6 +132,10 @@
   display: flex;
   align-items: center;
   gap: 1.3rem;
+}
+.masthead nav,
+.contents-list {
+  gap: clamp(0.75rem, 5vw - 2.75rem, 1.3rem);
 }
 .masthead nav {
   min-height: 4.75rem;
@@ -155,6 +163,29 @@
 }
 .masthead button {
   display: none;
+}
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-accent);
+}
+.theme::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1px solid;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme select {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+@media (scripting: none) {
+  .theme {
+    display: none;
+  }
 }
 .hero {
   display: grid;
@@ -206,7 +237,7 @@ time {
 }
 .actions .primary {
   background: var(--color-accent);
-  color: white;
+  color: var(--color-background);
   text-decoration: none;
   padding: 0.8rem 1.2rem;
   border-radius: 0.18rem;
@@ -252,7 +283,7 @@ time {
   bottom: 3%;
   right: 4%;
   text-align: right;
-  color: #a43718;
+  color: light-dark(#a43718, #ffab87);
 }
 @media (prefers-reduced-motion: no-preference) {
   .plate:has(.volume:is(:hover, :focus-visible)) .blue-point {
@@ -364,7 +395,7 @@ time {
 .page-intro h1::after,
 .chapter h2::after {
   content: ".";
-  color: #cd411d;
+  color: var(--color-signal);
 }
 .colophon {
   justify-content: space-between;
@@ -461,7 +492,7 @@ li:target {
   .masthead nav {
     min-height: 4rem;
     flex-wrap: wrap;
-    gap: 0 1.5rem;
+    gap: 0 clamp(0.25rem, 2vw, 1.5rem);
   }
   .contents-list {
     display: none;

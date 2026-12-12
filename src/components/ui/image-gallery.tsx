@@ -204,7 +204,7 @@ function Lightbox({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xs flex items-center justify-center p-4 "
+      className="fixed inset-0 z-50 bg-background flex items-center justify-center p-4 "
       onClick={onClose}
       onKeyDown={onKeyDown}
       tabIndex={-1}
@@ -217,7 +217,7 @@ function Lightbox({
         ref={closeButtonRef}
         variant="ghost"
         size="sm"
-        className="absolute top-4 right-4 z-10"
+        className="absolute top-4 right-4 z-10 bg-background"
         onClick={onClose}
         aria-label="Close"
       >
@@ -229,7 +229,7 @@ function Lightbox({
         <Button
           variant="ghost"
           size="sm"
-          className="absolute left-4 z-10"
+          className="absolute left-4 z-10 bg-background"
           onClick={(e) => {
             e.stopPropagation();
             onPrevious();
@@ -262,7 +262,7 @@ function Lightbox({
         <Button
           variant="ghost"
           size="sm"
-          className="absolute right-4 z-10"
+          className="absolute right-4 z-10 bg-background"
           onClick={(e) => {
             e.stopPropagation();
             onNext();
@@ -276,7 +276,7 @@ function Lightbox({
       {/* Counter */}
       {images.length > 1 && (
         <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-surface/80 backdrop-blur-xs border border-border rounded text-14 font-mono text-text-secondary"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-surface border border-border rounded text-14 font-mono text-text-secondary"
           aria-live="polite"
           aria-atomic="true"
         >
