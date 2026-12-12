@@ -136,6 +136,19 @@ test("keyboard users can leave the mobile menu and return to the gallery opener"
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  const image = await dialog.locator("img").boundingBox();
+  const close = await dialog
+    .getByRole("button", { name: "Close" })
+    .boundingBox();
+  expect(close!.y + close!.height).toBeLessThanOrEqual(image!.y);
+  for (const control of [
+    dialog.getByRole("button", { name: "Previous image" }),
+    dialog.getByText("1 / 2"),
+    dialog.getByRole("button", { name: "Next image" }),
+  ]) {
+    const box = await control.boundingBox();
+    expect(box!.y).toBeGreaterThanOrEqual(image!.y + image!.height);
+  }
   await page.keyboard.press("ArrowLeft");
   await expect(dialog).toContainText("2 / 2");
   await page.keyboard.press("ArrowRight");

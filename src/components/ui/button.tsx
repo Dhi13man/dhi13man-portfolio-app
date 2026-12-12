@@ -26,7 +26,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       "inline-flex items-center justify-center whitespace-nowrap rounded font-medium transition-all duration-fast focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
 
     const variants = {
-      primary: "bg-accent text-text-primary hover:bg-accent-hover",
+      primary: "bg-accent text-background hover:bg-accent-hover",
       secondary:
         "border border-border text-accent hover:border-border-hover hover:bg-hover-bg",
       ghost: "text-text-secondary hover:text-text-primary hover:bg-hover-bg",

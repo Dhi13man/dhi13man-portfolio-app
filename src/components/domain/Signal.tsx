@@ -20,7 +20,7 @@ export function Signal() {
             height="18"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="9" cy="9" r=".9" fill="#bfc4c9" />
+            <circle cx="9" cy="9" r=".9" fill="var(--color-border)" />
           </pattern>
         </defs>
         <rect width="540" height="400" fill="url(#dots)" />
@@ -37,7 +37,7 @@ export function Signal() {
             />
           ))}
         </g>
-        <g stroke="#cd411d" strokeWidth="1.15">
+        <g stroke="var(--color-signal)" strokeWidth="1.15">
           {Array.from({ length: 13 }, (_, i) => (
             <path
               key={i}
@@ -47,7 +47,7 @@ export function Signal() {
           ))}
         </g>
         <path stroke="currentColor" d="M192 79h62l84 56" />
-        <path stroke="#cd411d" d="M367 301h-78l30-94" />
+        <path stroke="var(--color-signal)" d="M367 301h-78l30-94" />
         <g stroke="var(--color-background)" strokeWidth="3">
           <circle
             className="blue-point"
@@ -61,7 +61,7 @@ export function Signal() {
             cx="319"
             cy="207"
             r="7"
-            fill="#cd411d"
+            fill="var(--color-signal)"
           />
         </g>
       </svg>

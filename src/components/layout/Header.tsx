@@ -63,6 +63,31 @@ export function Header() {
           ))}
         </div>
         <EmailLink variant="nav" />
+        <label className="theme">
+          <select
+            aria-label="Theme"
+            title="Theme"
+            ref={(select) => {
+              if (select) {
+                select.value = document.documentElement.style.colorScheme;
+                select.parentElement!.style.visibility = "visible";
+              }
+            }}
+            onChange={({ currentTarget: { value } }) => {
+              document.documentElement.style.colorScheme = value;
+              try {
+                if (value) localStorage.setItem("theme", value);
+                else localStorage.removeItem("theme");
+              } catch {
+                // Storage can be disabled. Keep the choice for this page.
+              }
+            }}
+          >
+            <option value="">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
       </nav>
     </header>
   );
