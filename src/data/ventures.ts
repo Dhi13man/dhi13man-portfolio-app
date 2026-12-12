@@ -29,9 +29,6 @@ export const ventures: Venture[] = [
       others: [],
       primary: "/assets/work_experiences/agrijod-cover.webp",
     },
-    links: {
-      primary: "https://agrijod.in",
-    },
     name: "AgriJod",
     roles: [
       {
@@ -82,9 +79,6 @@ export const ventures: Venture[] = [
       others: ["/assets/ventures/banalo-ui_mockup.webp"],
       primary: "/assets/ventures/banalo-value_proposition.webp",
     },
-    links: {
-      primary: "https://www.eminencerobotics.org/banalo",
-    },
     name: "Banalo",
     roles: [
       {
@@ -109,9 +103,6 @@ export const ventures: Venture[] = [
     images: {
       others: ["/assets/ventures/eminence_robotics-products.jpeg"],
       primary: "/assets/ventures/eminence_robotics-accolades.jpeg",
-    },
-    links: {
-      primary: "https://eminencerobotics.org",
     },
     name: "Eminence Robotics",
     roles: [

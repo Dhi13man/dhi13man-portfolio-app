@@ -11,6 +11,7 @@ import {
   formatMetricValue,
   portfolioMetrics,
 } from "@/data/metrics";
+import { ezHomeo } from "@/data/ezhomeo";
 import { projects } from "@/data/projects";
 import { ventures } from "@/data/ventures";
 import { isDatePresent, parseStartDate } from "@/lib/date";
@@ -51,7 +52,10 @@ const profilePageSchema = {
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/assets/me.webp`,
       jobTitle: "Software Engineer 2",
-      worksFor: { "@type": "Organization", name: "Rippling" },
+      worksFor: [
+        { "@type": "Organization", name: "Rippling" },
+        { "@type": "Organization", name: ezHomeo.name, url: ezHomeo.link },
+      ],
       homeLocation: { "@type": "City", name: "Bengaluru" },
       email: "dhiman.seal@hotmail.com",
       sameAs: [

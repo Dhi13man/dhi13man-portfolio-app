@@ -88,7 +88,7 @@ export const PAGE_SEO = {
   }),
   ventures: definePageSeo({
     title: "Ventures - Dhiman Seal",
-    description: `Dhiman Seal reached ${startupTraction}. He co-founded EzHomeo and advised AgriJod before its 2025 acquisition.`,
+    description: `Dhiman Seal reached ${startupTraction}. He is a co-founder of EzHomeo and advised AgriJod before its 2025 acquisition.`,
     path: SITE_ROUTES.ventures.path,
   }),
   achievements: definePageSeo({
