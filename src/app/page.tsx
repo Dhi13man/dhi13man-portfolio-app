@@ -9,17 +9,14 @@ import { aboutData } from "@/data/about";
 import {
   experienceYears,
   formatMetricValue,
+  growwMetrics,
   portfolioMetrics,
 } from "@/data/metrics";
 import { ezHomeo } from "@/data/ezhomeo";
 import { projects } from "@/data/projects";
 import { ventures } from "@/data/ventures";
 import { isDatePresent, parseStartDate } from "@/lib/date";
-import {
-  fetchPortfolioGitHubStats,
-  formatStarCount,
-  formatRepoCount,
-} from "@/lib/github";
+import { fetchPortfolioGitHubStats, formatRepoCount } from "@/lib/github";
 import { PAGE_SEO, SITE_URL } from "@/lib/seo";
 import type { AboutHighlight } from "@/types/about";
 
@@ -144,24 +141,14 @@ export default async function Home() {
       link: "/projects/",
     },
     {
-      value: formatStarCount(githubStats.totalStars),
-      label: "GitHub stars",
-      link: "https://github.com/Dhi13man",
-    },
-    {
       value: `${activeInitiatives}`,
       label: "Featured initiatives",
       link: "#current-initiatives",
     },
     {
-      value: formatMetricValue(portfolioMetrics.startupUsers),
-      label: portfolioMetrics.startupUsers.label,
-      link: "/ventures/",
-    },
-    {
-      value: formatMetricValue(portfolioMetrics.payingUsers),
-      label: portfolioMetrics.payingUsers.label,
-      link: "/ventures/",
+      value: formatMetricValue(growwMetrics.payments),
+      label: growwMetrics.payments.label,
+      link: "/experience/#groww-upi",
     },
   ];
 
@@ -196,9 +183,12 @@ export default async function Home() {
           </h1>
           <p className="intro">
             I’m a full-stack Software Engineer 2 at{" "}
-            <a href="/experience/#rippling">Rippling</a>. I work on underwriting
-            and workers’ compensation. At <a href="/experience/#groww">Groww</a>
-            , I built UPI payments and real-time market data systems.
+            <a href="/experience/#rippling">Rippling</a>. I’ve{" "}
+            <a href="/ventures/">co-founded startups</a> and built a{" "}
+            <a href="/projects/#spring-multi-data-source">
+              Spring Boot library
+            </a>{" "}
+            that lets teams connect multiple databases with two annotations.
           </p>
           <div className="actions">
             <EmailLink variant="action" />
@@ -215,7 +205,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
-        <Signal />
+        <Signal totalStars={githubStats.totalStars} />
       </div>
       <AboutSection data={aboutDataWithHighlights} />
       {(currentProjects.length > 0 || currentVentures.length > 0) && (

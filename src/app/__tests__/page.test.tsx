@@ -2,7 +2,7 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import Home from '../page'
-import { formatMetricValue, portfolioMetrics } from '@/data/metrics'
+import { experienceYears } from '@/data/metrics'
 import { fetchPortfolioGitHubStats } from '@/lib/github'
 import { isDatePresent, parseStartDate } from '@/lib/date'
 import { findEarliestWorkExperience } from '@/lib/experience'
@@ -250,10 +250,6 @@ vi.mock('@/lib/github', () => ({
     totalStars: 1500,
     isError: false,
   }),
-  formatStarCount: vi.fn().mockImplementation((stars: number | null) => {
-    if (stars === null) return '—'
-    return stars >= 1000 ? `${(stars / 1000).toFixed(1)}K+` : `${stars}+`
-  }),
   formatRepoCount: vi.fn().mockImplementation((repos: number | null) => {
     if (repos === null) return '—'
     return `${repos}+`
@@ -354,6 +350,19 @@ describe('Home Page - Component Tests', () => {
       expect(screen.getByText(/Test Tagline/)).toBeInTheDocument()
     })
 
+    it('leads with startup adoption and stars from the portfolio GitHub account', async () => {
+      await renderHome()
+
+      const proof = screen.getByRole('figure')
+      const links = within(proof).getAllByRole('link')
+      expect(links).toHaveLength(2)
+      expect(links[0]).toHaveAccessibleName(/2,000\+ users across my startups, including 20\+ paying users/)
+      expect(links[0]).toHaveAttribute('href', '/ventures/')
+      expect(links[1]).toHaveAccessibleName(/1,500 GitHub stars on my open-source projects/)
+      expect(links[1]).toHaveAttribute('href', 'https://github.com/Dhi13man?tab=repositories&sort=stargazers')
+      expect(proof).not.toHaveTextContent(/Groww|EzHomeo|CTO/i)
+    })
+
     it('should render profile image', async () => {
       // Arrange & Act
       await renderHome()
@@ -418,30 +427,17 @@ describe('Home Page - Component Tests', () => {
       expect(screen.getByText('Test introduction paragraph.')).toBeInTheDocument()
     })
 
-    it('should render highlights/stats from GitHub data', async () => {
-      // Arrange & Act
+    it('keeps the supporting figures distinct from the two headline results', async () => {
       await renderHome()
 
-      // Assert
-      expect(screen.getByText('25+')).toBeInTheDocument()
-      expect(screen.getByText('Public repositories')).toBeInTheDocument()
-      expect(screen.getByText('1.5K+')).toBeInTheDocument()
-      expect(screen.getByText('GitHub stars')).toBeInTheDocument()
-      expect(screen.getByText('4')).toBeInTheDocument() // 2 current projects + 2 current ventures
-      expect(screen.getByText('Featured initiatives')).toBeInTheDocument()
-    })
-
-    it("should render six highlights with shared experience and startup metrics", async () => {
-      await renderHome()
-
-      const projectsCard = screen.getByRole("link", { name: /Public repositories/ })
-      const highlights = projectsCard.closest("ul")!
-      expect(within(highlights).getAllByRole("listitem")).toHaveLength(6)
-      for (const metric of Object.values(portfolioMetrics)) {
-        const label = within(highlights).getByText(metric.label)
-        expect(label.parentElement).toHaveTextContent(formatMetricValue(metric))
-      }
-      expect(highlights).not.toHaveTextContent(/EzHomeo/i)
+      const about = within(screen.getByRole('region', { name: 'About' }))
+      const highlights = within(about.getByRole('list', { name: 'Career highlights' })).getAllByRole('link')
+      expect(highlights.map(item => item.textContent)).toEqual([
+        `${experienceYears} years experience`,
+        '25+ Public repositories',
+        '4 Featured initiatives',
+        '300K+ successful UPI transactions per day at Groww',
+      ])
     })
 
     it('should render expertise areas and skills', async () => {
@@ -532,7 +528,11 @@ describe('Home Page - Component Tests', () => {
       await renderHome()
 
       // Assert
-      expect(screen.getAllByText('—').length).toBeGreaterThan(0)
+      expect(screen.getByText('—')).toBeInTheDocument()
+      const proof = screen.getByRole('figure')
+      expect(proof).not.toHaveTextContent(/—|GitHub stars/)
+      expect(within(proof).getByRole('link', { name: /Spring Boot library on Maven Central/ }))
+        .toHaveAttribute('href', '/projects/#spring-multi-data-source')
     })
 
     it('should log warning in development mode when GitHub API fails', async () => {
