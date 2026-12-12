@@ -68,8 +68,10 @@ export function Header() {
             aria-label="Theme"
             title="Theme"
             ref={(select) => {
-              if (select)
+              if (select) {
                 select.value = document.documentElement.style.colorScheme;
+                select.parentElement!.style.visibility = "visible";
+              }
             }}
             onChange={({ currentTarget: { value } }) => {
               document.documentElement.style.colorScheme = value;

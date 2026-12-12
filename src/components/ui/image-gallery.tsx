@@ -204,7 +204,7 @@ function Lightbox({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 bg-background flex items-center justify-center p-4 "
+      className="fixed inset-0 z-50 bg-background flex flex-col items-center gap-3 p-4"
       onClick={onClose}
       onKeyDown={onKeyDown}
       tabIndex={-1}
@@ -217,33 +217,17 @@ function Lightbox({
         ref={closeButtonRef}
         variant="ghost"
         size="sm"
-        className="absolute top-4 right-4 z-10 bg-background"
+        className="self-end shrink-0 bg-background"
         onClick={onClose}
         aria-label="Close"
       >
         <X className="w-5 h-5" />
       </Button>
 
-      {/* Previous button */}
-      {images.length > 1 && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="absolute left-4 z-10 bg-background"
-          onClick={(e) => {
-            e.stopPropagation();
-            onPrevious();
-          }}
-          aria-label="Previous image"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </Button>
-      )}
-
       {/* Image */}
       <div
         key={currentIndex}
-        className="relative max-w-7xl max-h-[90vh] w-full h-full "
+        className="relative min-h-0 w-full max-w-7xl flex-1"
         onClick={(e) => e.stopPropagation()}
         role="img"
         aria-label={`${alt} - Image ${currentIndex + 1} of ${images.length}`}
@@ -257,30 +241,39 @@ function Lightbox({
         />
       </div>
 
-      {/* Next button */}
       {images.length > 1 && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="absolute right-4 z-10 bg-background"
-          onClick={(e) => {
-            e.stopPropagation();
-            onNext();
-          }}
-          aria-label="Next image"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </Button>
-      )}
-
-      {/* Counter */}
-      {images.length > 1 && (
-        <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-surface border border-border rounded text-14 font-mono text-text-secondary"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {currentIndex + 1} / {images.length}
+        <div className="flex shrink-0 items-center gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="bg-background"
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrevious();
+            }}
+            aria-label="Previous image"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </Button>
+          <div
+            className="px-3 py-1.5 bg-surface border border-border rounded text-14 font-mono text-text-secondary"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {currentIndex + 1} / {images.length}
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="bg-background"
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            aria-label="Next image"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </Button>
         </div>
       )}
     </div>

@@ -32,8 +32,13 @@ test("restores the override before hydration and can return to system", async ({
   await page.route("**/*.js", (route) => route.abort());
   await page.goto("/projects/");
   await expect(page.locator("body")).toHaveCSS("background-color", ink);
+  await expect(page.locator("select[aria-label=Theme]")).toHaveCSS(
+    "visibility",
+    "hidden",
+  );
   await page.unroute("**/*.js");
   await page.reload();
+  await expect(theme).toBeVisible();
   await expect(theme).toHaveValue("dark");
   await page.emulateMedia({ colorScheme: "dark" });
   await theme.selectOption("light");
