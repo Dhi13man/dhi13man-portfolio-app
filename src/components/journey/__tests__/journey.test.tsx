@@ -14,11 +14,12 @@ import { JourneyShell } from "../JourneyShell";
 
 const shell = <JourneyShell heroMetrics={heroMetrics} />;
 
-it("renders all six final numbers and their units before hydration", () => {
+it("renders six final numbers and no assumed chapter before hydration", () => {
   const document = new DOMParser().parseFromString(
     renderToStaticMarkup(shell),
     "text/html",
   );
+  expect(document.querySelector("nav [aria-current]")).toBeNull();
   const rows = Array.from(document.querySelectorAll("#chapter-hero li"));
   expect(rows.map((row) => row.querySelector("strong")?.textContent)).toEqual(
     heroMetrics.map(formatMetricValue),
@@ -42,10 +43,6 @@ it("keeps every chapter, proof and contact in a single copy with native fragment
       container.querySelector("#" + chapter.id + "-heading"),
     ).toHaveTextContent(chapter.title);
   }
-  expect(within(nav).getByText("The Numbers")).toHaveAttribute(
-    "aria-current",
-    "step",
-  );
   const groww = container.querySelector("#chapter-groww")!;
   vi.spyOn(groww, "getBoundingClientRect").mockReturnValue(
     new DOMRect(0, 160, 900, 800),

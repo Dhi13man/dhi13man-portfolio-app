@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { JourneyChapter } from "@/data/journey";
 
 export function ChapterNav({ chapters }: { chapters: JourneyChapter[] }) {
-  const [active, setActive] = useState("hero");
+  const [active, setActive] = useState<string>();
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll(".chapter"));
     const update = () => {

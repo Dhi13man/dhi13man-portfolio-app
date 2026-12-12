@@ -30,7 +30,7 @@ Previously he built UPI payments and real-time market data systems at Groww.
 - Four years at Groww across internship and Software Engineer roles
 - [Groww UPI](https://www.dhimanseal.com/experience/#groww-upi): 300K+ successful UPI transactions per day
 - [Groww market data](https://www.dhimanseal.com/experience/#groww-market-data): under 10 ms for price triggers and Option Greeks. The 13M+ user base was company-wide.
-- [Spring Boot annotations](https://www.dhimanseal.com/projects/#spring-multi-data-source) for multiple JPA data sources. Adopted across 95% of his team’s microservices.
+- [Spring Boot annotations](https://www.dhimanseal.com/projects/#spring-multi-data-source) for multiple JPA data sources. [His team at Groww adopted them in 95% of its microservices](https://www.dhimanseal.com/experience/#groww).
 - 6 ventures documented in the portfolio, including AgriJod, OnlyForms,
   Banalo, Eminence Robotics, TechEngio, and EzHomeo. He advised AgriJod from May 2023 to April 2024 before its acquisition in September 2025.
 - ${startupTraction}

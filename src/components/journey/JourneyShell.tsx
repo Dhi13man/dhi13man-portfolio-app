@@ -136,15 +136,7 @@ export function JourneyShell({
       </Chapter>
       <Chapter index={3} lead={venturesNarrative.lead}>
         {ventures.map((venture) => (
-          <Entry
-            key={venture.name}
-            {...venture}
-            title={venture.name}
-            subtitle={[
-              venture.subtitle,
-              ...(venture.badges ?? [venture.badge]),
-            ].join(" · ")}
-          />
+          <Entry key={venture.name} {...venture} title={venture.name} />
         ))}
         <a className="ink-link" href="/ventures/">
           All six ventures →

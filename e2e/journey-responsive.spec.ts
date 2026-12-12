@@ -61,24 +61,22 @@ for (const javaScriptEnabled of [false, true]) {
         await expect(page.locator("#chapter-groww article")).toHaveCount(3);
       }
       const nav = page.getByRole("navigation", { name: "Chapter navigation" });
-      if (javaScriptEnabled)
-        await expect(nav.getByText("The Numbers")).toHaveAttribute(
-          "aria-current",
-          "step",
-        );
+      const current = nav.locator('[aria-current="step"]');
+      if (javaScriptEnabled) await expect(current).toHaveText("The Numbers");
+      else await expect(nav.locator("[aria-current]")).toHaveCount(0);
       await nav.getByText("Groww").click();
       await expect(page).toHaveURL(/#chapter-groww$/);
       await expect(page.locator("#groww-heading")).toBeInViewport();
       if (javaScriptEnabled) {
-        await expect(nav.getByText("Groww")).toHaveAttribute(
-          "aria-current",
-          "step",
-        );
+        await expect(current).toHaveText("Groww");
         await nav.getByText("Next").click();
-        await expect(nav.getByText("Next")).toHaveAttribute(
-          "aria-current",
-          "step",
-        );
+        await expect(current).toHaveText("Next");
+        await page.goBack();
+        await expect(current).toHaveText("Groww");
+        await page.goForward();
+        await expect(current).toHaveText("Next");
+      } else {
+        await expect(nav.locator("[aria-current]")).toHaveCount(0);
       }
       await expect(
         page.locator("#chapter-foundation a[href$='.jpeg']").first(),
@@ -86,6 +84,30 @@ for (const javaScriptEnabled of [false, true]) {
     });
   });
 }
+
+test.describe("Published facts without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the startup total includes paying users", async ({ page }) => {
+    await page.goto("/ventures/");
+    await expect(
+      page
+        .getByRole("main")
+        .getByText(
+          "My startups reached 2,000+ users, including 20+ paying users.",
+        ),
+    ).toBeVisible();
+  });
+
+  test("only the ONDC result has a month", async ({ page }) => {
+    await page.goto("/journey/#chapter-ventures");
+    const dostana = page.getByRole("article").filter({ hasText: "Dostana.AI" });
+    await expect(dostana.getByRole("listitem")).toHaveText([
+      "ONDC Build for Bharat, Next-gen Ventures: national runner-up, May 2024",
+      "Tata Imagination Challenge: national winner, 2024",
+    ]);
+  });
+});
 
 test("keyboard users can leave the mobile menu and return to the gallery opener", async ({
   page,

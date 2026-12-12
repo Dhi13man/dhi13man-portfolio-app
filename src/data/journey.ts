@@ -25,8 +25,6 @@ export interface GrowwRole {
 
 export interface VentureEntry {
   name: string;
-  badge: string;
-  badges?: string[];
   subtitle: string;
   description: string;
   details?: string[];
@@ -192,7 +190,7 @@ export const growwRoles: GrowwRole[] = [
     title: "Software Engineer 2",
     date: "Jul 2023 - May 2026",
     description:
-      "I moved from shared payments tooling to building UPI and market data systems, then worked on three new trading products.",
+      "I worked on UPI payments, real-time market data and three API Trading projects.",
     details: [
       "UPI payment system from scratch: 300K+ successful UPI transactions per day",
       "Real-time market data with Kafka Streams and Redis at under 10 ms for price triggers and Option Greeks",
@@ -212,7 +210,6 @@ export const venturesNarrative = {
 export const ventures: VentureEntry[] = [
   {
     name: "AgriJod",
-    badge: "ACQUIRED",
     subtitle: "Acquired by another Assam-based agritech, Sep 2025",
     description:
       "I was Technical Advisor and Chief Architect from May 2023 to April 2024. I designed the infrastructure for AgriJod’s work in Northeast India.",
@@ -227,8 +224,7 @@ export const ventures: VentureEntry[] = [
   },
   {
     name: "Banalo",
-    badge: "Closed",
-    subtitle: "Aug 2022 - Mar 2023",
+    subtitle: "Aug 2022 - Mar 2023 · Closed",
     description:
       "I tried to build Blue Apron for India. Got VC mentorship, pitched in competitions, built the mockups. Then I did the math: unit economics didn't work for daily fresh ingredient delivery in Indian metros at our target price point. I closed it. That decision taught me more about business viability than any success.",
     image: "/assets/ventures/banalo-value_proposition.webp",
@@ -236,22 +232,20 @@ export const ventures: VentureEntry[] = [
   },
   {
     name: "OnlyForms",
-    badge: "Closed",
-    subtitle: "Dec 2023 - Aug 2025",
+    subtitle: "Dec 2023 - Aug 2025 · Closed",
     description:
       "MBA survey platform with instant rewards. Surveyed 121 MBA students with 8-minute average response time per 50 responses. Ran as a passive income experiment before winding down.",
     image: "/assets/ventures/onlyforms-delight.webp",
   },
   {
     name: "Dostana.AI",
-    badge: "National Runner-up",
-    badges: [
-      "National Runner-up, Build for Bharat (ONDC)",
-      "National Winner, Tata Imagination Challenge",
-    ],
-    subtitle: "May 2024",
+    subtitle: "AI-powered kirana store management system",
     description:
-      "AI-powered kirana store management system. Top 2 finalists in the Next-gen Ventures category at ONDC Build for Bharat, presented to Google, Antler, and ONDC leadership. Also won the Tata Imagination Challenge 2024 nationally.",
+      "Dostana.AI placed in the top two in ONDC’s Next-gen Ventures category. I presented the business plan to leaders from Google, Antler and ONDC.",
+    details: [
+      "ONDC Build for Bharat, Next-gen Ventures: national runner-up, May 2024",
+      "Tata Imagination Challenge: national winner, 2024",
+    ],
   },
 ];
 

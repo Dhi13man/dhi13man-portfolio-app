@@ -217,6 +217,16 @@ describe("search indexing signals", () => {
   });
 
   describe("AI supply artifacts", () => {
+    it("links the annotations and their adoption to separate evidence", async () => {
+      const text = await getLlmsTxt().text();
+      expect(text).toContain(
+        "[Spring Boot annotations](https://www.dhimanseal.com/projects/#spring-multi-data-source)",
+      );
+      expect(text).toContain(
+        "[His team at Groww adopted them in 95% of its microservices](https://www.dhimanseal.com/experience/#groww)",
+      );
+    });
+
     it("publishes the shared experience and startup figures in llms.txt", async () => {
       const response = getLlmsTxt();
       const aiSource = await response.text();

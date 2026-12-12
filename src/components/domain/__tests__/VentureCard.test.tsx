@@ -156,7 +156,7 @@ describe('VentureCard', () => {
     })
   })
 
-  describe('VentureCard_whenLinks_thenRendersLinkIcon', () => {
+  describe('VentureCard_whenLinks_thenRendersDomain', () => {
     it('should render link when primary link exists', () => {
       // Arrange
       const venture = createMockVenture({

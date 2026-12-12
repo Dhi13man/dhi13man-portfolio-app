@@ -25,7 +25,7 @@ it("links the three decisions and keeps each skill under its original area", () 
     for (const skill of area.skills) expect(group).toHaveTextContent(skill);
   }
   expect(
-    screen.getByRole("link", { name: "Read the full career story" }),
+    screen.getByRole("link", { name: "Read the full story" }),
   ).toHaveAttribute("href", "/journey/");
 });
 

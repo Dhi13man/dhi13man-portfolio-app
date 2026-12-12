@@ -16,12 +16,8 @@ export function AboutSection({ data }: { data: About }) {
         <div>
           <h2 id="principles-heading">{data.headline}</h2>
           <p>{data.introduction}</p>
-          <a
-            className="ink-link"
-            href="/journey/"
-            aria-label="Read the full career story"
-          >
-            Read the full story →
+          <a className="ink-link" href="/journey/">
+            Read the full story <span aria-hidden="true">→</span>
           </a>
         </div>
         <ol className="decisions">
