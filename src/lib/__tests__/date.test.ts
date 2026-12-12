@@ -283,3 +283,8 @@ describe('parseStartDate', () => {
     })
   })
 })
+
+it('does not invent months or duplicate equal endpoints for year-only records', () => {
+  expect(formatDateRange('2018','2022')).toBe('2018 - 2022')
+  expect(formatDateRange('2024','2024')).toBe('2024')
+})

@@ -1,5 +1,3 @@
-import type { ValueIconName } from "@/constants/icons";
-
 /**
  * Highlight statistic to showcase impressive numbers
  */
@@ -25,7 +23,6 @@ interface AboutValue {
   number: number;
   title: string;
   description: string;
-  iconName: ValueIconName;
   /** Optional link - can be URL or internal path */
   link?: string;
 }

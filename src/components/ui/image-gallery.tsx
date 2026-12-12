@@ -30,17 +30,14 @@ export const ImageGallery = memo(function ImageGallery({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
 
-  // Prevent body scroll when lightbox is open
+  const opener = useRef<HTMLAnchorElement | null>(null);
   useEffect(() => {
-    if (lightboxOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!lightboxOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    // Cleanup on unmount
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previous;
     };
   }, [lightboxOpen]);
 
@@ -50,13 +47,15 @@ export const ImageGallery = memo(function ImageGallery({
 
   if (!images || images.length === 0) return null;
 
-  const openLightbox = (index: number) => {
+  const openLightbox = (index: number, target: HTMLAnchorElement) => {
+    opener.current = target;
     setCurrentIndex(index);
     setLightboxOpen(true);
   };
 
   const closeLightbox = () => {
     setLightboxOpen(false);
+    opener.current?.focus();
   };
 
   const goToPrevious = () => {
@@ -73,99 +72,58 @@ export const ImageGallery = memo(function ImageGallery({
     if (e.key === "ArrowRight") goToNext();
   };
 
-  const handleThumbnailKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      openLightbox(index);
-    }
-  };
-
-  // Single image layout
-  if (images.length === 1) {
-    return (
-      <>
-        <div className={className}>
-          {imageErrors.has(0) ? (
-            <div
-              className={`${sizeClasses[thumbnailSize]} rounded border border-border bg-surface flex items-center justify-center ${imageClassName}`}
-            >
-              <span className="text-12 text-text-tertiary">Image unavailable</span>
-            </div>
-          ) : (
-            <div
-              className={`relative ${sizeClasses[thumbnailSize]} rounded overflow-hidden border border-border bg-surface cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${imageClassName}`}
-              onClick={() => openLightbox(0)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => handleThumbnailKeyDown(e, 0)}
-              aria-label={`View ${alt}`}
-            >
-              <ExportedImage
-                src={images[0]}
-                alt={alt}
-                fill
-                className="object-contain p-1"
-                sizes={`${sizeClasses[thumbnailSize].split(" ")[0].replace("w-", "")}px`}
-                onError={() => handleImageError(0)}
-              />
-            </div>
-          )}
-        </div>
-
-        <Lightbox
-          isOpen={lightboxOpen}
-          images={images}
-          currentIndex={currentIndex}
-          onClose={closeLightbox}
-          onPrevious={goToPrevious}
-          onNext={goToNext}
-          onKeyDown={handleKeyDown}
-          alt={alt}
-        />
-      </>
-    );
-  }
-
-  // Multiple images layout
+  const single = images.length === 1;
   return (
     <>
-      <div className={`flex gap-2 ${className}`}>
+      <div className={`flex flex-wrap gap-2 mt-4 ${className}`}>
         {images.map((image, index) => (
-          imageErrors.has(index) ? (
-            <div
-              key={`error-${index}`}
-              className={`${sizeClasses[thumbnailSize]} rounded border border-border bg-surface flex items-center justify-center ${imageClassName}`}
-            >
-              <span className="text-10 text-text-tertiary">N/A</span>
-            </div>
-          ) : (
-            <div
-              key={`image-${index}`}
-              className={`relative ${sizeClasses[thumbnailSize]} rounded overflow-hidden border border-border bg-surface cursor-pointer hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${imageClassName}`}
-              onClick={() => openLightbox(index)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => handleThumbnailKeyDown(e, index)}
-              aria-label={`View image ${index + 1} of ${images.length}`}
-            >
+          <a
+            key={image}
+            href={image}
+            className={`relative ${sizeClasses[thumbnailSize]} overflow-hidden border border-border bg-surface hover:border-accent ${imageClassName}`}
+            onClick={(event) => {
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return;
+              event.preventDefault();
+              openLightbox(index, event.currentTarget);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === " ") {
+                event.preventDefault();
+                openLightbox(index, event.currentTarget);
+              }
+            }}
+            aria-label={
+              single
+                ? `View ${alt}`
+                : `View image ${index + 1} of ${images.length}: ${alt}`
+            }
+          >
+            {imageErrors.has(index) ? (
+              <span>Image unavailable</span>
+            ) : (
               <ExportedImage
                 src={image}
-                alt={`${alt} - Image ${index + 1}`}
+                alt={single ? alt : `${alt} - Image ${index + 1}`}
                 fill
-                className="object-cover"
-                sizes={`${sizeClasses[thumbnailSize].split(" ")[0].replace("w-", "")}px`}
+                className="object-contain"
+                sizes={{ sm: "48px", md: "96px", lg: "128px" }[thumbnailSize]}
                 onError={() => handleImageError(index)}
               />
-              {index === 0 && images.length > 1 && (
-                <div className="absolute top-1 right-1 px-1.5 py-0.5 bg-background/80 backdrop-blur-xs text-12 font-mono text-text-tertiary rounded">
-                  +{images.length - 1}
-                </div>
-              )}
-            </div>
-          )
+            )}
+            {!single && index === 0 && (
+              <span className="absolute top-1 right-1 bg-background px-1 text-12">
+                +{images.length - 1}
+              </span>
+            )}
+          </a>
         ))}
       </div>
-
       <Lightbox
         isOpen={lightboxOpen}
         images={images}
@@ -215,12 +173,14 @@ function Lightbox({
       if (e.key !== "Tab") return;
 
       const focusableElements = dialogRef.current?.querySelectorAll(
-        'button, [tabindex]:not([tabindex="-1"])'
+        'button, [tabindex]:not([tabindex="-1"])',
       );
       if (!focusableElements?.length) return;
 
       const firstElement = focusableElements[0] as HTMLElement;
-      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+      const lastElement = focusableElements[
+        focusableElements.length - 1
+      ] as HTMLElement;
 
       if (e.shiftKey) {
         if (document.activeElement === firstElement) {
@@ -244,7 +204,7 @@ function Lightbox({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
+      className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xs flex items-center justify-center p-4 "
       onClick={onClose}
       onKeyDown={onKeyDown}
       tabIndex={-1}
@@ -283,7 +243,7 @@ function Lightbox({
       {/* Image */}
       <div
         key={currentIndex}
-        className="relative max-w-7xl max-h-[90vh] w-full h-full animate-fade-in"
+        className="relative max-w-7xl max-h-[90vh] w-full h-full "
         onClick={(e) => e.stopPropagation()}
         role="img"
         aria-label={`${alt} - Image ${currentIndex + 1} of ${images.length}`}

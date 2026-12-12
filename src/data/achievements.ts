@@ -25,7 +25,7 @@ export const achievements: Achievements = {
     },
     {
       description:
-        "Recognized for exceptional product management and growth strategy skills among 450,000+ participants.",
+        "The Upraised Embark program drew 450,000+ participants. My result was in the Product and Growth track.",
       details: [
         "Outperformed 98% of participants in product strategy",
         "Excelled in growth-oriented problem solving",

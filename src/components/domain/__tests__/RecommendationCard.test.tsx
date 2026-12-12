@@ -41,7 +41,7 @@ describe('RecommendationCard', () => {
   })
 
   describe('RecommendationCard_whenStyling_thenAppliesCorrectStyles', () => {
-    it('should have italic text style for quote', () => {
+    it('should mark the quotation as a blockquote', () => {
       // Arrange
       const recommendation = createMockRecommendation()
 
@@ -50,10 +50,10 @@ describe('RecommendationCard', () => {
 
       // Assert
       const blockquote = container.querySelector('blockquote')
-      expect(blockquote).toHaveClass('italic')
+      expect(blockquote).toHaveProperty('tagName','BLOCKQUOTE')
     })
 
-    it('should have left border accent on blockquote', () => {
+    it('should pair the quote with a caption', () => {
       // Arrange
       const recommendation = createMockRecommendation()
 
@@ -62,10 +62,10 @@ describe('RecommendationCard', () => {
 
       // Assert
       const blockquote = container.querySelector('blockquote')
-      expect(blockquote).toHaveClass('border-l-2', 'border-accent', 'pl-4')
+      expect(blockquote?.closest('figure')?.querySelector('figcaption')).toBeInTheDocument()
     })
 
-    it('should have semibold font for author name', () => {
+    it('should credit the author in the caption', () => {
       // Arrange
       const recommendation = createMockRecommendation({
         from: 'Test Author',
@@ -76,7 +76,7 @@ describe('RecommendationCard', () => {
 
       // Assert
       const authorElement = screen.getByText('Test Author')
-      expect(authorElement).toHaveClass('font-semibold')
+      expect(authorElement.closest('figcaption')).toBeInTheDocument()
     })
   })
 
@@ -98,19 +98,17 @@ describe('RecommendationCard', () => {
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     })
 
-    it('should have correct aria-label for link', () => {
-      // Arrange
-      const recommendation = createMockRecommendation({
-        from: 'Jane Smith',
-        links: { primary: 'https://linkedin.com/in/janesmith' },
-      })
+    it.each([
+      ['https://linkedin.com/in/janesmith', 'My LinkedIn profile'],
+      ['https://linkedin.com/in/fiverr.com', 'My LinkedIn profile'],
+      ['https://fiverr.com/janesmith/reviews', 'My Fiverr reviews'],
+      ['https://www.fiverr.com/janesmith/reviews', 'My Fiverr reviews'],
+    ])('labels %s by its host', (primary, label) => {
+      const recommendation = createMockRecommendation({ links: { primary } })
 
-      // Act
       render(<RecommendationCard recommendation={recommendation} />)
 
-      // Assert
-      const link = screen.getByRole('link')
-      expect(link).toHaveAttribute('aria-label', "View Jane Smith's profile")
+      expect(screen.getByRole('link')).toHaveAccessibleName(label + ' ↗')
     })
 
     it('should not render link when no links provided', () => {

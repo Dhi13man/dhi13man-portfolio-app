@@ -1,88 +1,55 @@
 "use client";
 
-import { useState, useRef, useEffect, type MutableRefObject } from "react";
-import { gsap } from "@/lib/gsap";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 import type { JourneyChapter } from "@/data/journey";
 
-interface ChapterNavProps {
-  chapters: JourneyChapter[];
-  activeChapterRef: MutableRefObject<number>;
-  onNavigate: (index: number) => void;
-}
-
-export function ChapterNav({
-  chapters,
-  activeChapterRef,
-  onNavigate,
-}: ChapterNavProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const navRef = useRef<HTMLElement>(null);
-
-  // Sync displayed state with the ref via GSAP ticker (avoids setState on every scroll pixel)
+export function ChapterNav({ chapters }: { chapters: JourneyChapter[] }) {
+  const [active, setActive] = useState<string>();
   useEffect(() => {
-    let lastSeen = -1;
-    const callback = () => {
-      const current = activeChapterRef.current;
-      if (current !== lastSeen) {
-        lastSeen = current;
-        setActiveIndex(current);
-      }
+    const sections = Array.from(document.querySelectorAll(".chapter"));
+    let readingLine: number;
+    const update = () => {
+      const atEnd =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 1;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : sections.find(
+            (section) => section.getBoundingClientRect().bottom > readingLine,
+          );
+      if (current) setActive(current.id.slice("chapter-".length));
     };
-    gsap.ticker.add(callback);
+    const measure = () => {
+      const root = getComputedStyle(document.documentElement);
+      const margin = getComputedStyle(sections[0]).scrollMarginTop;
+      const anchorOffset =
+        (parseFloat(root.scrollPaddingTop) || 0) + (parseFloat(margin) || 0);
+      // Focusing a sticky link can shift the position saved for Back by a few pixels.
+      const inset = Math.max(1, parseFloat(root.fontSize) || 0);
+      readingLine = Math.max(window.innerHeight / 3, anchorOffset + inset);
+      update();
+    };
+    measure();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
-      gsap.ticker.remove(callback);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", measure);
     };
-  }, [activeChapterRef]);
+  }, []);
 
   return (
-    <nav
-      ref={navRef}
-      aria-label="Chapter navigation"
-      className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 lg:flex"
-    >
-      <div className="flex flex-col items-center gap-4">
-        {chapters.map((chapter, i) => {
-          const isActive = activeIndex === i;
-          return (
-            <div key={chapter.id} className="relative flex items-center">
-              {hoveredIndex === i && (
-                <span className="absolute right-8 whitespace-nowrap rounded bg-surface/90 px-3 py-1 text-12 text-text-secondary backdrop-blur-xs">
-                  {chapter.navLabel}
-                </span>
-              )}
-              <button
-                type="button"
-                aria-label={`Navigate to: ${chapter.navLabel}`}
-                aria-current={isActive ? "step" : undefined}
-                className="group relative flex items-center justify-center p-4"
-                onClick={() => onNavigate(i)}
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                onFocus={() => setHoveredIndex(i)}
-                onBlur={() => setHoveredIndex(null)}
-              >
-                {isActive && (
-                  <span
-                    className="absolute h-5 w-5 rounded-full border border-accent/30"
-                    aria-hidden="true"
-                  />
-                )}
-                <span
-                  className={cn(
-                    "relative h-3 w-3 rounded-full border transition-all duration-fast",
-                    isActive
-                      ? "border-accent bg-accent"
-                      : "border-border bg-transparent group-hover:border-border-hover",
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-            </div>
-          );
-        })}
-      </div>
+    <nav className="journey-index" aria-label="Chapter navigation">
+      {chapters.map(({ id, navLabel }) => (
+        <a
+          key={id}
+          href={`#chapter-${id}`}
+          aria-current={id === active ? "step" : undefined}
+        >
+          {navLabel}
+        </a>
+      ))}
     </nav>
   );
 }

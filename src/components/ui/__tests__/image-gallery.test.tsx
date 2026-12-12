@@ -49,7 +49,7 @@ describe('ImageGallery', () => {
       render(<ImageGallery images={images} alt={alt} />)
 
       // Assert
-      const button = screen.getByRole('button')
+      const button = screen.getByRole('link')
       expect(button).toHaveAttribute('aria-label', `View ${alt}`)
     })
   })
@@ -64,7 +64,7 @@ describe('ImageGallery', () => {
       render(<ImageGallery images={images} alt={alt} />)
 
       // Assert
-      const imageButtons = screen.getAllByRole('button')
+      const imageButtons = screen.getAllByRole('link')
       expect(imageButtons).toHaveLength(3)
     })
 
@@ -89,9 +89,9 @@ describe('ImageGallery', () => {
       render(<ImageGallery images={images} alt={alt} />)
 
       // Assert
-      const buttons = screen.getAllByRole('button')
-      expect(buttons[0]).toHaveAttribute('aria-label', 'View image 1 of 2')
-      expect(buttons[1]).toHaveAttribute('aria-label', 'View image 2 of 2')
+      const buttons = screen.getAllByRole('link')
+      expect(buttons[0]).toHaveAttribute('aria-label', `View image 1 of 2: ${alt}`)
+      expect(buttons[1]).toHaveAttribute('aria-label', `View image 2 of 2: ${alt}`)
     })
   })
 
@@ -124,21 +124,22 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt={alt} />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
 
       // Assert
       expect(screen.getByRole('dialog')).toBeInTheDocument()
       expect(screen.getByLabelText('Close')).toBeInTheDocument()
     })
 
-    it('should open lightbox on Enter keypress', () => {
+    it('should open lightbox on Enter keypress', async () => {
       // Arrange
       const images = ['/image1.jpg']
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      const button = screen.getByRole('button')
-      fireEvent.keyDown(button, { key: 'Enter' })
+      const button = screen.getByRole('link')
+      button.focus()
+      await userEvent.keyboard('{Enter}')
 
       // Assert
       expect(screen.getByRole('dialog')).toBeInTheDocument()
@@ -153,7 +154,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
       await user.click(screen.getByLabelText('Close'))
 
       // Assert
@@ -167,7 +168,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
       const dialog = screen.getByRole('dialog')
       await user.click(dialog)
 
@@ -182,7 +183,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
       fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
 
       // Assert
@@ -198,7 +199,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       // Assert
       expect(screen.getByLabelText('Previous image')).toBeInTheDocument()
@@ -212,7 +213,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
 
       // Assert
       expect(screen.queryByLabelText('Previous image')).not.toBeInTheDocument()
@@ -226,7 +227,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       // Initial counter shows 1/3
       expect(screen.getByText('1 / 3')).toBeInTheDocument()
@@ -244,7 +245,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
       await user.click(screen.getByLabelText('Previous image'))
 
       // Assert - wraps to last image
@@ -258,7 +259,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
       fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' })
 
       // Assert
@@ -272,7 +273,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
       fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowLeft' })
 
       // Assert - wraps to last image
@@ -286,7 +287,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       // Navigate to last image
       await user.click(screen.getByLabelText('Next image'))
@@ -307,7 +308,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
       await user.click(screen.getByLabelText('Next image'))
 
       // Now at image 2, go previous (should go to image 1, not wrap)
@@ -326,7 +327,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
 
       // Assert
       expect(document.body.style.overflow).toBe('hidden')
@@ -339,11 +340,11 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
       await user.click(screen.getByLabelText('Close'))
 
       // Assert
-      expect(document.body.style.overflow).toBe('unset')
+      expect(document.body.style.overflow).toBe('')
     })
 
     it('should restore body scroll when component unmounts with lightbox open', async () => {
@@ -353,14 +354,14 @@ describe('ImageGallery', () => {
 
       // Act
       const { unmount } = render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
       expect(document.body.style.overflow).toBe('hidden')
 
       // Unmount while lightbox is open
       unmount()
 
       // Assert - cleanup should restore scroll
-      expect(document.body.style.overflow).toBe('unset')
+      expect(document.body.style.overflow).toBe('')
     })
   })
 
@@ -403,7 +404,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
 
       // Assert
       const dialog = screen.getByRole('dialog')
@@ -418,8 +419,8 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      const button = screen.getByRole('button')
-      expect(button).toHaveAttribute('tabIndex', '0')
+      const button = screen.getByRole('link')
+      expect(button).toHaveProperty('tabIndex', 0)
 
       await user.click(button)
       // tabIndex -1 allows programmatic focus via ref
@@ -435,7 +436,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getByRole('button'))
+      await user.click(screen.getByRole('link'))
 
       // Click on the image container (not the backdrop)
       const dialog = screen.getByRole('dialog')
@@ -472,8 +473,8 @@ describe('ImageGallery', () => {
       const allImages = screen.getAllByRole('img')
       fireEvent.error(allImages[1])
 
-      // Assert - Gallery uses "N/A" for error state
-      expect(screen.getByText('N/A')).toBeInTheDocument()
+      // Assert - Gallery uses "Image unavailable" for error state
+      expect(screen.getByText('Image unavailable')).toBeInTheDocument()
     })
   })
 
@@ -485,7 +486,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      const button = screen.getByRole('button')
+      const button = screen.getByRole('link')
       button.focus()
       await user.keyboard('{Enter}')
 
@@ -500,7 +501,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      const button = screen.getByRole('button')
+      const button = screen.getByRole('link')
       button.focus()
       await user.keyboard(' ')
 
@@ -517,7 +518,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       // Assert - Focus should be on one of the dialog buttons
       const dialog = screen.getByRole('dialog')
@@ -533,7 +534,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
       const dialog = screen.getByRole('dialog')
 
       // Tab through all buttons
@@ -551,7 +552,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       const dialog = screen.getByRole('dialog')
       const buttons = dialog.querySelectorAll('button')
@@ -574,7 +575,7 @@ describe('ImageGallery', () => {
 
       // Act
       render(<ImageGallery images={images} alt="Test" />)
-      await user.click(screen.getAllByRole('button')[0])
+      await user.click(screen.getAllByRole('link')[0])
 
       const dialog = screen.getByRole('dialog')
       const buttons = dialog.querySelectorAll('button')
@@ -590,4 +591,14 @@ describe('ImageGallery', () => {
       expect(document.activeElement).toBe(lastButton)
     })
   })
+})
+
+it('links to original images and restores the original opener after navigation', async () => {
+  const user = userEvent.setup()
+  render(<ImageGallery images={['/first.jpg','/second.jpg']} alt="Proof" />)
+  const opener = screen.getByRole('link', { name: 'View image 2 of 2: Proof' })
+  expect(opener).toHaveAttribute('href','/second.jpg')
+  await user.click(opener)
+  await user.keyboard('{ArrowLeft}{Escape}')
+  expect(opener).toHaveFocus()
 })

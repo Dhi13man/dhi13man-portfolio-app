@@ -48,7 +48,7 @@ describe('VentureCard', () => {
   })
 
   describe('VentureCard_whenStyling_thenAppliesCorrectStyles', () => {
-    it('should apply line-clamp to about text', () => {
+    it('should show the entire about text', () => {
       // Arrange
       const venture = createMockVenture({
         about: 'Long description text',
@@ -59,10 +59,10 @@ describe('VentureCard', () => {
 
       // Assert
       const aboutText = screen.getByText('Long description text')
-      expect(aboutText).toHaveClass('line-clamp-2')
+      expect(aboutText).not.toHaveClass('line-clamp-2')
     })
 
-    it('should have heading with correct typography', () => {
+    it('should use an article heading', () => {
       // Arrange
       const venture = createMockVenture({ name: 'Venture Name' })
 
@@ -71,7 +71,7 @@ describe('VentureCard', () => {
 
       // Assert
       const heading = screen.getByRole('heading', { level: 4 })
-      expect(heading).toHaveClass('text-16', 'font-semibold')
+      expect(heading.closest('article')).toBeInTheDocument()
     })
   })
 
@@ -156,7 +156,7 @@ describe('VentureCard', () => {
     })
   })
 
-  describe('VentureCard_whenLinks_thenRendersLinkIcon', () => {
+  describe('VentureCard_whenLinks_thenRendersDomain', () => {
     it('should render link when primary link exists', () => {
       // Arrange
       const venture = createMockVenture({
@@ -167,13 +167,13 @@ describe('VentureCard', () => {
       render(<VentureCard venture={venture} />)
 
       // Assert
-      const link = screen.getByRole('link', { name: 'View Test Venture' })
+      const link = screen.getByRole('link', { name: 'example.com for Test Venture' })
       expect(link).toHaveAttribute('href', 'https://example.com')
       expect(link).toHaveAttribute('target', '_blank')
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     })
 
-    it('should have accent color styling for link', () => {
+    it('should show the external domain', () => {
       // Arrange
       const venture = createMockVenture({
         links: { primary: 'https://example.com' },
@@ -184,7 +184,7 @@ describe('VentureCard', () => {
 
       // Assert
       const link = screen.getByRole('link')
-      expect(link).toHaveClass('text-accent')
+      expect(link).toHaveTextContent('example.com')
     })
 
     it('should not render link when no links', () => {
@@ -230,7 +230,7 @@ describe('VentureCard', () => {
   })
 
   describe('VentureCard_whenLongAbout_thenTruncatesWithLineClamp', () => {
-    it('should truncate long about text', () => {
+    it('should keep long descriptions accessible', () => {
       // Arrange
       const longText = 'This is a very long description that should be truncated after two lines because we want to keep the cards compact and readable.'
       const venture = createMockVenture({
@@ -242,7 +242,7 @@ describe('VentureCard', () => {
 
       // Assert
       const aboutElement = screen.getByText(longText)
-      expect(aboutElement).toHaveClass('line-clamp-2')
+      expect(aboutElement).not.toHaveClass('line-clamp-2')
     })
   })
 })

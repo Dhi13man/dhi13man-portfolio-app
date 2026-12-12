@@ -78,7 +78,6 @@ describe('Header', () => {
       // Assert
       const links = screen.getAllByRole('link', { name: linkName })
       expect(links[0]).toHaveAttribute('aria-current', 'page')
-      expect(links[0]).toHaveClass('text-accent')
     })
 
     it('should not mark non-active links with aria-current', () => {
@@ -187,13 +186,15 @@ describe('Header', () => {
       expect(header).toHaveClass('sticky', 'top-0', 'z-50')
     })
 
-    it('should have backdrop blur effect', () => {
-      // Arrange & Act
-      const { container } = render(<Header />)
-
-      // Assert
-      const header = container.querySelector('header')
-      expect(header).toHaveClass('backdrop-blur-xs')
+    it("closes with Escape and returns focus to the menu trigger", async () => {
+      const user = userEvent.setup()
+      render(<Header/>)
+      const menu = screen.getByRole("button")
+      await user.click(menu)
+      await user.tab()
+      await user.keyboard("{Escape}")
+      expect(menu).toHaveFocus()
+      expect(menu).toHaveAttribute("aria-expanded","false")
     })
   })
 
@@ -223,7 +224,7 @@ describe('Header', () => {
   })
 
   describe('Header_whenMobileMenuOpen_thenShowsBorderAndPadding', () => {
-    it('should show mobile menu with border when open', async () => {
+    it('should reveal the same list of links when open', async () => {
       // Arrange
       const user = userEvent.setup()
       render(<Header />)
@@ -235,7 +236,7 @@ describe('Header', () => {
       const mobileMenu = document.getElementById('mobile-menu')
 
       expect(mobileMenu).toBeInTheDocument()
-      expect(mobileMenu).toHaveClass('border-t', 'border-border')
+      expect(mobileMenu).toHaveClass('shown')
     })
   })
 

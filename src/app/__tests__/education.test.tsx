@@ -117,7 +117,7 @@ describe('Education Page', () => {
         screen.getByRole('heading', { level: 1, name: expectedTitle }),
       ).toBeInTheDocument()
       expect(
-        screen.getByText(/My academic journey through premier institutions/),
+        screen.getByText(/I studied electronics at NIT Silchar/),
       ).toBeInTheDocument()
     })
   })
@@ -207,7 +207,7 @@ describe('Education Page', () => {
   describe('EducationPage_whenLinksProvided_thenRendersLinks', () => {
     it('EducationPage_whenPrimaryLinkExists_thenNamesLinkForInstitution', () => {
       // Arrange
-      const expectedAccessibleName = 'View Test University'
+      const expectedAccessibleName = 'test.edu for Test University'
 
       // Act
       render(<EducationPage />)

@@ -8,7 +8,7 @@ vi.mock("@/lib/github", async (importOriginal) => ({
   fetchPortfolioGitHubStats: vi.fn(),
 }));
 
-// Mock JourneyShell since it needs GSAP/Lenis
+// Test the route separately from its chapter content.
 vi.mock("@/components/journey/JourneyShell", () => ({
   JourneyShell: () => <div data-testid="journey-shell">Journey Shell</div>,
 }));
@@ -31,7 +31,7 @@ describe("JourneyPage", () => {
 
     const { description } = await generateMetadata();
 
-    expect(description).toContain("Startup founder (1 acquisition)");
+    expect(description).toContain("paying users across his startups");
     expect(description).toContain(
       `Open-source creator (${formatStarCount(totalStars)} GitHub stars)`,
     );

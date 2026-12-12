@@ -102,6 +102,57 @@ function verifyRoute(path) {
     `${path} must remain indexable and followable`,
   );
   verifyHeadingOutline(path, document);
+  const ids = Array.from(document.querySelectorAll("[id]"), (node) => node.id);
+  assert.equal(new Set(ids).size, ids.length, `${path} has duplicate IDs`);
+  assert.ok(
+    document.querySelector('a[href="mailto:dhiman.seal@hotmail.com"]'),
+    `${path} must provide email without scripts`,
+  );
+  assert.match(
+    document.documentElement.innerHTML,
+    /<!--email_off--><a [^>]*href="mailto:dhiman.seal@hotmail.com"/,
+  );
+  for (const key of ["og:image", "twitter:image"]) {
+    const image = document.querySelector(
+      `meta[property="${key}"], meta[name="${key}"]`,
+    )?.content;
+    assert.equal(
+      image,
+      `${SITE_URL}/assets/me.webp`,
+      `${path} has an invalid ${key}`,
+    );
+  }
+  for (const key of ["og:image:width", "og:image:height"]) {
+    assert.equal(
+      document.querySelector(`meta[property="${key}"]`)?.content,
+      "768",
+    );
+  }
+  assert.ok(existsSync(join(OUTPUT_DIRECTORY, "assets", "me.webp")));
+  return document;
+}
+
+function verifyInternalLinks(documents) {
+  for (const [route, document] of documents) {
+    for (const anchor of document.querySelectorAll("a[href]")) {
+      const url = new URL(anchor.getAttribute("href"), SITE_URL + route);
+      if (url.origin !== SITE_URL) continue;
+      if (url.pathname.startsWith("/assets/")) {
+        assert.ok(
+          existsSync(join(OUTPUT_DIRECTORY, url.pathname)),
+          `Missing asset: ${url.pathname}`,
+        );
+        continue;
+      }
+      const target = documents.get(url.pathname);
+      assert.ok(target, `${route} links to an unknown route: ${url.pathname}`);
+      if (url.hash)
+        assert.ok(
+          target.getElementById(url.hash.slice(1)),
+          `${route} links to an unknown fragment: ${url.href}`,
+        );
+    }
+  }
 }
 
 function verifySitemap() {
@@ -201,7 +252,7 @@ function verifyAiSupply() {
   const source = readOutputFile("llms.txt");
 
   assert.doesNotMatch(source, /300K\+ TPS/i);
-  assert.match(source, /300K\+\s+daily transactions/i);
+  assert.match(source, /300K\+\s+successful UPI transactions per day/i);
   assert.doesNotMatch(source, /\b5 ventures?\b/i);
   assert.doesNotMatch(source, /contact form/i);
   assert.match(source, /\b6 ventures?\b/i);
@@ -228,6 +279,14 @@ function verifyProfileLinks() {
     (script) => script.textContent ?? "",
   ).join("\n");
 
+  const graph = JSON.parse(structuredData)["@graph"];
+  const person = graph.find((node) => node["@type"] === "Person");
+  const profile = graph.find((node) => node["@type"] === "ProfilePage");
+  assert.equal(profile.mainEntity["@id"], person["@id"]);
+  assert.equal(person.name, document.querySelector("h1").textContent);
+  assert.ok(
+    document.querySelector("main").textContent.includes(person.worksFor.name),
+  );
   assert.doesNotMatch(structuredData, /dhimanseal\.dev/i);
   assert.match(
     structuredData,
@@ -275,7 +334,19 @@ function main() {
     exportedPaths,
     "sitemap.xml must enumerate every exported indexable route exactly once",
   );
-  sitemapPaths.forEach(verifyRoute);
+  const documents = new Map(
+    [...sitemapPaths].map((path) => [path, verifyRoute(path)]),
+  );
+  verifyInternalLinks(documents);
+  const metrics = documents
+    .get("/journey/")
+    .querySelectorAll("#chapter-hero li strong");
+  assert.equal(metrics.length, 6);
+  for (const metric of metrics)
+    assert.ok(
+      parseInt(metric.textContent, 10) > 0,
+      "Journey metrics must be populated without JavaScript",
+    );
   verifyRobots();
   verifyCachePolicy();
   verifySecurityHeaders();

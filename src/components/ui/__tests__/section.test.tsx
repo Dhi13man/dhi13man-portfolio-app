@@ -96,10 +96,8 @@ describe('Section', () => {
       const { container } = render(<Section>{content}</Section>)
 
       // Assert
-      const innerDiv = container.querySelector('.max-w-\\[1200px\\]')
+      const innerDiv = container.querySelector('.measure')
       expect(innerDiv).toBeInTheDocument()
-      expect(innerDiv).toHaveClass('mx-auto')
-      expect(innerDiv).toHaveClass('px-8')
     })
   })
 
@@ -131,8 +129,7 @@ describe('SectionHeader', () => {
       const { container } = render(<SectionHeader>Header</SectionHeader>)
 
       // Assert
-      expect(container.firstChild).toHaveClass('space-y-2')
-      expect(container.firstChild).toHaveClass('mb-8')
+      expect(container.firstChild).toHaveClass('page-intro')
     })
   })
 
@@ -175,24 +172,8 @@ describe('SectionTitle', () => {
     })
   })
 
-  describe('SectionTitle_whenRendered_thenHasTypographyStyles', () => {
-    it('should have correct typography styles', () => {
-      // Arrange
-      const title = 'Title'
-
-      // Act
-      render(<SectionTitle>{title}</SectionTitle>)
-
-      // Assert
-      const heading = screen.getByRole('heading', { level: 2 })
-      expect(heading).toHaveClass('font-display')
-      expect(heading).toHaveClass('font-bold')
-      expect(heading).toHaveClass('text-text-primary')
-    })
-  })
-
-  describe('SectionTitle_whenCustomClassName_thenMergesClasses', () => {
-    it('should merge custom className', () => {
+  describe('SectionTitle_whenCustomClassName_thenForwardsClass', () => {
+    it('should forward custom className', () => {
       // Arrange
       const customClass = 'custom-title'
 

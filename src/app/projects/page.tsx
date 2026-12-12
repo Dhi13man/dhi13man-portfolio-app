@@ -12,20 +12,22 @@ export const metadata = PAGE_SEO.projects.metadata;
 
 export default function ProjectsPage() {
   return (
-    <Section noDivider className="py-16">
+    <Section noDivider>
       <SectionHeader>
         <SectionTitle as="h1">Projects</SectionTitle>
         <SectionDescription>
-          A collection of open-source projects and technical work spanning
-          various domains and technologies.
+          I’m Dhiman Seal. I wrote{" "}
+          <a href="#spring-multi-data-source">two Spring annotations</a> to stop
+          repeating database setup. I built{" "}
+          <a href="#bombardment">Bombardment</a> to move millions of rows
+          through APIs. Here’s the code, the benchmarks and the earlier
+          experiments.
         </SectionDescription>
       </SectionHeader>
 
-      <div className="space-y-3 mt-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} headingLevel={2} />
-        ))}
-      </div>
+      {projects.map((project) => (
+        <ProjectCard key={project.name} project={project} headingLevel={2} />
+      ))}
     </Section>
   );
 }

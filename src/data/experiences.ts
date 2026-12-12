@@ -3,7 +3,7 @@ import type { Experience } from "@/types";
 export const experiences: Experience[] = [
   {
     about:
-      "The all-in-one workforce platform unifying HR, IT, and finance - payroll, benefits, device management, and app provisioning in a single system.",
+      "Rippling brings payroll, benefits, device management and app provisioning into one platform for HR, IT and finance.",
     links: {
       others: ["https://linkedin.com/company/rippling"],
       primary: "https://www.rippling.com",
@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
     roles: [
       {
         description:
-          "Full-stack engineer on the PEO (Professional Employer Organization) team within Rippling's B2B HR Services, improving Underwriting and Workers' Compensation flows.",
+          "I joined Rippling’s PEO (Professional Employer Organization) team on 25 May 2026.",
         details: [
           "Building full-stack features for the PEO product under B2B HR Services",
           "Improving Underwriting and Workers' Compensation flows end-to-end",
@@ -27,7 +27,7 @@ export const experiences: Experience[] = [
   },
   {
     about:
-      "India's leading investment platform serving millions of users with a mission to democratize financial services. Offers seamless digital access to stocks, mutual funds, and financial products.",
+      "Groww is an Indian investment platform for stocks, mutual funds and other financial products. Its user base was 13M+ across the company.",
     images: {
       others: ["/assets/work_experiences/growwin-cert.jpg"],
       primary: "/assets/work_experiences/growwin-logo.png",
@@ -40,12 +40,18 @@ export const experiences: Experience[] = [
     roles: [
       {
         description:
-          "Built payment systems processing 300K+ daily UPI transactions, real-time market data infrastructure (<10ms latency), and 3 greenfield trading platform projects.",
+          "Two systems, two different measures of performance. For payments I tracked volume. For market data I tracked latency.",
         details: [
-          "Architected UPI payment system from scratch, now handling 300,000+ successful transactions per day across Groww's 13M+ user base",
-          "Built real-time market data streaming using Kafka Streams and Redis with <10ms latency for price triggers and Option Greeks",
+          {
+            id: "groww-upi",
+            text: "I designed the UPI payment system from scratch. It processed 300,000+ successful UPI transactions per day.",
+          },
+          {
+            id: "groww-market-data",
+            text: "I used Kafka Streams and Redis to stream market data with under 10 ms of latency for price triggers and Option Greeks.",
+          },
           "Shipped 3 greenfield API Trading projects: Strategy Marketplace (Python + Java + Kafka), Historical Data Ingestion (~500GB), Smart Orders GTT/OCO unifying 4 downstream APIs",
-          "Stabilized Credit Collections platform end-to-end; built observability on Superset, wrote 48-page engineering KB with SOPs, reduced ticket resolution TAT by ~90%",
+          "I stabilized Credit Collections, built Superset dashboards and wrote a 48-page engineering guide with operating procedures. Ticket resolution time fell by ~90%.",
           "Created centralized response code management system handling 20,000+ error mappings across the org",
           "Owned observability across multiple pods: PromQL, Grafana, Superset dashboards and alerts",
           "Single-handedly built backend-driven home page serving personalized content to millions of users, enabling 3 product teams to run experiments",
@@ -74,9 +80,9 @@ export const experiences: Experience[] = [
         description:
           "Optimized high-performance backend systems for Payments team, focusing on merchant/consumer services.",
         details: [
-          "Earned pre-placement offer through exceptional contributions to high-scale microservices",
-          "Impacted full lifecycle of payment services from development to deployment",
-          "Pioneered documentation standards enhancing team knowledge transfer",
+          "Earned a pre-placement offer for my work on payments microservices",
+          "Worked on payment services from development to deployment",
+          "Started the team’s documentation practice",
         ],
         endDate: "Jun 2022",
         location: "Bengaluru, Karnataka, India | Remote",
@@ -98,8 +104,7 @@ export const experiences: Experience[] = [
     name: "Fiverr",
     roles: [
       {
-        description:
-          "Delivered premium software development services to international clients.",
+        description: "I developed software for international clients.",
         details: [
           "Maintained perfect 5-star rating across all client engagements",
           "Developed custom solutions spanning multiple industries",
@@ -113,7 +118,7 @@ export const experiences: Experience[] = [
   },
   {
     about:
-      "Pioneered peer-to-peer ATM cash network solution in Hungary through innovative mobile application connecting cash seekers with providers.",
+      "A Hungarian fintech startup working on a peer-to-peer alternative to ATMs.",
     images: {
       others: [],
       primary: "/assets/work_experiences/cashtic.webp",

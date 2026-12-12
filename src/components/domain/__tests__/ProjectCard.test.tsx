@@ -151,12 +151,12 @@ describe('ProjectCard', () => {
       render(<ProjectCard project={project} />)
 
       // Assert
-      const link = screen.getByRole('link', { name: 'View Test Project' })
+      const link = screen.getByRole('link', { name: 'example.com for Test Project' })
       expect(link).toHaveAttribute('href', 'https://example.com')
       expect(link).toHaveAttribute('target', '_blank')
     })
 
-    it('should render secondary links with icons', () => {
+    it('should render secondary links with descriptive names', () => {
       // Arrange
       const project = createMockProject({
         links: {
@@ -168,10 +168,10 @@ describe('ProjectCard', () => {
       render(<ProjectCard project={project} />)
 
       // Assert
-      const links = screen.getAllByRole('link')
+      const links = screen.getAllByRole('link', {name:/for Test Project/})
       expect(links).toHaveLength(2)
-      expect(links[0]).toHaveAttribute('aria-label', 'GitHub')
-      expect(links[1]).toHaveAttribute('aria-label', 'LinkedIn')
+      expect(links[0]).toHaveAttribute('aria-label', 'GitHub for Test Project')
+      expect(links[1]).toHaveAttribute('aria-label', 'LinkedIn for Test Project')
     })
 
     it('should not render links section when no links', () => {
@@ -184,7 +184,7 @@ describe('ProjectCard', () => {
       render(<ProjectCard project={project} />)
 
       // Assert
-      expect(screen.queryByRole('link')).not.toBeInTheDocument()
+      expect(screen.queryByRole('link',{name:/for Test Project/})).not.toBeInTheDocument()
     })
   })
 
@@ -268,7 +268,7 @@ describe('ProjectCard', () => {
   })
 
   describe('ProjectCard_whenCompactMode_thenAppliesCompactStyles', () => {
-    it('should apply smaller heading in compact mode', () => {
+    it('should link the heading to the full project in compact mode', () => {
       // Arrange
       const project = createMockProject({ name: 'Compact Project' })
 
@@ -277,10 +277,10 @@ describe('ProjectCard', () => {
 
       // Assert
       const heading = screen.getByRole('heading', { level: 3 })
-      expect(heading).toHaveClass('text-16')
+      expect(heading.querySelector('a')).toHaveAttribute('href','/projects/#compact-project')
     })
 
-    it('should apply larger heading in non-compact mode', () => {
+    it('should link the heading to the full project in non-compact mode', () => {
       // Arrange
       const project = createMockProject({ name: 'Normal Project' })
 
@@ -289,7 +289,7 @@ describe('ProjectCard', () => {
 
       // Assert
       const heading = screen.getByRole('heading', { level: 3 })
-      expect(heading).toHaveClass('text-20')
+      expect(heading.querySelector('a')).toHaveAttribute('href','/projects/#normal-project')
     })
   })
 

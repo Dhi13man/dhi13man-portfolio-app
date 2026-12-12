@@ -1,6 +1,6 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { AwardCard, CertificationCard, TestScoreCard } from '../AchievementCard'
+import { AchievementCard } from '../AchievementCard'
 import type { Award, Certification, TestScore } from '@/types/achievement'
 
 describe('AwardCard', () => {
@@ -23,7 +23,7 @@ describe('AwardCard', () => {
       })
 
       // Act
-      render(<AwardCard award={award} />)
+      render(<AchievementCard item={award} />)
 
       // Assert
       expect(screen.getByRole('heading', { level: 3, name: 'Best Achievement' })).toBeInTheDocument()
@@ -39,10 +39,10 @@ describe('AwardCard', () => {
       })
 
       // Act
-      render(<AwardCard award={award} />)
+      render(<AchievementCard item={award} />)
 
       // Assert
-      expect(screen.getByText('Jun 2023 - Jun 2023')).toBeInTheDocument()
+      expect(screen.getByText('Jun 2023')).toBeInTheDocument()
     })
   })
 
@@ -55,7 +55,7 @@ describe('AwardCard', () => {
       })
 
       // Act
-      render(<AwardCard award={award} />)
+      render(<AchievementCard item={award} />)
 
       // Assert
       const link = screen.getByRole('link')
@@ -68,7 +68,7 @@ describe('AwardCard', () => {
       const award = createMockAward({ links: undefined })
 
       // Act
-      render(<AwardCard award={award} />)
+      render(<AchievementCard item={award} />)
 
       // Assert
       expect(screen.queryByRole('link')).not.toBeInTheDocument()
@@ -83,7 +83,7 @@ describe('AwardCard', () => {
       })
 
       // Act
-      render(<AwardCard award={award} />)
+      render(<AchievementCard item={award} />)
 
       // Assert
       expect(screen.getByText('Detail 1')).toBeInTheDocument()
@@ -95,7 +95,7 @@ describe('AwardCard', () => {
       const award = createMockAward({ details: [] })
 
       // Act
-      const { container } = render(<AwardCard award={award} />)
+      const { container } = render(<AchievementCard item={award} />)
 
       // Assert
       expect(container.querySelector('ul')).not.toBeInTheDocument()
@@ -123,7 +123,7 @@ describe('CertificationCard', () => {
       })
 
       // Act
-      render(<CertificationCard certification={certification} />)
+      render(<AchievementCard item={certification} />)
 
       // Assert
       expect(screen.getByRole('heading', { level: 3, name: 'AWS Certified' })).toBeInTheDocument()
@@ -140,7 +140,7 @@ describe('CertificationCard', () => {
       })
 
       // Act
-      render(<CertificationCard certification={certification} />)
+      render(<AchievementCard item={certification} />)
 
       // Assert
       expect(screen.getByText(/Credential ID:/)).toBeInTheDocument()
@@ -154,7 +154,7 @@ describe('CertificationCard', () => {
       })
 
       // Act
-      render(<CertificationCard certification={certification} />)
+      render(<AchievementCard item={certification} />)
 
       // Assert
       expect(screen.queryByText(/Credential ID:/)).not.toBeInTheDocument()
@@ -170,7 +170,7 @@ describe('CertificationCard', () => {
       })
 
       // Act
-      render(<CertificationCard certification={certification} />)
+      render(<AchievementCard item={certification} />)
 
       // Assert
       const link = screen.getByRole('link')
@@ -187,7 +187,7 @@ describe('CertificationCard', () => {
       })
 
       // Act
-      render(<CertificationCard certification={certification} />)
+      render(<AchievementCard item={certification} />)
 
       // Assert
       expect(screen.getByText('Skill 1')).toBeInTheDocument()
@@ -215,7 +215,7 @@ describe('TestScoreCard', () => {
       })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
       expect(screen.getByRole('heading', { level: 3, name: 'GRE' })).toBeInTheDocument()
@@ -229,12 +229,12 @@ describe('TestScoreCard', () => {
       })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
       const scoreElement = screen.getByText('330/340')
       expect(scoreElement).toBeInTheDocument()
-      expect(scoreElement).toHaveClass('text-20', 'font-bold', 'text-accent')
+      expect(scoreElement).toHaveProperty('tagName','STRONG')
     })
   })
 
@@ -247,7 +247,7 @@ describe('TestScoreCard', () => {
       })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
       const link = screen.getByRole('link')
@@ -260,7 +260,7 @@ describe('TestScoreCard', () => {
       const testScore = createMockTestScore({ links: undefined })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
       expect(screen.queryByRole('link')).not.toBeInTheDocument()
@@ -275,7 +275,7 @@ describe('TestScoreCard', () => {
       })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
       expect(screen.getByText('Verbal: 170')).toBeInTheDocument()
@@ -287,7 +287,7 @@ describe('TestScoreCard', () => {
       const testScore = createMockTestScore({ details: [] })
 
       // Act
-      const { container } = render(<TestScoreCard testScore={testScore} />)
+      const { container } = render(<AchievementCard item={testScore} />)
 
       // Assert
       expect(container.querySelector('ul')).not.toBeInTheDocument()
@@ -303,10 +303,10 @@ describe('TestScoreCard', () => {
       })
 
       // Act
-      render(<TestScoreCard testScore={testScore} />)
+      render(<AchievementCard item={testScore} />)
 
       // Assert
-      expect(screen.getByText('Mar 2023 - Mar 2023')).toBeInTheDocument()
+      expect(screen.getByText('Mar 2023')).toBeInTheDocument()
     })
   })
 })
